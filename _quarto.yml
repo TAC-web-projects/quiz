@@ -9,9 +9,10 @@ project:
 
 website:
   title: "TAC"
+  site-url: https://triangleacademiccoach.com/ACT-MATH-training/
   navbar:
     left:
-      - href: index.qmd
+      - href: https://triangleacademiccoach.com
         text: Home
 
 format:
@@ -20,16 +21,17 @@ format:
       - cosmo
       - brand
     css: styles.css
-    toc: true
+    toc: false
     # MathJax with SVG output: formulas are drawn as vector shapes, so they look
     # right even where MathJax's web fonts can't load (some phones, networks and
     # embedded previews), which otherwise squeezes letters and clips descenders.
     html-math-method:
       method: mathjax
       url: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"
-    format:
-    include-in-header: login-header.html
     include-before-body: login.html
+    include-in-header: 
+      - text: <meta name="robots" content="noindex">
+    
 
 # The quiz filter (our _extensions/quiz) runs first, before Quarto reads the
 # page (`at: pre-ast`), so the callouts/tabsets it writes are handled exactly

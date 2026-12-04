@@ -1,8 +1,5 @@
 ---
 title: "Practice Quiz"
-format:
-  html:
-    toc: false
 ---
 
 Practice the formulas one topic at a time. Tap a topic to open or close it.
