@@ -237,7 +237,7 @@ window.Quarto = {
 
 <script>
     (function () {
-        const REQUIRED_SUFFIX = "act2026-2027";
+        const REQUIRED_SUFFIX = "12345";
         const overlay = document.getElementById("login-overlay");
 
         function isAuthed() {
@@ -320,9 +320,9 @@ window.Quarto = {
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <p>Pick a <strong>name</strong> and a <strong>formula</strong> to match them. Once you pick a card, the other cards of the same kind dim.</p>
-<div class="quiz-game quiz-memory" data-title="Circle Formulas" data-face-up="false" data-topic-title="Circles" data-pairs="4" data-game="circles/memory-formulas" data-topic="circles">
+<div class="quiz-game quiz-memory" data-game="circles/memory-formulas" data-title="Circle Formulas" data-topic-title="Circles" data-topic="circles" data-face-up="false" data-pairs="4">
 <div class="mm-faces">
-<span class="mm-face" data-side="name" data-pair="0"><strong>Area of a circle</strong></span><span class="mm-face" data-side="formula" data-pair="0"><span class="math inline">\(\displaystyle = \pi r^2\)</span></span><span class="mm-face" data-side="name" data-pair="1"><strong>Circumference</strong></span><span class="mm-face" data-side="formula" data-pair="1"><span class="math inline">\(\displaystyle = 2\pi r\)</span></span><span class="mm-face" data-side="name" data-pair="2"><strong>Diameter</strong></span><span class="mm-face" data-side="formula" data-pair="2"><span class="math inline">\(\displaystyle = 2r\)</span></span><span class="mm-face" data-side="name" data-pair="3"><strong>Equation of a circle</strong></span><span class="mm-face" data-side="formula" data-pair="3"><span class="math inline">\(\displaystyle (x-h\,)^2 + (y-k\,)^2 = r^2\)</span></span>
+<span class="mm-face" data-pair="0" data-side="name"><strong>Area of a circle</strong></span><span class="mm-face" data-pair="0" data-side="formula"><span class="math inline">\(\displaystyle = \pi r^2\)</span></span><span class="mm-face" data-pair="1" data-side="name"><strong>Circumference</strong></span><span class="mm-face" data-pair="1" data-side="formula"><span class="math inline">\(\displaystyle = 2\pi r\)</span></span><span class="mm-face" data-pair="2" data-side="name"><strong>Diameter</strong></span><span class="mm-face" data-pair="2" data-side="formula"><span class="math inline">\(\displaystyle = 2r\)</span></span><span class="mm-face" data-pair="3" data-side="name"><strong>Equation of a circle</strong></span><span class="mm-face" data-pair="3" data-side="formula"><span class="math inline">\(\displaystyle (x-h\,)^2 + (y-k\,)^2 = r^2\)</span></span>
 </div>
 </div>
 </div>
@@ -449,7 +449,7 @@ window.Quarto = {
 <div class="quiz-quantity">
 Area of a circle
 </div>
-<div class="quiz-game quiz-wordle" data-title="Area of a circle" data-answer="π r ²" data-topic-title="Circles" data-tries="6" data-keys="π r d 2 ² C θ ½" data-carousel="#circles-wordle-carousel" data-lhs="A =" data-count="3" data-game="circles/wordle-1-area" data-topic="circles">
+<div class="quiz-game quiz-wordle" data-game="circles/wordle-1-area" data-title="Area of a circle" data-topic-title="Circles" data-topic="circles" data-keys="π r d 2 ² C θ ½" data-count="3" data-carousel="#circles-wordle-carousel" data-tries="6" data-answer="π r ²" data-lhs="A =">
 
 </div>
 </div>
@@ -507,7 +507,7 @@ Area of a circle
 <div class="quiz-quantity">
 Circumference of a circle, using its diameter
 </div>
-<div class="quiz-game quiz-wordle" data-title="Circumference of a circle, using its diameter" data-answer="π d" data-topic-title="Circles" data-tries="6" data-keys="π r d 2 ² C θ ½" data-carousel="#circles-wordle-carousel" data-lhs="C =" data-count="3" data-game="circles/wordle-2-circumference" data-topic="circles">
+<div class="quiz-game quiz-wordle" data-game="circles/wordle-2-circumference" data-title="Circumference of a circle, using its diameter" data-topic-title="Circles" data-topic="circles" data-keys="π r d 2 ² C θ ½" data-count="3" data-carousel="#circles-wordle-carousel" data-tries="6" data-answer="π d" data-lhs="C =">
 
 </div>
 </div>
@@ -578,7 +578,7 @@ Circumference of a circle, using its diameter
 <div class="quiz-quantity">
 Diameter of a circle, using its radius
 </div>
-<div class="quiz-game quiz-wordle" data-title="Diameter of a circle, using its radius" data-answer="2 r" data-topic-title="Circles" data-tries="6" data-keys="π r d 2 ² C θ ½" data-carousel="#circles-wordle-carousel" data-lhs="d =" data-count="3" data-game="circles/wordle-3-diameter" data-topic="circles">
+<div class="quiz-game quiz-wordle" data-game="circles/wordle-3-diameter" data-title="Diameter of a circle, using its radius" data-topic-title="Circles" data-topic="circles" data-keys="π r d 2 ² C θ ½" data-count="3" data-carousel="#circles-wordle-carousel" data-tries="6" data-answer="2 r" data-lhs="d =">
 
 </div>
 </div>
@@ -706,9 +706,9 @@ Diameter of a circle, using its radius
 <div class="tab-content">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
 <p>Match each <strong>expression</strong> to its <strong>simplified form</strong>: flip one of each. (Assume <span class="math inline">\(x \neq 0\)</span> and <span class="math inline">\(y \neq 0\)</span>.)</p>
-<div class="quiz-game quiz-memory" data-title="Exponent Rules" data-face-up="false" data-topic-title="Exponent Rules" data-pairs="6" data-game="exponent-rules/memory-rules" data-topic="exponent-rules">
+<div class="quiz-game quiz-memory" data-game="exponent-rules/memory-rules" data-title="Exponent Rules" data-topic-title="Exponent Rules" data-topic="exponent-rules" data-face-up="false" data-pairs="6">
 <div class="mm-faces">
-<span class="mm-face" data-side="name" data-pair="0"><strong><span class="math inline">\(\displaystyle x^a \cdot x^b\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="0"><span class="math inline">\(\displaystyle x^{a+b}\)</span></span><span class="mm-face" data-side="name" data-pair="1"><strong><span class="math inline">\(\displaystyle \frac{x^a}{x^b}\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="1"><span class="math inline">\(\displaystyle x^{a-b}\)</span></span><span class="mm-face" data-side="name" data-pair="2"><strong><span class="math inline">\(\displaystyle (x^a\,)^b\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="2"><span class="math inline">\(\displaystyle x^{ab}\)</span></span><span class="mm-face" data-side="name" data-pair="3"><strong><span class="math inline">\(\displaystyle (xy\,)^a\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="3"><span class="math inline">\(\displaystyle x^a y^a\)</span></span><span class="mm-face" data-side="name" data-pair="4"><strong><span class="math inline">\(\displaystyle x^0\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="4"><span class="math inline">\(\displaystyle 1\)</span></span><span class="mm-face" data-side="name" data-pair="5"><strong><span class="math inline">\(\displaystyle x^{-a}\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="5"><span class="math inline">\(\displaystyle \frac{1}{x^a}\)</span></span>
+<span class="mm-face" data-pair="0" data-side="name"><strong><span class="math inline">\(\displaystyle x^a \cdot x^b\)</span></strong></span><span class="mm-face" data-pair="0" data-side="formula"><span class="math inline">\(\displaystyle x^{a+b}\)</span></span><span class="mm-face" data-pair="1" data-side="name"><strong><span class="math inline">\(\displaystyle \frac{x^a}{x^b}\)</span></strong></span><span class="mm-face" data-pair="1" data-side="formula"><span class="math inline">\(\displaystyle x^{a-b}\)</span></span><span class="mm-face" data-pair="2" data-side="name"><strong><span class="math inline">\(\displaystyle (x^a\,)^b\)</span></strong></span><span class="mm-face" data-pair="2" data-side="formula"><span class="math inline">\(\displaystyle x^{ab}\)</span></span><span class="mm-face" data-pair="3" data-side="name"><strong><span class="math inline">\(\displaystyle (xy\,)^a\)</span></strong></span><span class="mm-face" data-pair="3" data-side="formula"><span class="math inline">\(\displaystyle x^a y^a\)</span></span><span class="mm-face" data-pair="4" data-side="name"><strong><span class="math inline">\(\displaystyle x^0\)</span></strong></span><span class="mm-face" data-pair="4" data-side="formula"><span class="math inline">\(\displaystyle 1\)</span></span><span class="mm-face" data-pair="5" data-side="name"><strong><span class="math inline">\(\displaystyle x^{-a}\)</span></strong></span><span class="mm-face" data-pair="5" data-side="formula"><span class="math inline">\(\displaystyle \frac{1}{x^a}\)</span></span>
 </div>
 </div>
 </div>
@@ -847,7 +847,7 @@ Diameter of a circle, using its radius
 Multiplying powers with the same base
 </div>
 <p>Fill in the exponent.</p>
-<div class="quiz-game quiz-wordle" data-title="Multiplying powers with the same base" data-answer="ᵃ ⁺ ᵇ" data-topic-title="Exponent Rules" data-tries="6" data-keys="ᵃ ᵇ ⁺ ⁻ ¹ ²" data-carousel="#exponent-rules-wordle-carousel" data-lhs="xᵃ · xᵇ = x" data-count="4" data-game="exponent-rules/wordle-1-product" data-topic="exponent-rules">
+<div class="quiz-game quiz-wordle" data-game="exponent-rules/wordle-1-product" data-title="Multiplying powers with the same base" data-topic-title="Exponent Rules" data-topic="exponent-rules" data-keys="ᵃ ᵇ ⁺ ⁻ ¹ ²" data-count="4" data-carousel="#exponent-rules-wordle-carousel" data-tries="6" data-answer="ᵃ ⁺ ᵇ" data-lhs="xᵃ · xᵇ = x">
 
 </div>
 </div>
@@ -906,7 +906,7 @@ Multiplying powers with the same base
 Dividing powers with the same base
 </div>
 <p>Fill in the exponent. (Assume <span class="math inline">\(x \neq 0\)</span>.)</p>
-<div class="quiz-game quiz-wordle" data-title="Dividing powers with the same base" data-answer="ᵃ ⁻ ᵇ" data-topic-title="Exponent Rules" data-tries="6" data-keys="ᵃ ᵇ ⁺ ⁻ ¹ ²" data-carousel="#exponent-rules-wordle-carousel" data-lhs="xᵃ ÷ xᵇ = x" data-count="4" data-game="exponent-rules/wordle-2-quotient" data-topic="exponent-rules">
+<div class="quiz-game quiz-wordle" data-game="exponent-rules/wordle-2-quotient" data-title="Dividing powers with the same base" data-topic-title="Exponent Rules" data-topic="exponent-rules" data-keys="ᵃ ᵇ ⁺ ⁻ ¹ ²" data-count="4" data-carousel="#exponent-rules-wordle-carousel" data-tries="6" data-answer="ᵃ ⁻ ᵇ" data-lhs="xᵃ ÷ xᵇ = x">
 
 </div>
 </div>
@@ -965,7 +965,7 @@ Dividing powers with the same base
 A power raised to a power
 </div>
 <p>Fill in the exponent. (Two letters side by side, like <span class="math inline">\(ab\)</span>, means <span class="math inline">\(a \cdot b\)</span>.)</p>
-<div class="quiz-game quiz-wordle" data-title="A power raised to a power" data-answer="ᵃ ᵇ" data-topic-title="Exponent Rules" data-tries="6" data-keys="ᵃ ᵇ ⁺ ⁻ ¹ ²" data-carousel="#exponent-rules-wordle-carousel" data-lhs="(xᵃ)ᵇ = x" data-count="4" data-game="exponent-rules/wordle-3-power" data-topic="exponent-rules">
+<div class="quiz-game quiz-wordle" data-game="exponent-rules/wordle-3-power" data-title="A power raised to a power" data-topic-title="Exponent Rules" data-topic="exponent-rules" data-keys="ᵃ ᵇ ⁺ ⁻ ¹ ²" data-count="4" data-carousel="#exponent-rules-wordle-carousel" data-tries="6" data-answer="ᵃ ᵇ" data-lhs="(xᵃ)ᵇ = x">
 
 </div>
 </div>
@@ -1023,7 +1023,7 @@ A power raised to a power
 A negative exponent
 </div>
 <p>Assume <span class="math inline">\(x \neq 0\)</span>.</p>
-<div class="quiz-game quiz-wordle" data-title="A negative exponent" data-answer="1 ÷ xᵃ" data-topic-title="Exponent Rules" data-tries="6" data-keys="1 0 − ÷ xᵃ x" data-carousel="#exponent-rules-wordle-carousel" data-lhs="x⁻ᵃ =" data-count="4" data-game="exponent-rules/wordle-4-negative" data-topic="exponent-rules">
+<div class="quiz-game quiz-wordle" data-game="exponent-rules/wordle-4-negative" data-title="A negative exponent" data-topic-title="Exponent Rules" data-topic="exponent-rules" data-keys="1 0 − ÷ xᵃ x" data-count="4" data-carousel="#exponent-rules-wordle-carousel" data-tries="6" data-answer="1 ÷ xᵃ" data-lhs="x⁻ᵃ =">
 
 </div>
 </div>
@@ -1140,9 +1140,9 @@ A negative exponent
 <div class="tab-content">
 <div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
 <p>FOIL multiplies <span class="math inline">\((a + b)(c + d)\)</span> one pair of terms at a time. Tap a <strong>letter</strong>, then the product in which that step’s two terms are shown in red.</p>
-<div class="quiz-game quiz-memory" data-title="FOIL: which terms get multiplied?" data-face-up="true" data-topic-title="Expanding with FOIL" data-pairs="4" data-game="expanding-with-foil/memory-1-foil-steps" data-topic="expanding-with-foil">
+<div class="quiz-game quiz-memory" data-game="expanding-with-foil/memory-1-foil-steps" data-title="FOIL: which terms get multiplied?" data-topic-title="Expanding with FOIL" data-topic="expanding-with-foil" data-face-up="true" data-pairs="4">
 <div class="mm-faces">
-<span class="mm-face" data-side="name" data-pair="0"><strong>F</strong></span><span class="mm-face" data-side="formula" data-pair="0"><span class="math inline">\(\displaystyle (\textcolor{#A60000}{a} + b\,)(\textcolor{#A60000}{c} + d\,)\)</span></span><span class="mm-face" data-side="name" data-pair="1"><strong>O</strong></span><span class="mm-face" data-side="formula" data-pair="1"><span class="math inline">\(\displaystyle (\textcolor{#A60000}{a} + b\,)(c + \textcolor{#A60000}{d}\,)\)</span></span><span class="mm-face" data-side="name" data-pair="2"><strong>I</strong></span><span class="mm-face" data-side="formula" data-pair="2"><span class="math inline">\(\displaystyle (a + \textcolor{#A60000}{b}\,)(\textcolor{#A60000}{c} + d\,)\)</span></span><span class="mm-face" data-side="name" data-pair="3"><strong>L</strong></span><span class="mm-face" data-side="formula" data-pair="3"><span class="math inline">\(\displaystyle (a + \textcolor{#A60000}{b}\,)(c + \textcolor{#A60000}{d}\,)\)</span></span>
+<span class="mm-face" data-pair="0" data-side="name"><strong>F</strong></span><span class="mm-face" data-pair="0" data-side="formula"><span class="math inline">\(\displaystyle (\textcolor{#A60000}{a} + b\,)(\textcolor{#A60000}{c} + d\,)\)</span></span><span class="mm-face" data-pair="1" data-side="name"><strong>O</strong></span><span class="mm-face" data-pair="1" data-side="formula"><span class="math inline">\(\displaystyle (\textcolor{#A60000}{a} + b\,)(c + \textcolor{#A60000}{d}\,)\)</span></span><span class="mm-face" data-pair="2" data-side="name"><strong>I</strong></span><span class="mm-face" data-pair="2" data-side="formula"><span class="math inline">\(\displaystyle (a + \textcolor{#A60000}{b}\,)(\textcolor{#A60000}{c} + d\,)\)</span></span><span class="mm-face" data-pair="3" data-side="name"><strong>L</strong></span><span class="mm-face" data-pair="3" data-side="formula"><span class="math inline">\(\displaystyle (a + \textcolor{#A60000}{b}\,)(c + \textcolor{#A60000}{d}\,)\)</span></span>
 </div>
 </div>
 </div>
@@ -1241,9 +1241,9 @@ A negative exponent
 <div class="tab-content">
 <div id="tabset-11-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-11-1-tab">
 <p>Match each <strong>product</strong> to its <strong>expanded form</strong>.</p>
-<div class="quiz-game quiz-memory" data-title="Special Products" data-face-up="false" data-topic-title="Expanding with FOIL" data-pairs="4" data-game="expanding-with-foil/memory-2-special-products" data-topic="expanding-with-foil">
+<div class="quiz-game quiz-memory" data-game="expanding-with-foil/memory-2-special-products" data-title="Special Products" data-topic-title="Expanding with FOIL" data-topic="expanding-with-foil" data-face-up="false" data-pairs="4">
 <div class="mm-faces">
-<span class="mm-face" data-side="name" data-pair="0"><strong><span class="math inline">\(\displaystyle (a + b\,)(c + d\,)\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="0"><span class="math inline">\(\displaystyle ac + ad + bc + bd\)</span></span><span class="mm-face" data-side="name" data-pair="1"><strong><span class="math inline">\(\displaystyle (a + b\,)^2\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="1"><span class="math inline">\(\displaystyle a^2 + 2ab + b^2\)</span></span><span class="mm-face" data-side="name" data-pair="2"><strong><span class="math inline">\(\displaystyle (a - b\,)^2\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="2"><span class="math inline">\(\displaystyle a^2 - 2ab + b^2\)</span></span><span class="mm-face" data-side="name" data-pair="3"><strong><span class="math inline">\(\displaystyle (a + b\,)(a - b\,)\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="3"><span class="math inline">\(\displaystyle a^2 - b^2\)</span></span>
+<span class="mm-face" data-pair="0" data-side="name"><strong><span class="math inline">\(\displaystyle (a + b\,)(c + d\,)\)</span></strong></span><span class="mm-face" data-pair="0" data-side="formula"><span class="math inline">\(\displaystyle ac + ad + bc + bd\)</span></span><span class="mm-face" data-pair="1" data-side="name"><strong><span class="math inline">\(\displaystyle (a + b\,)^2\)</span></strong></span><span class="mm-face" data-pair="1" data-side="formula"><span class="math inline">\(\displaystyle a^2 + 2ab + b^2\)</span></span><span class="mm-face" data-pair="2" data-side="name"><strong><span class="math inline">\(\displaystyle (a - b\,)^2\)</span></strong></span><span class="mm-face" data-pair="2" data-side="formula"><span class="math inline">\(\displaystyle a^2 - 2ab + b^2\)</span></span><span class="mm-face" data-pair="3" data-side="name"><strong><span class="math inline">\(\displaystyle (a + b\,)(a - b\,)\)</span></strong></span><span class="mm-face" data-pair="3" data-side="formula"><span class="math inline">\(\displaystyle a^2 - b^2\)</span></span>
 </div>
 </div>
 </div>
@@ -1362,7 +1362,7 @@ A negative exponent
 <div class="quiz-quantity">
 Expand <span class="math inline">\((x + 3)(x + 5)\)</span>
 </div>
-<div class="quiz-game quiz-wordle" data-title="Expand \((x + 3)(x + 5)\)" data-answer="8 x + 1 5" data-topic-title="Expanding with FOIL" data-tries="6" data-keys="1 2 3 5 8 x + −" data-carousel="#expanding-with-foil-wordle-carousel" data-lhs="x² +" data-count="3" data-game="expanding-with-foil/wordle-1-sum" data-topic="expanding-with-foil">
+<div class="quiz-game quiz-wordle" data-game="expanding-with-foil/wordle-1-sum" data-title="Expand \((x + 3)(x + 5)\)" data-topic-title="Expanding with FOIL" data-topic="expanding-with-foil" data-keys="1 2 3 5 8 x + −" data-count="3" data-carousel="#expanding-with-foil-wordle-carousel" data-tries="6" data-answer="8 x + 1 5" data-lhs="x² +">
 
 </div>
 </div>
@@ -1440,7 +1440,7 @@ Expand <span class="math inline">\((x + 3)(x + 5)\)</span>
 <div class="quiz-quantity">
 Expand <span class="math inline">\((x - 4)^2\)</span>
 </div>
-<div class="quiz-game quiz-wordle" data-title="Expand \((x - 4)^2\)" data-answer="− 8 x + 1 6" data-topic-title="Expanding with FOIL" data-tries="6" data-keys="1 2 4 6 8 x + −" data-carousel="#expanding-with-foil-wordle-carousel" data-lhs="x²" data-count="3" data-game="expanding-with-foil/wordle-2-square" data-topic="expanding-with-foil">
+<div class="quiz-game quiz-wordle" data-game="expanding-with-foil/wordle-2-square" data-title="Expand \((x - 4)^2\)" data-topic-title="Expanding with FOIL" data-topic="expanding-with-foil" data-keys="1 2 4 6 8 x + −" data-count="3" data-carousel="#expanding-with-foil-wordle-carousel" data-tries="6" data-answer="− 8 x + 1 6" data-lhs="x²">
 
 </div>
 </div>
@@ -1504,7 +1504,7 @@ Expand <span class="math inline">\((x - 4)^2\)</span>
 <div class="quiz-quantity">
 Expand <span class="math inline">\((x + 6)(x - 6)\)</span>
 </div>
-<div class="quiz-game quiz-wordle" data-title="Expand \((x + 6)(x - 6)\)" data-answer="x ² − 3 6" data-topic-title="Expanding with FOIL" data-tries="6" data-keys="x ² 1 2 3 6 + −" data-carousel="#expanding-with-foil-wordle-carousel" data-lhs="=" data-count="3" data-game="expanding-with-foil/wordle-3-difference" data-topic="expanding-with-foil">
+<div class="quiz-game quiz-wordle" data-game="expanding-with-foil/wordle-3-difference" data-title="Expand \((x + 6)(x - 6)\)" data-topic-title="Expanding with FOIL" data-topic="expanding-with-foil" data-keys="x ² 1 2 3 6 + −" data-count="3" data-carousel="#expanding-with-foil-wordle-carousel" data-tries="6" data-answer="x ² − 3 6" data-lhs="=">
 
 </div>
 </div>
@@ -1641,9 +1641,9 @@ Expand <span class="math inline">\((x + 6)(x - 6)\)</span>
 <div class="tab-content">
 <div id="tabset-15-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-15-1-tab">
 <p>Match each <strong>sum or difference</strong> to the <strong>single fraction</strong> it equals: flip one of each. (Assume no denominator is <span class="math inline">\(0\)</span>.)</p>
-<div class="quiz-game quiz-memory" data-title="Adding &amp; Subtracting Fractions" data-face-up="false" data-topic-title="Adding Fractions" data-pairs="5" data-game="adding-fractions/memory-rules" data-topic="adding-fractions">
+<div class="quiz-game quiz-memory" data-game="adding-fractions/memory-rules" data-title="Adding &amp; Subtracting Fractions" data-topic-title="Adding Fractions" data-topic="adding-fractions" data-face-up="false" data-pairs="5">
 <div class="mm-faces">
-<span class="mm-face" data-side="name" data-pair="0"><strong><span class="math inline">\(\displaystyle \frac{a}{x} + \frac{b}{x}\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="0"><span class="math inline">\(\displaystyle \frac{a + b}{x}\)</span></span><span class="mm-face" data-side="name" data-pair="1"><strong><span class="math inline">\(\displaystyle \frac{a}{b} + \frac{c}{d}\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="1"><span class="math inline">\(\displaystyle \frac{ad + bc}{bd}\)</span></span><span class="mm-face" data-side="name" data-pair="2"><strong><span class="math inline">\(\displaystyle \frac{a}{b} - \frac{c}{d}\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="2"><span class="math inline">\(\displaystyle \frac{ad - bc}{bd}\)</span></span><span class="mm-face" data-side="name" data-pair="3"><strong><span class="math inline">\(\displaystyle \frac{1}{x} + \frac{1}{y}\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="3"><span class="math inline">\(\displaystyle \frac{y + x}{xy}\)</span></span><span class="mm-face" data-side="name" data-pair="4"><strong><span class="math inline">\(\displaystyle \frac{2}{x} + \frac{3}{x^2}\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="4"><span class="math inline">\(\displaystyle \frac{2x + 3}{x^2}\)</span></span>
+<span class="mm-face" data-pair="0" data-side="name"><strong><span class="math inline">\(\displaystyle \frac{a}{x} + \frac{b}{x}\)</span></strong></span><span class="mm-face" data-pair="0" data-side="formula"><span class="math inline">\(\displaystyle \frac{a + b}{x}\)</span></span><span class="mm-face" data-pair="1" data-side="name"><strong><span class="math inline">\(\displaystyle \frac{a}{b} + \frac{c}{d}\)</span></strong></span><span class="mm-face" data-pair="1" data-side="formula"><span class="math inline">\(\displaystyle \frac{ad + bc}{bd}\)</span></span><span class="mm-face" data-pair="2" data-side="name"><strong><span class="math inline">\(\displaystyle \frac{a}{b} - \frac{c}{d}\)</span></strong></span><span class="mm-face" data-pair="2" data-side="formula"><span class="math inline">\(\displaystyle \frac{ad - bc}{bd}\)</span></span><span class="mm-face" data-pair="3" data-side="name"><strong><span class="math inline">\(\displaystyle \frac{1}{x} + \frac{1}{y}\)</span></strong></span><span class="mm-face" data-pair="3" data-side="formula"><span class="math inline">\(\displaystyle \frac{y + x}{xy}\)</span></span><span class="mm-face" data-pair="4" data-side="name"><strong><span class="math inline">\(\displaystyle \frac{2}{x} + \frac{3}{x^2}\)</span></strong></span><span class="mm-face" data-pair="4" data-side="formula"><span class="math inline">\(\displaystyle \frac{2x + 3}{x^2}\)</span></span>
 </div>
 </div>
 </div>
@@ -1776,7 +1776,7 @@ Expand <span class="math inline">\((x + 6)(x - 6)\)</span>
 <div class="quiz-quantity">
 Subtracting two fractions, <span class="math inline">\(\frac{a}{b} - \frac{c}{d}\)</span>
 </div>
-<div class="quiz-game quiz-wordle" data-title="Subtracting two fractions, \(\frac{a}{b} - \frac{c}{d}\)" data-answer="( ad − bc ) ÷ bd" data-topic-title="Adding Fractions" data-tries="6" data-keys="( ) ad bc ac bd + − ÷" data-carousel="#adding-fractions-wordle-carousel" data-lhs="a/b − c/d =" data-count="3" data-game="adding-fractions/wordle-1-cross-multiply" data-topic="adding-fractions">
+<div class="quiz-game quiz-wordle" data-game="adding-fractions/wordle-1-cross-multiply" data-title="Subtracting two fractions, \(\frac{a}{b} - \frac{c}{d}\)" data-topic-title="Adding Fractions" data-topic="adding-fractions" data-keys="( ) ad bc ac bd + − ÷" data-count="3" data-carousel="#adding-fractions-wordle-carousel" data-tries="6" data-answer="( ad − bc ) ÷ bd" data-lhs="a/b − c/d =">
 
 </div>
 </div>
@@ -1857,7 +1857,7 @@ Subtracting two fractions, <span class="math inline">\(\frac{a}{b} - \frac{c}{d}
 Subtracting fractions with variables in the denominator, <span class="math inline">\(\frac{3}{x} - \frac{2}{y}\)</span>
 </div>
 <p>Assume <span class="math inline">\(x \neq 0\)</span> and <span class="math inline">\(y \neq 0\)</span>.</p>
-<div class="quiz-game quiz-wordle" data-title="Subtracting fractions with variables in the denominator, \(\frac{3}{x} - \frac{2}{y}\)" data-answer="( 3y − 2x ) ÷ xy" data-topic-title="Adding Fractions" data-tries="6" data-keys="( ) 3y 2x 3x 2y 6 xy + − ÷" data-carousel="#adding-fractions-wordle-carousel" data-lhs="3/x − 2/y =" data-count="3" data-game="adding-fractions/wordle-2-variables" data-topic="adding-fractions">
+<div class="quiz-game quiz-wordle" data-game="adding-fractions/wordle-2-variables" data-title="Subtracting fractions with variables in the denominator, \(\frac{3}{x} - \frac{2}{y}\)" data-topic-title="Adding Fractions" data-topic="adding-fractions" data-keys="( ) 3y 2x 3x 2y 6 xy + − ÷" data-count="3" data-carousel="#adding-fractions-wordle-carousel" data-tries="6" data-answer="( 3y − 2x ) ÷ xy" data-lhs="3/x − 2/y =">
 
 </div>
 </div>
@@ -1922,7 +1922,7 @@ Subtracting fractions with variables in the denominator, <span class="math inlin
 Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and <span class="math inline">\(\frac{3}{x^2}\)</span>
 </div>
 <p>The <strong>least common denominator</strong> (LCD) is the simplest expression that both denominators divide into evenly. Assume <span class="math inline">\(x \neq 0\)</span>.</p>
-<div class="quiz-game quiz-wordle" data-title="Least common denominator of \(\frac{2}{x}\) and \(\frac{3}{x^2}\)" data-answer="x²" data-topic-title="Adding Fractions" data-tries="6" data-keys="x x² x³ 2x 5 6" data-carousel="#adding-fractions-wordle-carousel" data-lhs="LCD =" data-count="3" data-game="adding-fractions/wordle-3-lcd" data-topic="adding-fractions">
+<div class="quiz-game quiz-wordle" data-game="adding-fractions/wordle-3-lcd" data-title="Least common denominator of \(\frac{2}{x}\) and \(\frac{3}{x^2}\)" data-topic-title="Adding Fractions" data-topic="adding-fractions" data-keys="x x² x³ 2x 5 6" data-count="3" data-carousel="#adding-fractions-wordle-carousel" data-tries="6" data-answer="x²" data-lhs="LCD =">
 
 </div>
 </div>
@@ -2038,7 +2038,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <p>With <strong>no</strong> parentheses added, what does this expression equal? <span class="math display">\[
 -1 \cdot x \cdot -1 + x + 2 - 2 - 1
 \]</span></p>
-<div class="quiz-game quiz-choice" data-title="Simplify \(-1 \cdot x \cdot -1 + x + 2 - 2 - 1\)" data-topic-title="Order of Operations (PEMDAS)" data-order="shuffle" data-game="order-of-operations-pemdas/choice-1-as-written" data-topic="order-of-operations-pemdas">
+<div class="quiz-game quiz-choice" data-game="order-of-operations-pemdas/choice-1-as-written" data-title="Simplify \(-1 \cdot x \cdot -1 + x + 2 - 2 - 1\)" data-topic-title="Order of Operations (PEMDAS)" data-topic="order-of-operations-pemdas" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\(2x - 1\)</span>
@@ -2122,7 +2122,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-20-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-20-1-tab">
 <p>Tap a gap to place <strong>(</strong>, then a gap to its right to place <strong>)</strong>. Put one pair of parentheses in so that it equals <span class="math inline">\(20\)</span>.</p>
-<div class="quiz-game quiz-parens" data-target="20" data-title="Make \(2 + 3 \cdot 4\) equal \(20\)" data-x="" data-expression="2 + 3 · 4" data-topic-title="Order of Operations (PEMDAS)" data-pairs="1" data-game="order-of-operations-pemdas/parens-1-add-first" data-topic="order-of-operations-pemdas">
+<div class="quiz-game quiz-parens" data-game="order-of-operations-pemdas/parens-1-add-first" data-title="Make \(2 + 3 \cdot 4\) equal \(20\)" data-topic-title="Order of Operations (PEMDAS)" data-target="20" data-topic="order-of-operations-pemdas" data-expression="2 + 3 · 4" data-x="" data-pairs="1">
 
 </div>
 </div>
@@ -2158,7 +2158,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-21-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-21-1-tab">
 <p>Tap a gap to place <strong>(</strong>, then a gap to its right to place <strong>)</strong>. Put one pair of parentheses in so that it equals <span class="math inline">\(8\)</span>.</p>
-<div class="quiz-game quiz-parens" data-target="8" data-title="Make \(10 - 4 - 2\) equal \(8\)" data-x="" data-expression="10 − 4 − 2" data-topic-title="Order of Operations (PEMDAS)" data-pairs="1" data-game="order-of-operations-pemdas/parens-2-subtract" data-topic="order-of-operations-pemdas">
+<div class="quiz-game quiz-parens" data-game="order-of-operations-pemdas/parens-2-subtract" data-title="Make \(10 - 4 - 2\) equal \(8\)" data-topic-title="Order of Operations (PEMDAS)" data-target="8" data-topic="order-of-operations-pemdas" data-expression="10 − 4 − 2" data-x="" data-pairs="1">
 
 </div>
 </div>
@@ -2194,7 +2194,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-22-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-22-1-tab">
 <p>Tap a gap to place <strong>(</strong>, then a gap to its right to place <strong>)</strong>. Put one pair of parentheses in so that it equals <span class="math inline">\(2x + 6\)</span> for every <span class="math inline">\(x\)</span>.</p>
-<div class="quiz-game quiz-parens" data-target="2 · x + 6" data-title="Make \(2 \cdot x + 3\) equal \(2x + 6\)" data-x="" data-expression="2 · x + 3" data-topic-title="Order of Operations (PEMDAS)" data-pairs="1" data-game="order-of-operations-pemdas/parens-3-distribute" data-topic="order-of-operations-pemdas">
+<div class="quiz-game quiz-parens" data-game="order-of-operations-pemdas/parens-3-distribute" data-title="Make \(2 \cdot x + 3\) equal \(2x + 6\)" data-topic-title="Order of Operations (PEMDAS)" data-target="2 · x + 6" data-topic="order-of-operations-pemdas" data-expression="2 · x + 3" data-x="" data-pairs="1">
 
 </div>
 </div>
@@ -2293,7 +2293,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-23-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-23-1-tab">
 <p>Which statement is <strong>true</strong>?</p>
-<div class="quiz-game quiz-choice" data-title="Comparing negative numbers" data-topic-title="Inequalities" data-order="shuffle" data-game="inequalities/choice-1-negatives" data-topic="inequalities">
+<div class="quiz-game quiz-choice" data-game="inequalities/choice-1-negatives" data-title="Comparing negative numbers" data-topic-title="Inequalities" data-topic="inequalities" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\(-5 &lt; -4\)</span>
@@ -2364,7 +2364,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-24-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-24-1-tab">
 <p>Which statement is <strong>true</strong>?</p>
-<div class="quiz-game quiz-choice" data-title="A negative of a negative, \(-(-2)\)" data-topic-title="Inequalities" data-order="shuffle" data-game="inequalities/choice-2-double-negative" data-topic="inequalities">
+<div class="quiz-game quiz-choice" data-game="inequalities/choice-2-double-negative" data-title="A negative of a negative, \(-(-2)\)" data-topic-title="Inequalities" data-topic="inequalities" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\(-(-2) &lt; 10\)</span>
@@ -2434,7 +2434,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-25-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-25-1-tab">
 <p>Start with the true statement <span class="math inline">\(2 &lt; 3\)</span>. Multiply <strong>both sides</strong> by <span class="math inline">\(-1\)</span>. Which statement is true?</p>
-<div class="quiz-game quiz-choice" data-title="Multiplying an inequality by \(-1\)" data-topic-title="Inequalities" data-order="shuffle" data-game="inequalities/choice-3-why-flip" data-topic="inequalities">
+<div class="quiz-game quiz-choice" data-game="inequalities/choice-3-why-flip" data-title="Multiplying an inequality by \(-1\)" data-topic-title="Inequalities" data-topic="inequalities" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\(-2 &gt; -3\)</span>
@@ -2504,7 +2504,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-26-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-26-1-tab">
 <p>Solve for <span class="math inline">\(x\)</span>: <span class="math inline">\(\quad -2x &lt; 6\)</span></p>
-<div class="quiz-game quiz-choice" data-title="Solve \(-2x < 6\)" data-topic-title="Inequalities" data-order="shuffle" data-game="inequalities/choice-4-solve" data-topic="inequalities">
+<div class="quiz-game quiz-choice" data-game="inequalities/choice-4-solve" data-title="Solve \(-2x < 6\)" data-topic-title="Inequalities" data-topic="inequalities" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\(x &gt; -3\)</span>
@@ -2592,9 +2592,9 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-27-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-27-1-tab">
 <p>Match each <strong>inequality</strong> to its <strong>solution</strong>: pick one of each.</p>
-<div class="quiz-game quiz-memory" data-title="Solving Inequalities" data-face-up="false" data-topic-title="Inequalities" data-pairs="6" data-game="inequalities/memory-solve" data-topic="inequalities">
+<div class="quiz-game quiz-memory" data-game="inequalities/memory-solve" data-title="Solving Inequalities" data-topic-title="Inequalities" data-topic="inequalities" data-face-up="false" data-pairs="6">
 <div class="mm-faces">
-<span class="mm-face" data-side="name" data-pair="0"><strong><span class="math inline">\(\displaystyle -2x &lt; 6\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="0"><span class="math inline">\(\displaystyle x &gt; -3\)</span></span><span class="mm-face" data-side="name" data-pair="1"><strong><span class="math inline">\(\displaystyle 2x &lt; 6\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="1"><span class="math inline">\(\displaystyle x &lt; 3\)</span></span><span class="mm-face" data-side="name" data-pair="2"><strong><span class="math inline">\(\displaystyle -3x \geq 12\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="2"><span class="math inline">\(\displaystyle x \leq -4\)</span></span><span class="mm-face" data-side="name" data-pair="3"><strong><span class="math inline">\(\displaystyle \frac{x}{-2} &gt; 1\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="3"><span class="math inline">\(\displaystyle x &lt; -2\)</span></span><span class="mm-face" data-side="name" data-pair="4"><strong><span class="math inline">\(\displaystyle x - 5 &lt; -4\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="4"><span class="math inline">\(\displaystyle x &lt; 1\)</span></span><span class="mm-face" data-side="name" data-pair="5"><strong><span class="math inline">\(\displaystyle -\frac{x}{3} \leq 1\)</span></strong></span><span class="mm-face" data-side="formula" data-pair="5"><span class="math inline">\(\displaystyle x \geq -3\)</span></span>
+<span class="mm-face" data-pair="0" data-side="name"><strong><span class="math inline">\(\displaystyle -2x &lt; 6\)</span></strong></span><span class="mm-face" data-pair="0" data-side="formula"><span class="math inline">\(\displaystyle x &gt; -3\)</span></span><span class="mm-face" data-pair="1" data-side="name"><strong><span class="math inline">\(\displaystyle 2x &lt; 6\)</span></strong></span><span class="mm-face" data-pair="1" data-side="formula"><span class="math inline">\(\displaystyle x &lt; 3\)</span></span><span class="mm-face" data-pair="2" data-side="name"><strong><span class="math inline">\(\displaystyle -3x \geq 12\)</span></strong></span><span class="mm-face" data-pair="2" data-side="formula"><span class="math inline">\(\displaystyle x \leq -4\)</span></span><span class="mm-face" data-pair="3" data-side="name"><strong><span class="math inline">\(\displaystyle \frac{x}{-2} &gt; 1\)</span></strong></span><span class="mm-face" data-pair="3" data-side="formula"><span class="math inline">\(\displaystyle x &lt; -2\)</span></span><span class="mm-face" data-pair="4" data-side="name"><strong><span class="math inline">\(\displaystyle x - 5 &lt; -4\)</span></strong></span><span class="mm-face" data-pair="4" data-side="formula"><span class="math inline">\(\displaystyle x &lt; 1\)</span></span><span class="mm-face" data-pair="5" data-side="name"><strong><span class="math inline">\(\displaystyle -\frac{x}{3} \leq 1\)</span></strong></span><span class="mm-face" data-pair="5" data-side="formula"><span class="math inline">\(\displaystyle x \geq -3\)</span></span>
 </div>
 </div>
 </div>
@@ -2749,7 +2749,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-28-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-28-1-tab">
 <p>Increasing a number by <span class="math inline">\(10\%\)</span> gives the same result as multiplying it by:</p>
-<div class="quiz-game quiz-choice" data-title="A \(10\%\) increase as one multiplication" data-topic-title="Percent Increase" data-order="shuffle" data-game="percent-increase/choice-1-multiplier" data-topic="percent-increase">
+<div class="quiz-game quiz-choice" data-game="percent-increase/choice-1-multiplier" data-title="A \(10\%\) increase as one multiplication" data-topic-title="Percent Increase" data-topic="percent-increase" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\(1.1\)</span>
@@ -2825,7 +2825,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-29-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-29-1-tab">
 <p>A shirt costs <span class="math inline">\(\$50\)</span>. The price goes up by <span class="math inline">\(10\%\)</span>. Which calculation gives the <strong>new price</strong>?</p>
-<div class="quiz-game quiz-choice" data-title="A \(\$50\) price goes up \(10\%\)" data-topic-title="Percent Increase" data-order="shuffle" data-game="percent-increase/choice-2-price" data-topic="percent-increase">
+<div class="quiz-game quiz-choice" data-game="percent-increase/choice-2-price" data-title="A \(\$50\) price goes up \(10\%\)" data-topic-title="Percent Increase" data-topic="percent-increase" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\(50 \cdot 1.1 = 55\)</span>
@@ -2895,7 +2895,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-30-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-30-1-tab">
 <p>Which of these is <strong>not</strong> the same as increasing <span class="math inline">\(x\)</span> by <span class="math inline">\(10\%\)</span>?</p>
-<div class="quiz-game quiz-choice" data-title="Which is NOT a \(10\%\) increase?" data-topic-title="Percent Increase" data-order="shuffle" data-game="percent-increase/choice-3-not-same" data-topic="percent-increase">
+<div class="quiz-game quiz-choice" data-game="percent-increase/choice-3-not-same" data-title="Which is NOT a \(10\%\) increase?" data-topic-title="Percent Increase" data-topic="percent-increase" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\(0.1 \cdot x\)</span>
@@ -2963,9 +2963,9 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-31-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-31-1-tab">
 <p>Match each <strong>percent change</strong> to the <strong>number you multiply by</strong>: pick one of each.</p>
-<div class="quiz-game quiz-memory" data-title="Percent Change Multipliers" data-face-up="false" data-topic-title="Percent Increase" data-pairs="6" data-game="percent-increase/memory-multipliers" data-topic="percent-increase">
+<div class="quiz-game quiz-memory" data-game="percent-increase/memory-multipliers" data-title="Percent Change Multipliers" data-topic-title="Percent Increase" data-topic="percent-increase" data-face-up="false" data-pairs="6">
 <div class="mm-faces">
-<span class="mm-face" data-side="name" data-pair="0"><strong><span class="math inline">\(\displaystyle 10\%\)</span> increase</strong></span><span class="mm-face" data-side="formula" data-pair="0"><span class="math inline">\(\displaystyle \times\, 1.1\)</span></span><span class="mm-face" data-side="name" data-pair="1"><strong><span class="math inline">\(\displaystyle 10\%\)</span> decrease</strong></span><span class="mm-face" data-side="formula" data-pair="1"><span class="math inline">\(\displaystyle \times\, 0.9\)</span></span><span class="mm-face" data-side="name" data-pair="2"><strong><span class="math inline">\(\displaystyle 1\%\)</span> increase</strong></span><span class="mm-face" data-side="formula" data-pair="2"><span class="math inline">\(\displaystyle \times\, 1.01\)</span></span><span class="mm-face" data-side="name" data-pair="3"><strong><span class="math inline">\(\displaystyle 25\%\)</span> increase</strong></span><span class="mm-face" data-side="formula" data-pair="3"><span class="math inline">\(\displaystyle \times\, 1.25\)</span></span><span class="mm-face" data-side="name" data-pair="4"><strong><span class="math inline">\(\displaystyle 50\%\)</span> decrease</strong></span><span class="mm-face" data-side="formula" data-pair="4"><span class="math inline">\(\displaystyle \times\, 0.5\)</span></span><span class="mm-face" data-side="name" data-pair="5"><strong><span class="math inline">\(\displaystyle 100\%\)</span> increase</strong></span><span class="mm-face" data-side="formula" data-pair="5"><span class="math inline">\(\displaystyle \times\, 2\)</span></span>
+<span class="mm-face" data-pair="0" data-side="name"><strong><span class="math inline">\(\displaystyle 10\%\)</span> increase</strong></span><span class="mm-face" data-pair="0" data-side="formula"><span class="math inline">\(\displaystyle \times\, 1.1\)</span></span><span class="mm-face" data-pair="1" data-side="name"><strong><span class="math inline">\(\displaystyle 10\%\)</span> decrease</strong></span><span class="mm-face" data-pair="1" data-side="formula"><span class="math inline">\(\displaystyle \times\, 0.9\)</span></span><span class="mm-face" data-pair="2" data-side="name"><strong><span class="math inline">\(\displaystyle 1\%\)</span> increase</strong></span><span class="mm-face" data-pair="2" data-side="formula"><span class="math inline">\(\displaystyle \times\, 1.01\)</span></span><span class="mm-face" data-pair="3" data-side="name"><strong><span class="math inline">\(\displaystyle 25\%\)</span> increase</strong></span><span class="mm-face" data-pair="3" data-side="formula"><span class="math inline">\(\displaystyle \times\, 1.25\)</span></span><span class="mm-face" data-pair="4" data-side="name"><strong><span class="math inline">\(\displaystyle 50\%\)</span> decrease</strong></span><span class="mm-face" data-pair="4" data-side="formula"><span class="math inline">\(\displaystyle \times\, 0.5\)</span></span><span class="mm-face" data-pair="5" data-side="name"><strong><span class="math inline">\(\displaystyle 100\%\)</span> increase</strong></span><span class="mm-face" data-pair="5" data-side="formula"><span class="math inline">\(\displaystyle \times\, 2\)</span></span>
 </div>
 </div>
 </div>
@@ -3111,9 +3111,9 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="tab-content">
 <div id="tabset-32-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-32-1-tab">
 <p>Pick a <strong>name</strong> and a <strong>formula</strong> to match them. Once you pick a card, the other cards of the same kind dim.</p>
-<div class="quiz-game quiz-memory" data-title="Line Formulas" data-face-up="false" data-topic-title="Slope &amp; Point-Slope" data-pairs="5" data-game="slope-point-slope/memory-formulas" data-topic="slope-point-slope">
+<div class="quiz-game quiz-memory" data-game="slope-point-slope/memory-formulas" data-title="Line Formulas" data-topic-title="Slope &amp; Point-Slope" data-topic="slope-point-slope" data-face-up="false" data-pairs="5">
 <div class="mm-faces">
-<span class="mm-face" data-side="name" data-pair="0"><strong>Slope from two points</strong></span><span class="mm-face" data-side="formula" data-pair="0"><span class="math inline">\(\displaystyle = \frac{y_1 - y_2}{x_1 - x_2}\)</span></span><span class="mm-face" data-side="name" data-pair="1"><strong>Slope from a graph</strong></span><span class="mm-face" data-side="formula" data-pair="1"><span class="math inline">\(\displaystyle = \frac{\text{rise}}{\text{run}}\)</span></span><span class="mm-face" data-side="name" data-pair="2"><strong>Point-slope form</strong></span><span class="mm-face" data-side="formula" data-pair="2"><span class="math inline">\(\displaystyle y - y_1 = m(x - x_1\,)\)</span></span><span class="mm-face" data-side="name" data-pair="3"><strong>Slope-intercept form</strong></span><span class="mm-face" data-side="formula" data-pair="3"><span class="math inline">\(\displaystyle = mx + b\)</span></span><span class="mm-face" data-side="name" data-pair="4"><strong>Slope of a horizontal line</strong></span><span class="mm-face" data-side="formula" data-pair="4"><span class="math inline">\(\displaystyle = 0\)</span></span>
+<span class="mm-face" data-pair="0" data-side="name"><strong>Slope from two points</strong></span><span class="mm-face" data-pair="0" data-side="formula"><span class="math inline">\(\displaystyle = \frac{y_1 - y_2}{x_1 - x_2}\)</span></span><span class="mm-face" data-pair="1" data-side="name"><strong>Slope from a graph</strong></span><span class="mm-face" data-pair="1" data-side="formula"><span class="math inline">\(\displaystyle = \frac{\text{rise}}{\text{run}}\)</span></span><span class="mm-face" data-pair="2" data-side="name"><strong>Point-slope form</strong></span><span class="mm-face" data-pair="2" data-side="formula"><span class="math inline">\(\displaystyle y - y_1 = m(x - x_1\,)\)</span></span><span class="mm-face" data-pair="3" data-side="name"><strong>Slope-intercept form</strong></span><span class="mm-face" data-pair="3" data-side="formula"><span class="math inline">\(\displaystyle = mx + b\)</span></span><span class="mm-face" data-pair="4" data-side="name"><strong>Slope of a horizontal line</strong></span><span class="mm-face" data-pair="4" data-side="formula"><span class="math inline">\(\displaystyle = 0\)</span></span>
 </div>
 </div>
 </div>
@@ -3241,7 +3241,7 @@ Least common denominator of <span class="math inline">\(\frac{2}{x}\)</span> and
 <div class="quiz-quantity">
 Slope of a line from its graph
 </div>
-<div class="quiz-game quiz-wordle" data-title="Slope of a line from its graph" data-answer="rise ÷ run" data-topic-title="Slope &amp; Point-Slope" data-tries="6" data-keys="rise run ÷ × + −" data-carousel="#slope-point-slope-wordle-carousel" data-lhs="m =" data-count="3" data-game="slope-point-slope/wordle-1-rise-run" data-topic="slope-point-slope">
+<div class="quiz-game quiz-wordle" data-game="slope-point-slope/wordle-1-rise-run" data-title="Slope of a line from its graph" data-topic-title="Slope &amp; Point-Slope" data-topic="slope-point-slope" data-keys="rise run ÷ × + −" data-count="3" data-carousel="#slope-point-slope-wordle-carousel" data-tries="6" data-answer="rise ÷ run" data-lhs="m =">
 
 </div>
 </div>
@@ -3300,7 +3300,7 @@ Slope of a line from its graph
 Slope through two points, <span class="math inline">\((x_1, y_1)\)</span> and <span class="math inline">\((x_2, y_2)\)</span>
 </div>
 <p>The numerator <span class="math inline">\((y_1 - y_2)\)</span> is given. Fill in the denominator. Assume <span class="math inline">\(x_1 \neq x_2\)</span>.</p>
-<div class="quiz-game quiz-wordle" data-title="Slope through two points, \((x_1, y_1)\) and \((x_2, y_2)\)" data-answer="( x₁ − x₂ )" data-topic-title="Slope &amp; Point-Slope" data-tries="6" data-keys="( ) x₁ x₂ y₁ y₂ − +" data-carousel="#slope-point-slope-wordle-carousel" data-lhs="m = (y₁ − y₂) ÷" data-count="3" data-game="slope-point-slope/wordle-2-two-points" data-topic="slope-point-slope">
+<div class="quiz-game quiz-wordle" data-game="slope-point-slope/wordle-2-two-points" data-title="Slope through two points, \((x_1, y_1)\) and \((x_2, y_2)\)" data-topic-title="Slope &amp; Point-Slope" data-topic="slope-point-slope" data-keys="( ) x₁ x₂ y₁ y₂ − +" data-count="3" data-carousel="#slope-point-slope-wordle-carousel" data-tries="6" data-answer="( x₁ − x₂ )" data-lhs="m = (y₁ − y₂) ÷">
 
 </div>
 </div>
@@ -3364,7 +3364,7 @@ Slope through two points, <span class="math inline">\((x_1, y_1)\)</span> and <s
 <div class="quiz-quantity">
 Point-slope form of a line through <span class="math inline">\((x_1, y_1)\)</span> with slope <span class="math inline">\(m\)</span>
 </div>
-<div class="quiz-game quiz-wordle" data-title="Point-slope form of a line through \((x_1, y_1)\) with slope \(m\)" data-answer="m ( x − x₁ )" data-topic-title="Slope &amp; Point-Slope" data-tries="6" data-keys="m b x y x₁ y₁ ( ) − +" data-carousel="#slope-point-slope-wordle-carousel" data-lhs="y − y₁ =" data-count="3" data-game="slope-point-slope/wordle-3-point-slope" data-topic="slope-point-slope">
+<div class="quiz-game quiz-wordle" data-game="slope-point-slope/wordle-3-point-slope" data-title="Point-slope form of a line through \((x_1, y_1)\) with slope \(m\)" data-topic-title="Slope &amp; Point-Slope" data-topic="slope-point-slope" data-keys="m b x y x₁ y₁ ( ) − +" data-count="3" data-carousel="#slope-point-slope-wordle-carousel" data-tries="6" data-answer="m ( x − x₁ )" data-lhs="y − y₁ =">
 
 </div>
 </div>
@@ -3507,7 +3507,7 @@ Point-slope form of a line through <span class="math inline">\((x_1, y_1)\)</spa
 <div class="tab-content">
 <div id="tabset-36-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-36-1-tab">
 <p>What is the midpoint of the segment from <span class="math inline">\((2, 3)\)</span> to <span class="math inline">\((8, -1)\)</span>?</p>
-<div class="quiz-game quiz-choice" data-title="Midpoint of \((2, 3)\) and \((8, -1)\)" data-topic-title="Midpoint &amp; Distance" data-order="shuffle" data-game="midpoint-distance/choice-1-midpoint" data-topic="midpoint-distance">
+<div class="quiz-game quiz-choice" data-game="midpoint-distance/choice-1-midpoint" data-title="Midpoint of \((2, 3)\) and \((8, -1)\)" data-topic-title="Midpoint &amp; Distance" data-topic="midpoint-distance" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\((5, 1)\)</span>
@@ -3583,7 +3583,7 @@ Point-slope form of a line through <span class="math inline">\((x_1, y_1)\)</spa
 <div class="tab-content">
 <div id="tabset-37-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-37-1-tab">
 <p>What is the distance between the points <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((4, 6)\)</span>?</p>
-<div class="quiz-game quiz-choice" data-title="Distance from \((1, 2)\) to \((4, 6)\)" data-topic-title="Midpoint &amp; Distance" data-order="shuffle" data-game="midpoint-distance/choice-2-distance" data-topic="midpoint-distance">
+<div class="quiz-game quiz-choice" data-game="midpoint-distance/choice-2-distance" data-title="Distance from \((1, 2)\) to \((4, 6)\)" data-topic-title="Midpoint &amp; Distance" data-topic="midpoint-distance" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\(5\)</span>
@@ -3673,9 +3673,9 @@ d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
 <div class="tab-content">
 <div id="tabset-38-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-38-1-tab">
 <p>Match each <strong>name</strong> to its <strong>formula</strong>: pick one of each. The two points are <span class="math inline">\((x_1, y_1)\)</span> and <span class="math inline">\((x_2, y_2)\)</span>, with <span class="math inline">\(\Delta x = x_2 - x_1\)</span> and <span class="math inline">\(\Delta y = y_2 - y_1\)</span>.</p>
-<div class="quiz-game quiz-memory" data-title="Coordinate Formulas" data-face-up="false" data-topic-title="Midpoint &amp; Distance" data-pairs="4" data-game="midpoint-distance/memory-formulas" data-topic="midpoint-distance">
+<div class="quiz-game quiz-memory" data-game="midpoint-distance/memory-formulas" data-title="Coordinate Formulas" data-topic-title="Midpoint &amp; Distance" data-topic="midpoint-distance" data-face-up="false" data-pairs="4">
 <div class="mm-faces">
-<span class="mm-face" data-side="name" data-pair="0"><strong>Midpoint</strong></span><span class="mm-face" data-side="formula" data-pair="0"><span class="math inline">\(\displaystyle = \left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)\)</span></span><span class="mm-face" data-side="name" data-pair="1"><strong>Distance</strong></span><span class="mm-face" data-side="formula" data-pair="1"><span class="math inline">\(\displaystyle = \sqrt{(\Delta x\,)^2 + (\Delta y\,)^2}\)</span></span><span class="mm-face" data-side="name" data-pair="2"><strong>Slope</strong></span><span class="mm-face" data-side="formula" data-pair="2"><span class="math inline">\(\displaystyle = \frac{y_2 - y_1}{x_2 - x_1}\)</span></span><span class="mm-face" data-side="name" data-pair="3"><strong>Pythagorean theorem</strong></span><span class="mm-face" data-side="formula" data-pair="3"><span class="math inline">\(\displaystyle a^2 + b^2 = c^2\)</span></span>
+<span class="mm-face" data-pair="0" data-side="name"><strong>Midpoint</strong></span><span class="mm-face" data-pair="0" data-side="formula"><span class="math inline">\(\displaystyle = \left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)\)</span></span><span class="mm-face" data-pair="1" data-side="name"><strong>Distance</strong></span><span class="mm-face" data-pair="1" data-side="formula"><span class="math inline">\(\displaystyle = \sqrt{(\Delta x\,)^2 + (\Delta y\,)^2}\)</span></span><span class="mm-face" data-pair="2" data-side="name"><strong>Slope</strong></span><span class="mm-face" data-pair="2" data-side="formula"><span class="math inline">\(\displaystyle = \frac{y_2 - y_1}{x_2 - x_1}\)</span></span><span class="mm-face" data-pair="3" data-side="name"><strong>Pythagorean theorem</strong></span><span class="mm-face" data-pair="3" data-side="formula"><span class="math inline">\(\displaystyle a^2 + b^2 = c^2\)</span></span>
 </div>
 </div>
 </div>
@@ -3787,7 +3787,7 @@ d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
 The <span class="math inline">\(x\)</span>-coordinate of the midpoint of <span class="math inline">\((x_1, y_1)\)</span> and <span class="math inline">\((x_2, y_2)\)</span>
 </div>
 <p><span class="math inline">\(x_m\)</span> is the <span class="math inline">\(x\)</span>-coordinate of the midpoint. The first part, <span class="math inline">\((x_1\)</span>, is given.</p>
-<div class="quiz-game quiz-wordle" data-title="The \(x\)-coordinate of the midpoint of \((x_1, y_1)\) and \((x_2, y_2)\)" data-answer="+ x₂ ) ÷ 2" data-topic-title="Midpoint &amp; Distance" data-tries="6" data-keys="( ) x₁ x₂ y₁ y₂ + − ÷ 2 ²" data-carousel="#midpoint-distance-wordle-carousel" data-lhs="xₘ = ( x₁" data-count="2" data-game="midpoint-distance/wordle-1-midpoint" data-topic="midpoint-distance">
+<div class="quiz-game quiz-wordle" data-game="midpoint-distance/wordle-1-midpoint" data-title="The \(x\)-coordinate of the midpoint of \((x_1, y_1)\) and \((x_2, y_2)\)" data-topic-title="Midpoint &amp; Distance" data-topic="midpoint-distance" data-keys="( ) x₁ x₂ y₁ y₂ + − ÷ 2 ²" data-count="2" data-carousel="#midpoint-distance-wordle-carousel" data-tries="6" data-answer="+ x₂ ) ÷ 2" data-lhs="xₘ = ( x₁">
 
 </div>
 </div>
@@ -3848,7 +3848,7 @@ x_m = \frac{2 + 8}{2} = \frac{10}{2} = 5
 The distance <span class="math inline">\(d\)</span> between <span class="math inline">\((x_1, y_1)\)</span> and <span class="math inline">\((x_2, y_2)\)</span>, squared
 </div>
 <p>The horizontal part, <span class="math inline">\((x_2 - x_1)^2\)</span>, is given. Fill in the vertical part, subtracting in the same order (point 2 minus point 1).</p>
-<div class="quiz-game quiz-wordle" data-title="The distance \(d\) between \((x_1, y_1)\) and \((x_2, y_2)\), squared" data-answer="( y₂ − y₁ ) ²" data-topic-title="Midpoint &amp; Distance" data-tries="6" data-keys="( ) x₁ x₂ y₁ y₂ + − ² 2 √" data-carousel="#midpoint-distance-wordle-carousel" data-lhs="d² = (x₂ − x₁)² +" data-count="2" data-game="midpoint-distance/wordle-2-distance" data-topic="midpoint-distance">
+<div class="quiz-game quiz-wordle" data-game="midpoint-distance/wordle-2-distance" data-title="The distance \(d\) between \((x_1, y_1)\) and \((x_2, y_2)\), squared" data-topic-title="Midpoint &amp; Distance" data-topic="midpoint-distance" data-keys="( ) x₁ x₂ y₁ y₂ + − ² 2 √" data-count="2" data-carousel="#midpoint-distance-wordle-carousel" data-tries="6" data-answer="( y₂ − y₁ ) ²" data-lhs="d² = (x₂ − x₁)² +">
 
 </div>
 </div>
@@ -3979,7 +3979,7 @@ d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
 <div id="tabset-41-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-41-1-tab">
 <p>What is the area of this triangle? The dashed segment is the height: it meets the base at a right angle.</p>
 <img src="index_files/mediabag/473846a7ac0acfad2d65c0d4d72f52b0c070ff25.svg" class="img-fluid">
-<div class="quiz-game quiz-choice" data-title="Area with a slanted side" data-topic-title="Area of a Triangle" data-order="shuffle" data-game="area-of-a-triangle/choice-1-slanted" data-topic="area-of-a-triangle">
+<div class="quiz-game quiz-choice" data-game="area-of-a-triangle/choice-1-slanted" data-title="Area with a slanted side" data-topic-title="Area of a Triangle" data-topic="area-of-a-triangle" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\(16\)</span>
@@ -4054,7 +4054,7 @@ d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
 <div class="tab-content">
 <div id="tabset-42-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-42-1-tab">
 <p>A right triangle has legs of length <span class="math inline">\(6\)</span> and <span class="math inline">\(8\)</span> and a hypotenuse of length <span class="math inline">\(10\)</span>. What is its area?</p>
-<div class="quiz-game quiz-choice" data-title="Area of a right triangle" data-topic-title="Area of a Triangle" data-order="shuffle" data-game="area-of-a-triangle/choice-2-right" data-topic="area-of-a-triangle">
+<div class="quiz-game quiz-choice" data-game="area-of-a-triangle/choice-2-right" data-title="Area of a right triangle" data-topic-title="Area of a Triangle" data-topic="area-of-a-triangle" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 <span class="math inline">\(24\)</span>
@@ -4148,7 +4148,7 @@ d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
 Area of a triangle
 </div>
 <p><span class="math inline">\(b\)</span> is the base and <span class="math inline">\(h\)</span> is the height. Write the constant first, then <span class="math inline">\(b\)</span>, then <span class="math inline">\(h\)</span>.</p>
-<div class="quiz-game quiz-wordle" data-title="Area of a triangle" data-answer="½ b h" data-topic-title="Area of a Triangle" data-tries="6" data-keys="½ b h s 2 ² ÷ π" data-carousel="#area-of-a-triangle-wordle-carousel" data-lhs="A =" data-count="1" data-game="area-of-a-triangle/wordle-1-area" data-topic="area-of-a-triangle">
+<div class="quiz-game quiz-wordle" data-game="area-of-a-triangle/wordle-1-area" data-title="Area of a triangle" data-topic-title="Area of a Triangle" data-topic="area-of-a-triangle" data-keys="½ b h s 2 ² ÷ π" data-count="1" data-carousel="#area-of-a-triangle-wordle-carousel" data-tries="6" data-answer="½ b h" data-lhs="A =">
 
 </div>
 </div>
@@ -4263,7 +4263,7 @@ Area of a triangle
 <div class="tab-content">
 <div id="tabset-44-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-44-1-tab">
 <p>In <strong>SOH CAH TOA</strong>, what does the <strong>O</strong> stand for?</p>
-<div class="quiz-game quiz-choice" data-title="The O in SOH CAH TOA" data-topic-title="SOH CAH TOA" data-order="shuffle" data-game="soh-cah-toa/choice-1-o" data-topic="soh-cah-toa">
+<div class="quiz-game quiz-choice" data-game="soh-cah-toa/choice-1-o" data-title="The O in SOH CAH TOA" data-topic-title="SOH CAH TOA" data-topic="soh-cah-toa" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="true">
 Opposite
@@ -4333,7 +4333,7 @@ Over
 <div class="tab-content">
 <div id="tabset-45-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-45-1-tab">
 <p>In <strong>SOH CAH TOA</strong>, what does the <strong>H</strong> stand for?</p>
-<div class="quiz-game quiz-choice" data-title="The H in SOH CAH TOA" data-topic-title="SOH CAH TOA" data-order="shuffle" data-game="soh-cah-toa/choice-2-h" data-topic="soh-cah-toa">
+<div class="quiz-game quiz-choice" data-game="soh-cah-toa/choice-2-h" data-title="The H in SOH CAH TOA" data-topic-title="SOH CAH TOA" data-topic="soh-cah-toa" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="false">
 Horizontal
@@ -4403,7 +4403,7 @@ Hypotenuse
 <div class="tab-content">
 <div id="tabset-46-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-46-1-tab">
 <p>In <strong>SOH CAH TOA</strong>, what does the <strong>A</strong> stand for?</p>
-<div class="quiz-game quiz-choice" data-title="The A in SOH CAH TOA" data-topic-title="SOH CAH TOA" data-order="shuffle" data-game="soh-cah-toa/choice-3-a" data-topic="soh-cah-toa">
+<div class="quiz-game quiz-choice" data-game="soh-cah-toa/choice-3-a" data-title="The A in SOH CAH TOA" data-topic-title="SOH CAH TOA" data-topic="soh-cah-toa" data-order="shuffle">
 <div class="choice-options">
 <div class="choice-option" data-correct="false">
 Anti
@@ -4510,7 +4510,7 @@ Area
 Sine of an angle, <span class="math inline">\(\sin\theta\)</span>
 </div>
 <p>In a right triangle, write <span class="math inline">\(\sin\theta\)</span> using the sides <strong>opp</strong> (opposite <span class="math inline">\(\theta\)</span>), <strong>adj</strong> (adjacent to <span class="math inline">\(\theta\)</span>) and <strong>hyp</strong> (hypotenuse).</p>
-<div class="quiz-game quiz-wordle" data-title="Sine of an angle, \(\sin\theta\)" data-answer="opp ÷ hyp" data-topic-title="SOH CAH TOA" data-tries="6" data-keys="opp adj hyp ÷ ×" data-carousel="#soh-cah-toa-wordle-carousel" data-lhs="sin θ =" data-count="3" data-game="soh-cah-toa/wordle-1-sin" data-topic="soh-cah-toa">
+<div class="quiz-game quiz-wordle" data-game="soh-cah-toa/wordle-1-sin" data-title="Sine of an angle, \(\sin\theta\)" data-topic-title="SOH CAH TOA" data-topic="soh-cah-toa" data-keys="opp adj hyp ÷ ×" data-count="3" data-carousel="#soh-cah-toa-wordle-carousel" data-tries="6" data-answer="opp ÷ hyp" data-lhs="sin θ =">
 
 </div>
 </div>
@@ -4565,7 +4565,7 @@ Sine of an angle, <span class="math inline">\(\sin\theta\)</span>
 Cosine of an angle, <span class="math inline">\(\cos\theta\)</span>
 </div>
 <p>In a right triangle, write <span class="math inline">\(\cos\theta\)</span> using the sides <strong>opp</strong> (opposite <span class="math inline">\(\theta\)</span>), <strong>adj</strong> (adjacent to <span class="math inline">\(\theta\)</span>) and <strong>hyp</strong> (hypotenuse).</p>
-<div class="quiz-game quiz-wordle" data-title="Cosine of an angle, \(\cos\theta\)" data-answer="adj ÷ hyp" data-topic-title="SOH CAH TOA" data-tries="6" data-keys="opp adj hyp ÷ ×" data-carousel="#soh-cah-toa-wordle-carousel" data-lhs="cos θ =" data-count="3" data-game="soh-cah-toa/wordle-2-cos" data-topic="soh-cah-toa">
+<div class="quiz-game quiz-wordle" data-game="soh-cah-toa/wordle-2-cos" data-title="Cosine of an angle, \(\cos\theta\)" data-topic-title="SOH CAH TOA" data-topic="soh-cah-toa" data-keys="opp adj hyp ÷ ×" data-count="3" data-carousel="#soh-cah-toa-wordle-carousel" data-tries="6" data-answer="adj ÷ hyp" data-lhs="cos θ =">
 
 </div>
 </div>
@@ -4620,7 +4620,7 @@ Cosine of an angle, <span class="math inline">\(\cos\theta\)</span>
 Tangent of an angle, <span class="math inline">\(\tan\theta\)</span>
 </div>
 <p>In a right triangle, write <span class="math inline">\(\tan\theta\)</span> using the sides <strong>opp</strong> (opposite <span class="math inline">\(\theta\)</span>), <strong>adj</strong> (adjacent to <span class="math inline">\(\theta\)</span>) and <strong>hyp</strong> (hypotenuse).</p>
-<div class="quiz-game quiz-wordle" data-title="Tangent of an angle, \(\tan\theta\)" data-answer="opp ÷ adj" data-topic-title="SOH CAH TOA" data-tries="6" data-keys="opp adj hyp ÷ ×" data-carousel="#soh-cah-toa-wordle-carousel" data-lhs="tan θ =" data-count="3" data-game="soh-cah-toa/wordle-3-tan" data-topic="soh-cah-toa">
+<div class="quiz-game quiz-wordle" data-game="soh-cah-toa/wordle-3-tan" data-title="Tangent of an angle, \(\tan\theta\)" data-topic-title="SOH CAH TOA" data-topic="soh-cah-toa" data-keys="opp adj hyp ÷ ×" data-count="3" data-carousel="#soh-cah-toa-wordle-carousel" data-tries="6" data-answer="opp ÷ adj" data-lhs="tan θ =">
 
 </div>
 </div>
