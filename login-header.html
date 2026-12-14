@@ -62,8 +62,10 @@
         text-align: center;
     }
 </style>
-<script>
-    if (sessionStorage.getItem("authed") === "1") {
-        document.documentElement.classList.add("authed");
+<script>  
+  try {
+    if (localStorage.getItem("authed") === "1") {
+                document.documentElement.classList.add("authed");
     }
+  } catch (e) { /* storage blocked (e.g. some private modes): just show the login */}
 </script>
