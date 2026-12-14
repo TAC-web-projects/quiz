@@ -163,10 +163,13 @@
         first = null; busy = false; cards = [];
         grid.replaceChildren();
         const found = game.state.found || [];
-        // Face-up: names in table order, then shuffled formulas. Otherwise all shuffled.
-        const order = faceUp
-          ? [...faces.filter(f => f.dataset.side === "name"), ...shuffle(faces.filter(f => f.dataset.side !== "name"))]
-          : shuffle([...faces]);
+        // Two columns: names on the left, formulas on the right, so a name like
+        // "Law of cosines" always sits across from a formula. Formulas are shuffled;
+        // names are too, except on face-up boards (table order, e.g. F, O, I, L).
+        const names = faces.filter(f => f.dataset.side === "name");
+        const formulas = shuffle(faces.filter(f => f.dataset.side !== "name"));
+        if (!faceUp) shuffle(names);
+        const order = names.flatMap((n, i) => [n, formulas[i]]);
         for (const face of order) {
           const btn = h(`<button class="btn btn-outline-primary mm-card"><span class="mm-q">?</span></button>`);
           btn.append(face);

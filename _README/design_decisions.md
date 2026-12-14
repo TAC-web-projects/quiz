@@ -14,7 +14,7 @@ Follow them unless the owner changes them, and update this file when they do.
 - **First topic starts open**, and the others are collapsed. Topics open and close
   **independently** (not an accordion), so several can be open at once.
 - Students are mostly **on phones**: everything must work at phone width with no
-  sideways scrolling. Memory cards are 2 columns on phones, and formulas never wrap.
+  sideways scrolling. Memory cards are 2 columns, and formulas never wrap.
 - Short student intro at the top. (The old note to David was removed.)
 
 ## Advanced page (Dec 2026)
@@ -69,8 +69,12 @@ Follow them unless the owner changes them, and update this file when they do.
   students from flipping name after name. A whole board must fit on one phone
   screen without scrolling (2 columns and shorter cards on phones; tried
   separate piles, rejected because they made the board taller).
+- **Memory Match columns** (Dec 2026): always 2 columns, **names on the left,
+  formulas on the right**, each column shuffled. This matters when a name is a
+  definition ("Law of cosines") and its partner is the formula. Replaced the old
+  4-column all-shuffled grid on wide screens.
 - `face-up: true` in a memory file shows every card from the start, with the
-  names first **in table order** and the formulas shuffled after them. Used for
+  names in the left column **in table order** and the formulas shuffled on the right. Used for
   FOIL (F, O, I, L in reading order). A wrong pair flashes red instead of
   flipping back.
 - Matched memory cards turn **entirely** light green (no white box around math).
