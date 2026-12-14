@@ -1,0 +1,26 @@
+---
+type: memory
+title: Trig Identities
+---
+
+Match each expression to the identity that rewrites it. (These are true for every angle $x$ or $\theta$ where they are defined.)
+
+| Expression | Equals |
+|:-----------|:-------|
+| $\sin^2\theta + \cos^2\theta$ | $1$ |
+| $\tan\theta$ | $\frac{\sin\theta}{\cos\theta}$ |
+| $\sin(90^\circ - x)$ | $\cos x$ |
+| $\cos(90^\circ - x)$ | $\sin x$ |
+
+## Hint
+Test each one with an angle you know, like $x = 30^\circ$ or $\theta = 45^\circ$.
+
+## Hint
+In a right triangle, the two acute angles add up to $90^\circ$. So if one angle is $x$, the other is $90^\circ - x$. The side **opposite** one angle is **adjacent** to the other.
+
+## Solution
+- **Pythagorean identity**: $\sin^2\theta + \cos^2\theta = 1$. On the unit circle the point $(\cos\theta, \sin\theta)$ is $1$ away from the center, so $a^2 + b^2 = c^2$ gives $\cos^2\theta + \sin^2\theta = 1^2$.
+- **Tangent**: $\tan\theta = \frac{\sin\theta}{\cos\theta}$, because $\frac{\text{opp}/\text{hyp}}{\text{adj}/\text{hyp}} = \frac{\text{opp}}{\text{adj}}$.
+- **Cofunctions**: $\sin(90^\circ - x) = \cos x$ and $\cos(90^\circ - x) = \sin x$. The side opposite $90^\circ - x$ is the side adjacent to $x$. Check: $\sin 60^\circ = \cos 30^\circ = \frac{\sqrt{3}}{2}$.
+
+**Trap:** $\sin^2\theta$ means $(\sin\theta)^2$, not $\sin(\theta^2)$.

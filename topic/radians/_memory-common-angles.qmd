@@ -1,0 +1,35 @@
+---
+type: memory
+title: Common Angles in Radians
+---
+
+Match each angle in **degrees** to the same angle in **radians**.
+
+| Degrees | Radians |
+|:--------|:--------|
+| $30^\circ$ | $\frac{\pi}{6}$ |
+| $45^\circ$ | $\frac{\pi}{4}$ |
+| $60^\circ$ | $\frac{\pi}{3}$ |
+| $90^\circ$ | $\frac{\pi}{2}$ |
+| $180^\circ$ | $\pi$ |
+| $360^\circ$ | $2\pi$ |
+
+## Hint
+A full circle is $360^\circ = 2\pi$ radians. Start from there.
+
+## Hint
+Halve it: $180^\circ = \pi$. Every other angle is $180^\circ$ divided by something, so its radian measure is $\pi$ divided by the same number.
+
+## Hint
+For example, $180^\circ \div 3 = 60^\circ$, so $60^\circ = \frac{\pi}{3}$. A smaller angle divides $\pi$ by a **larger** number.
+
+## Solution
+Divide $180^\circ = \pi$ by the same number on both sides:
+
+- $180^\circ \div 6 = 30^\circ$, so $30^\circ = \frac{\pi}{6}$.
+- $180^\circ \div 4 = 45^\circ$, so $45^\circ = \frac{\pi}{4}$.
+- $180^\circ \div 3 = 60^\circ$, so $60^\circ = \frac{\pi}{3}$.
+- $180^\circ \div 2 = 90^\circ$, so $90^\circ = \frac{\pi}{2}$.
+- $180^\circ = \pi$, and $360^\circ = 2\pi$ (one full circle).
+
+**Trap:** $\frac{\pi}{6}$ is the **smallest** of these, not the largest. Dividing by 6 makes a smaller piece than dividing by 3.

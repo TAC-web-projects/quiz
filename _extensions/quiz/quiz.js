@@ -163,10 +163,13 @@
         first = null; busy = false; cards = [];
         grid.replaceChildren();
         const found = game.state.found || [];
-        // Face-up: names in table order, then shuffled formulas. Otherwise all shuffled.
-        const order = faceUp
-          ? [...faces.filter(f => f.dataset.side === "name"), ...shuffle(faces.filter(f => f.dataset.side !== "name"))]
-          : shuffle([...faces]);
+        // Two columns: names on the left, formulas on the right, so a name like
+        // "Law of cosines" always sits across from a formula. Formulas are shuffled;
+        // names are too, except on face-up boards (table order, e.g. F, O, I, L).
+        const names = faces.filter(f => f.dataset.side === "name");
+        const formulas = shuffle(faces.filter(f => f.dataset.side !== "name"));
+        if (!faceUp) shuffle(names);
+        const order = names.flatMap((n, i) => [n, formulas[i]]);
         for (const face of order) {
           const btn = h(`<button class="btn btn-outline-primary mm-card"><span class="mm-q">?</span></button>`);
           btn.append(face);
@@ -183,7 +186,10 @@
       resetBtn.onclick = () => { game.save({ found: [], mismatches: 0 }); deal(); };
       deal();
       // Fonts can finish loading after we deal; re-fit the open cards then.
-      document.fonts && document.fonts.ready.then(() => cards.filter(c => c.btn.classList.contains("open")).forEach(fit));
+      const refit = () => cards.filter(c => c.btn.classList.contains("open")).forEach(fit);
+      document.fonts && document.fonts.ready.then(refit);
+      // Saved matches in a closed topic or hidden slide were measured at width 0; re-fit once shown.
+      new ResizeObserver(() => { if (grid.clientWidth > 0) refit(); }).observe(grid);
     },
 
     summary(s) {
@@ -625,7 +631,8 @@
     box.querySelector("[data-quiz-results]").onclick = () => { shown = true; render(); };
     box.querySelector("[data-quiz-reset-all]").onclick = () => {
       if (!confirm("Erase all your progress on this page?")) return;
-      progress = {};
+      // Only this page's games: the other page's progress shares the same store.
+      for (const el of document.querySelectorAll(".quiz-game")) delete progress[el.dataset.game];
       persist();
       location.reload();
     };

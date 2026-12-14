@@ -1,0 +1,27 @@
+---
+type: wordle
+title: 'Amplitude of $f(x) = \frac{1}{2}\cos(3x + \pi)$'
+lhs: "amplitude ="
+answer: 1 ÷ 2
+keys: 1 2 3 π ÷ −
+---
+
+## Hint
+The amplitude is the number in front of $\cos$.
+
+## Hint
+$\cos$ goes from $-1$ to $1$. Multiplying by $\frac{1}{2}$ makes $f$ go from $-\frac{1}{2}$ to $\frac{1}{2}$.
+
+## Solution
+**Answer:** $\frac{1}{2}$
+
+The amplitude of $A\cos(Bx + C)$ is $\lvert A \rvert = \frac{1}{2}$. Check with the graph rule:
+$$
+\begin{aligned}
+    \frac{\max - \min}{2} &= \frac{\frac{1}{2} - \left(-\frac{1}{2}\right)}{2} \\
+                          &= \frac{1}{2}
+\end{aligned}
+$$
+
+- **$3$**: $3$ is $B$. It changes the period, not the height.
+- **$\pi$**: the $+\pi$ inside slides the wave sideways. It changes neither the height nor the period.

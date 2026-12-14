@@ -1,0 +1,27 @@
+---
+type: wordle
+title: 'Period of $y = 5\cos(4x)$'
+lhs: "period ="
+answer: π ÷ 2
+keys: 1 2 4 5 π ÷
+---
+
+## Hint
+Period $= \frac{2\pi}{B}$. Which number is $B$?
+
+## Hint
+$B = 4$. Simplify $\frac{2\pi}{4}$.
+
+## Solution
+**Answer:** $\frac{\pi}{2}$
+
+$$
+\begin{aligned}
+    \text{period} &= \frac{2\pi}{B} \\
+                  &= \frac{2\pi}{4} \\
+                  &= \frac{\pi}{2}
+\end{aligned}
+$$
+
+- **$\frac{2\pi}{5}$**: $5$ is $A$, the amplitude. The period uses $B$, the number multiplying $x$.
+- **$8\pi$**: this is $2\pi \cdot 4$. Divide by $B$, don't multiply.

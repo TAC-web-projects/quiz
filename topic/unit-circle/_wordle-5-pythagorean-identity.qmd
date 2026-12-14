@@ -1,0 +1,28 @@
+---
+type: wordle
+title: Pythagorean identity
+lhs: "sin²θ +"
+answer: cos²θ = 1
+keys: sin²θ cos²θ tan²θ = 0 1 2
+---
+
+Complete the identity. It is true for every angle $\theta$.
+
+## Hint
+Test it with $\theta = 90^\circ$: $\sin 90^\circ = 1$ and $\cos 90^\circ = 0$.
+
+## Hint
+On the unit circle, the point at angle $\theta$ is $(\cos\theta, \sin\theta)$, and its distance from the center is $1$. Use $a^2 + b^2 = c^2$.
+
+## Solution
+**Answer:** $\sin^2\theta + \cos^2\theta = 1$
+
+The point $(\cos\theta, \sin\theta)$ is on a circle of radius $1$, so by the Pythagorean theorem
+$$
+(\cos\theta)^2 + (\sin\theta)^2 = 1^2
+$$
+
+Check with $\theta = 30^\circ$: $\left(\frac{1}{2}\right)^2 + \left(\frac{\sqrt{3}}{2}\right)^2 = \frac{1}{4} + \frac{3}{4} = 1$.
+
+- **$\tan^2\theta$**: $\sin^2\theta + \tan^2\theta$ is not always $1$. At $\theta = 45^\circ$ it is $\frac{1}{2} + 1 = \frac{3}{2}$.
+- **$= 2$**: each of $\sin^2\theta$ and $\cos^2\theta$ is at most $1$, and when one is $1$ the other is $0$.

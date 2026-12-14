@@ -1,0 +1,25 @@
+---
+type: wordle
+title: Law of cosines
+lhs: "c² = a² + b² −"
+answer: 2 a b cos C
+keys: 2 a b c sin cos A B C
+---
+
+In triangle $ABC$, side $c$ is opposite angle $C$. Complete the law of cosines.
+
+## Hint
+Without the last term, it would be the Pythagorean theorem. The last term fixes it for angles that are not $90^\circ$.
+
+## Hint
+The angle in the last term is the one **opposite** side $c$, the side on the left.
+
+## Solution
+**Answer:** $c^2 = a^2 + b^2 - 2ab\cos C$
+
+When $C = 90^\circ$, $\cos C = 0$, so the last term disappears and you get $c^2 = a^2 + b^2$.
+
+Use it when you know all 3 sides and no angles, or 2 sides and the angle between them.
+
+- **$\cos A$** or **$\cos B$**: the angle must be $C$, the one opposite side $c$ on the left.
+- **Forgetting the 2**: $c^2 \neq a^2 + b^2 - ab\cos C$.

@@ -1,0 +1,29 @@
+---
+type: wordle
+title: 'Determinant of $\begin{bmatrix} a & b \\ c & d \end{bmatrix}$'
+lhs: "det ="
+answer: a d − b c
+keys: a b c d + − ×
+---
+
+Write each product in alphabetical order (like $ad$, not $da$).
+
+## Hint
+Multiply along the two diagonals, then subtract.
+
+## Hint
+Which diagonal comes first? The one that starts at the top-left corner, $a$.
+
+## Solution
+**Answer:** $\det \begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad - bc$
+
+Main diagonal ($a$ to $d$) minus the other diagonal ($b$ to $c$). For example,
+$$
+\begin{aligned}
+    \det \begin{bmatrix} 3 & 2 \\ 1 & 4 \end{bmatrix} &= 3 \cdot 4 - 2 \cdot 1 \\
+                                                    &= 10
+\end{aligned}
+$$
+
+- **$bc - ad$**: the subtraction is backward, which flips the sign of the answer.
+- **$ad + bc$**: the two diagonals are subtracted, not added.

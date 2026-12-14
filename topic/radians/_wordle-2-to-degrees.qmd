@@ -1,0 +1,30 @@
+---
+type: wordle
+title: Radians to degrees
+lhs: "degrees = radians ×"
+answer: 180 ÷ π
+keys: π 180 360 2 ÷ ×
+---
+
+What do you multiply an angle in radians by to get it in degrees?
+
+## Hint
+It is the flip of the degrees-to-radians multiplier.
+
+## Hint
+Check your answer with $\pi$ radians: it must come out to $180^\circ$.
+
+## Solution
+**Answer:** $\text{degrees} = \text{radians} \times \frac{180}{\pi}$
+
+Check with $\frac{\pi}{3}$:
+$$
+\begin{aligned}
+    \frac{\pi}{3} \times \frac{180}{\pi} &= \frac{180}{3} \\
+                                         &= 60^\circ
+\end{aligned}
+$$
+
+The $\pi$ in the numerator (top) cancels the $\pi$ in the denominator (bottom), which is a quick sign you picked the right multiplier.
+
+- **$\frac{\pi}{180}$**: this goes from degrees to radians. With it, $\pi$ radians would become $\frac{\pi^2}{180} \approx 0.05$, not $180$.

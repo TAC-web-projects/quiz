@@ -1,0 +1,29 @@
+---
+type: wordle
+title: 'Simplify $i^{23}$'
+lhs: "i²³ ="
+answer: − i
+keys: 1 i − +
+---
+
+## Hint
+The powers of $i$ repeat every 4: $i, -1, -i, 1$.
+
+## Hint
+$23 = 20 + 3$, and $20$ is a multiple of $4$. What is $i^{20}$?
+
+## Solution
+**Answer:** $i^{23} = -i$
+
+$$
+\begin{aligned}
+    i^{23} &= i^{20} \cdot i^3 \\
+           &= (i^4)^5 \cdot i^3 \\
+           &= 1^5 \cdot (-i) \\
+           &= -i
+\end{aligned}
+$$
+
+Shortcut: divide the exponent by 4 and use the remainder. $23 \div 4 = 5$ remainder $3$, so $i^{23} = i^3 = -i$.
+
+- **$-1$**: that is $i^2$ (remainder 2). Check the remainder: $23 - 20 = 3$.

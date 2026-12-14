@@ -1,0 +1,21 @@
+---
+type: wordle
+title: 'Rewrite $\log_b x = y$ as an exponent equation'
+lhs: "log_b x = y means"
+answer: b ʸ = x
+keys: b x y ʸ ˣ ᵇ =
+---
+
+## Hint
+The base of the logarithm is also the base of the power.
+
+## Hint
+Try numbers: $\log_2 8 = 3$. Which is true, $2^3 = 8$ or $3^2 = 8$?
+
+## Solution
+**Answer:** $b^y = x$
+
+The logarithm $y$ is the exponent. The base $b$ stays the base. For example, $\log_2 8 = 3$ means $2^3 = 8$.
+
+- **$x^y = b$**: with numbers this says $8^3 = 2$, which is false.
+- **$y^b = x$**: with numbers this says $3^2 = 8$, which is false.

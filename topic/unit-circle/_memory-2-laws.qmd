@@ -1,0 +1,30 @@
+---
+type: memory
+title: Triangle Laws & the Unit Circle
+---
+
+In triangle $ABC$, side $a$ is opposite angle $A$, side $b$ is opposite angle $B$, and side $c$ is opposite angle $C$.
+
+| Name | Formula |
+|:-----|:--------|
+| Law of sines | $\frac{\sin A}{a} = \frac{\sin B}{b}$ |
+| Law of cosines | $c^2 = a^2 + b^2 - 2ab\cos C$ |
+| Pythagorean theorem (only when $C = 90^\circ$) | $c^2 = a^2 + b^2$ |
+| Point on the unit circle at angle $\theta$ | $(\cos\theta, \sin\theta)$ |
+
+## Hint
+Only one of these works for right triangles only. The two laws work for **any** triangle.
+
+## Hint
+The law of sines compares an angle with the side **opposite** it, so each fraction uses one letter twice (once as a capital, once small).
+
+## Hint
+On the unit circle (radius $1$), the $x$-coordinate goes with cosine. Think "$c$" comes before "$s$", like $x$ comes before $y$.
+
+## Solution
+- **Law of sines**: $\frac{\sin A}{a} = \frac{\sin B}{b} = \frac{\sin C}{c}$. Use it when you know an angle and the side opposite it.
+- **Law of cosines**: $c^2 = a^2 + b^2 - 2ab\cos C$. Use it when you know all 3 sides (and no angles), or 2 sides and the angle between them.
+- **Pythagorean theorem**: $c^2 = a^2 + b^2$. This is the law of cosines with $C = 90^\circ$: since $\cos 90^\circ = 0$, the last term is $0$.
+- **Unit circle**: the point at angle $\theta$ is $(\cos\theta, \sin\theta)$.
+
+**Trap:** don't use $c^2 = a^2 + b^2$ unless the triangle has a right angle.

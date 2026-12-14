@@ -1,6 +1,11 @@
 ---
 title: "Practice Quiz"
+format:
+  html:
+    toc: false
 ---
+
+[Advanced topics (last 15 questions) →](advanced.qmd)
 
 Practice the formulas one topic at a time. Tap a topic to open or close it.
 Your progress is saved on this device, and **Check your results** at the bottom shows your score for each topic.

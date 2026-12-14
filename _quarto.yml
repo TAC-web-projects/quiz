@@ -1,18 +1,18 @@
 project:
   type: website
   output-dir: docs
-  # Only index.qmd is a page. Question files (topic/**/_*.qmd), archive/,
+  # Only index.qmd and advanced.qmd are pages. Question files (topic/**/_*.qmd), archive/,
   # _README/ and the .md notes are pulled in or ignored, never rendered alone.
   render:
     - index.qmd
+    - advanced.qmd
 
 
 website:
   title: "TAC"
-  site-url: https://triangleacademiccoach.com/ACT-MATH-training/
   navbar:
     left:
-      - href: https://triangleacademiccoach.com
+      - href: index.qmd
         text: Home
 
 format:
@@ -21,17 +21,16 @@ format:
       - cosmo
       - brand
     css: styles.css
-    toc: false
+    toc: true
     # MathJax with SVG output: formulas are drawn as vector shapes, so they look
     # right even where MathJax's web fonts can't load (some phones, networks and
     # embedded previews), which otherwise squeezes letters and clips descenders.
     html-math-method:
       method: mathjax
       url: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"
+    format:
+    include-in-header: login-header.html
     include-before-body: login.html
-    include-in-header: 
-      - text: <meta name="robots" content="noindex">
-    
 
 # The quiz filter (our _extensions/quiz) runs first, before Quarto reads the
 # page (`at: pre-ast`), so the callouts/tabsets it writes are handled exactly

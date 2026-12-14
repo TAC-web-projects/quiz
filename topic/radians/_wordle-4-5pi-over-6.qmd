@@ -1,0 +1,28 @@
+---
+type: wordle
+title: '$\frac{5\pi}{6}$ in degrees'
+lhs: "5π/6 ="
+answer: 1 5 0 °
+keys: 0 1 2 3 5 6 ° π
+---
+
+Write $\frac{5\pi}{6}$ radians in degrees.
+
+## Hint
+Multiply by $\frac{180}{\pi}$, or replace $\pi$ with $180^\circ$.
+
+## Hint
+$\frac{\pi}{6} = 30^\circ$. How many of those are in $\frac{5\pi}{6}$?
+
+## Solution
+**Answer:** $\frac{5\pi}{6} = 150^\circ$
+
+$$
+\begin{aligned}
+    \frac{5\pi}{6} \times \frac{180}{\pi} &= \frac{5 \cdot 180}{6} \\
+                                         &= 5 \cdot 30 \\
+                                         &= 150^\circ
+\end{aligned}
+$$
+
+- **$30^\circ$**: that is only $\frac{\pi}{6}$. The $5$ in the numerator (top) makes it 5 times as big.
