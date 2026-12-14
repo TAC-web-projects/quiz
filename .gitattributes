@@ -1,0 +1,4 @@
+# Store every text file with LF line endings, whatever the editor or OS uses.
+# (CRLF endings broke scripts/check.sh and .gitignore on Linux, Dec 2026.)
+* text=auto eol=lf
+*.sh text eol=lf
