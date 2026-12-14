@@ -1,0 +1,31 @@
+---
+type: wordle
+title: 'Sine of $45^\circ$'
+lhs: "sin 45° ="
+answer: √2 ÷ 2
+keys: 2 3 4 √2 √3 ÷
+---
+
+Give the exact value, with no square root in the denominator (bottom).
+
+## Hint
+Use the 45-45-90 triangle and SOH.
+
+## Hint
+The 45-45-90 triangle has sides $1$, $1$ and $\sqrt{2}$. That gives $\frac{1}{\sqrt{2}}$. Now multiply the numerator and denominator by $\sqrt{2}$.
+
+## Solution
+**Answer:** $\sin 45^\circ = \frac{\sqrt{2}}{2}$
+
+$$
+\begin{aligned}
+    \sin 45^\circ &= \frac{\text{opp}}{\text{hyp}} \\
+                  &= \frac{1}{\sqrt{2}} \\
+                  &= \frac{1}{\sqrt{2}} \cdot \frac{\sqrt{2}}{\sqrt{2}} \\
+                  &= \frac{\sqrt{2}}{2}
+\end{aligned}
+$$
+
+$\frac{1}{\sqrt{2}}$ and $\frac{\sqrt{2}}{2}$ are the same number (about $0.707$). ACT answer choices usually use $\frac{\sqrt{2}}{2}$.
+
+- **$\frac{\sqrt{3}}{2}$**: that is for $30^\circ$ or $60^\circ$, not $45^\circ$.

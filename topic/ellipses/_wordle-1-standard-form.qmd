@@ -1,0 +1,25 @@
+---
+type: wordle
+title: 'Ellipse with center $(h, k)$'
+lhs: "(x−h)² ÷ a² +"
+answer: (y−k)² ÷ b² = 1
+keys: (x−h)² (y−k)² (y+k)² a² b² ÷ + = 0 1
+---
+
+Complete the standard form of an ellipse.
+
+## Hint
+It looks like the $x$ part, but for $y$.
+
+## Hint
+Compare it with a circle: $(x-h)^2 + (y-k)^2 = r^2$. What is the right side for an ellipse?
+
+## Solution
+**Answer:** $\frac{(x-h)^2}{a^2} + \frac{(y-k)^2}{b^2} = 1$
+
+The center is $(h, k)$. $a$ is half the horizontal axis and $b$ is half the vertical axis.
+
+If $a = b = r$, multiplying both sides by $r^2$ gives the circle $(x-h)^2 + (y-k)^2 = r^2$. A circle is an ellipse with equal axes.
+
+- **$(y+k)^2$**: the center has $-k$ in the formula, just like $-h$.
+- **$= 0$**: the right side of an ellipse in standard form is always $1$.

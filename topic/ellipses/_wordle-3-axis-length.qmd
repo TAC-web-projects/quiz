@@ -1,0 +1,31 @@
+---
+type: wordle
+title: 'Length of the major axis of $\frac{(x-2)^2}{9} + \frac{(y+5)^2}{36} = 1$'
+lhs: "length ="
+answer: 1 2
+keys: 0 1 2 3 4 6 8 9
+---
+
+The major axis is the longer one.
+
+## Hint
+Find $a$ and $b$. Remember that the denominators (bottoms) are $a^2$ and $b^2$.
+
+## Hint
+$a^2 = 9$ and $b^2 = 36$. Which one is bigger, and how long is that whole axis?
+
+## Solution
+**Answer:** $12$
+
+$$
+\begin{aligned}
+    b^2 &= 36 \\
+    b   &= 6 \\
+    2b  &= 12
+\end{aligned}
+$$
+
+Since $b = 6 > a = 3$, the major axis is vertical and has length $2b = 12$. The vertices are $(2,\ -5 \pm 6)$, which are $(2, 1)$ and $(2, -11)$.
+
+- **$6$**: that is $b$, only half of the axis. It is also $2a$, the length of the minor (shorter) axis.
+- **$36$**: that is $b^2$. Take the square root first.

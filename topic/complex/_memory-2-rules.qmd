@@ -1,0 +1,45 @@
+---
+type: memory
+title: Complex Number Rules
+---
+
+Match each expression to its simplified form.
+
+| Expression | Simplified |
+|:-----------|:-----------|
+| $\sqrt{-1}$ | $i$ |
+| Conjugate of $a + bi$ | $a - bi$ |
+| $(a + bi)(a - bi)$ | $a^2 + b^2$ |
+| $(a + bi) + (c + di)$ | $(a + c) + (b + d)i$ |
+| $(a + bi)(c + di)$ | $(ac - bd) + (ad + bc)i$ |
+
+## Hint
+Treat $i$ like a variable, then replace every $i^2$ with $-1$.
+
+## Hint
+Only one result has no $i$ in it. Which expression makes the $i$ terms cancel?
+
+## Hint
+Adding combines like terms: real parts with real parts, $i$ terms with $i$ terms.
+
+## Solution
+- $\sqrt{-1} = i$ is the definition, so $i^2 = -1$.
+- The **conjugate** of $a + bi$ flips the sign in the middle: $a - bi$.
+- **Conjugates multiply to a real number**:
+$$
+\begin{aligned}
+    (a + bi)(a - bi) &= a^2 - abi + abi - b^2 i^2 \\
+                     &= a^2 - b^2(-1) \\
+                     &= a^2 + b^2
+\end{aligned}
+$$
+- **Adding**: $(a + bi) + (c + di) = (a + c) + (b + d)i$.
+- **Multiplying** with FOIL:
+$$
+\begin{aligned}
+    (a + bi)(c + di) &= ac + adi + bci + bd\,i^2 \\
+                     &= (ac - bd) + (ad + bc)i
+\end{aligned}
+$$
+
+**Trap:** $(a + bi)(a - bi) \neq a^2 - b^2$. The $i^2 = -1$ turns the minus into a plus.

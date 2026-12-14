@@ -1,0 +1,22 @@
+---
+type: wordle
+title: 'Size of $AB$ when $A$ is $m \times n$ and $B$ is $n \times p$'
+lhs: "AB is"
+answer: m × p
+keys: m n p ×
+---
+
+## Hint
+Write the sizes next to each other: $(m \times n) \cdot (n \times p)$. Which numbers have to match?
+
+## Hint
+Try numbers: a $2 \times 3$ matrix times a $3 \times 5$ matrix. How many rows and columns does the answer have?
+
+## Solution
+**Answer:** $AB$ is $m \times p$
+
+The inside numbers ($n$ and $n$) must match, and they "cancel". The outside numbers give the size: rows from $A$, columns from $B$.
+
+For example, $(2 \times 3) \cdot (3 \times 5)$ is $2 \times 5$.
+
+- **$n \times n$**: those are the numbers that must match, not the size of the answer.

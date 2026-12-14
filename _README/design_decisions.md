@@ -4,13 +4,29 @@ The site owner made these decisions when the quiz was restructured (Nov 2026).
 Follow them unless the owner changes them, and update this file when they do.
 
 ## Page & audience
-- **One page only** (`index.qmd`). Students scroll and never navigate to another
-  page. Each topic is a big collapsible header on that page.
+- **Two pages** (Dec 2026): `index.qmd` (the basics) and `advanced.qmd`
+  (topics from the last 15 questions of the ACT math test). Within a page,
+  students scroll and never navigate. Each topic is a big collapsible header.
+  The pages link to each other with a plain link at the top (not navbar tabs).
+  Each page has its own **Check your results** box, and **Reset all progress**
+  only erases the games on that page (both pages share one localStorage entry,
+  keyed by `topic-slug/filename`).
 - **First topic starts open**, and the others are collapsed. Topics open and close
   **independently** (not an accordion), so several can be open at once.
 - Students are mostly **on phones**: everything must work at phone width with no
   sideways scrolling. Memory cards are 2 columns on phones, and formulas never wrap.
 - Short student intro at the top. (The old note to David was removed.)
+
+## Advanced page (Dec 2026)
+- First topics, chosen by the owner: radians/degrees, unit circle values plus
+  law of sines/cosines, matrices (product size, row-times-column, 2×2
+  determinant), ellipses (standard form, center, axis lengths, vertices), and
+  complex numbers (powers of $i$, multiplying, conjugates and dividing).
+- **Ellipse convention**: follow the owner's strategy sheet. $a$ is under the
+  $x$ term and $b$ under the $y$ term, so the horizontal axis is $2a$ and the
+  vertical axis is $2b$, and $a$ is *not* always the larger one.
+- The owner's strategy/formula sheets are private reference material. They are
+  never committed to the repo or published.
 
 ## Content organization
 - **One file per game**: `topic/<topic>/_<name>.qmd`. Front matter `type:` says
@@ -18,7 +34,7 @@ Follow them unless the owner changes them, and update this file when they do.
   is easy to find and edit by hand.
 - **Auto-discovery**: every `_*.qmd` in a topic folder is included, **sorted by
   filename**. Adding a game means adding a file, and nothing else changes.
-- **`index.qmd` has one line per topic** (`::: {.topic folder=... title=...}`). Order
+- **Each page (`index.qmd`, `advanced.qmd`) has one line per topic** (`::: {.topic folder=... title=...}`). Order
   there is the order on the page. Quarto's `{{< include >}}` was not used for
   this because it can't take wildcards.
 - Question files never render as their own pages. This is enforced **twice**: the

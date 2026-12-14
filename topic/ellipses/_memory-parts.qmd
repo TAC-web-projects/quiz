@@ -1,0 +1,42 @@
+---
+type: memory
+title: Parts of an Ellipse
+---
+
+For the ellipse $\frac{(x-h)^2}{a^2} + \frac{(y-k)^2}{b^2} = 1$, match each part to its formula.
+
+| Part | Formula |
+|:-----|:--------|
+| Center | $(h, k)$ |
+| Length of the horizontal axis | $2a$ |
+| Length of the vertical axis | $2b$ |
+| Vertices when $a > b$ | $(h \pm a,\ k)$ |
+| Vertices when $b > a$ | $(h,\ k \pm b)$ |
+
+## Hint
+$a$ is under the $x$ part, and $x$ is the horizontal direction. $b$ is under the $y$ part (vertical).
+
+## Hint
+$a$ and $b$ are **half** of each axis: the distance from the center to the edge.
+
+```{.tikz}
+\begin{tikzpicture}
+  \draw[circ] (0,0) ellipse (2.2 and 1.2);
+  \node[center dot] at (0,0) {};
+  \draw[seg, dashed, red!65!black] (0,0) -- (2.2,0) node[midway, below] {$a$};
+  \draw[seg, dashed, blue!65!black] (0,0) -- (0,1.2) node[midway, left] {$b$};
+  \node[below left, font=\footnotesize] at (0,0) {$(h, k)$};
+\end{tikzpicture}
+```
+
+## Hint
+The vertices are the two ends of the **longer** (major) axis.
+
+## Solution
+- **Center**: $(h, k)$. Watch the signs: $(x - 2)^2$ means $h = 2$, and $(y + 5)^2$ means $k = -5$.
+- **Horizontal axis**: $a$ goes from the center to the side, so the whole axis is $2a$.
+- **Vertical axis**: $b$ goes from the center to the top, so the whole axis is $2b$.
+- **Vertices when $a > b$**: the long axis is horizontal, so move $a$ left and right: $(h \pm a,\ k)$.
+- **Vertices when $b > a$**: the long axis is vertical, so move $b$ up and down: $(h,\ k \pm b)$.
+
+**Trap:** $a^2$ and $b^2$ are under the fractions. Take the square root before you use them: if $b^2 = 36$, then $b = 6$.

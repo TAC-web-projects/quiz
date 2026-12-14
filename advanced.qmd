@@ -1,0 +1,35 @@
+---
+title: "Advanced Practice"
+format:
+  html:
+    toc: false
+---
+
+[← Back to the basics](index.qmd)
+
+These topics come up in the **last 15 questions** of the ACT math test. Tap a topic to open or close it.
+Your progress is saved on this device, and **Check your results** at the bottom shows your score for each topic.
+
+<!--
+  TOPICS: one line per topic, same format as index.qmd. Every _*.qmd file in
+  the folder is added automatically. Order here = order on the page; the first
+  topic starts open.
+-->
+
+::: {.topic folder="topic/radians" title="Radians & Degrees"}
+:::
+
+::: {.topic folder="topic/unit-circle" title="Unit Circle & Triangle Laws"}
+:::
+
+::: {.topic folder="topic/matrices" title="Matrices"}
+:::
+
+::: {.topic folder="topic/ellipses" title="Ellipses"}
+:::
+
+::: {.topic folder="topic/complex" title="Complex Numbers"}
+:::
+
+::: {.quiz-results}
+:::

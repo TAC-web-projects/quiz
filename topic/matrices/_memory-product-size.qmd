@@ -1,0 +1,32 @@
+---
+type: memory
+title: Size of a Matrix Product
+---
+
+Each left card is the size of matrix $A$ times the size of matrix $B$, written as rows $\times$ columns. Match it to the size of the product $AB$.
+
+| $A \cdot B$ | Size of $AB$ |
+|:------------|:-------------|
+| $(2 \times 3) \cdot (3 \times 4)$ | $2 \times 4$ |
+| $(3 \times 2) \cdot (2 \times 2)$ | $3 \times 2$ |
+| $(1 \times 3) \cdot (3 \times 1)$ | $1 \times 1$ |
+| $(3 \times 1) \cdot (1 \times 3)$ | $3 \times 3$ |
+| $(2 \times 3) \cdot (2 \times 3)$ | $\text{undefined}$ |
+
+## Hint
+A product $AB$ is defined only when the columns of $A$ match the rows of $B$: the two **inside** numbers must be equal.
+
+## Hint
+When the inside numbers match, the size of $AB$ is the two **outside** numbers: $(m \times \textcolor{#A60000}{n}) \cdot (\textcolor{#A60000}{n} \times p)$ gives $m \times p$.
+
+## Solution
+Check the inside numbers, then read the outside numbers:
+
+- $(2 \times \textcolor{#A60000}{3}) \cdot (\textcolor{#A60000}{3} \times 4)$: inside $3 = 3$, so $AB$ is $2 \times 4$.
+- $(3 \times \textcolor{#A60000}{2}) \cdot (\textcolor{#A60000}{2} \times 2)$: inside $2 = 2$, so $AB$ is $3 \times 2$.
+- $(1 \times \textcolor{#A60000}{3}) \cdot (\textcolor{#A60000}{3} \times 1)$: inside $3 = 3$, so $AB$ is $1 \times 1$ (a single number).
+- $(3 \times \textcolor{#A60000}{1}) \cdot (\textcolor{#A60000}{1} \times 3)$: inside $1 = 1$, so $AB$ is $3 \times 3$.
+- $(2 \times \textcolor{#A60000}{3}) \cdot (\textcolor{#A60000}{2} \times 3)$: inside $3 \neq 2$, so $AB$ is **undefined**.
+
+- **Same size is not enough**: two $2 \times 3$ matrices can be added, but not multiplied.
+- **Order matters**: $(1 \times 3)(3 \times 1)$ is $1 \times 1$, but $(3 \times 1)(1 \times 3)$ is $3 \times 3$.

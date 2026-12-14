@@ -1,0 +1,33 @@
+---
+type: wordle
+title: 'Top-left entry of $\begin{bmatrix} a & b \\ c & d \end{bmatrix}\begin{bmatrix} e & f \\ g & h \end{bmatrix}$'
+lhs: "top-left ="
+answer: a e + b g
+keys: a b c d e f g h + ×
+---
+
+Write each product with the letter from the left matrix first (like $ae$, not $ea$).
+
+## Hint
+An entry of a product is **row times column**. The top-left entry uses row 1 of the left matrix and column 1 of the right matrix.
+
+## Hint
+Row 1 is $a \;\; b$. Column 1 is $e$ over $g$. Multiply the first numbers together and the second numbers together, then add.
+
+## Solution
+**Answer:** $ae + bg$
+
+Row 1 of the left matrix times column 1 of the right matrix:
+$$
+\begin{bmatrix} \textcolor{#A60000}{a} & \textcolor{#A60000}{b} \\ c & d \end{bmatrix}
+\begin{bmatrix} \textcolor{#A60000}{e} & f \\ \textcolor{#A60000}{g} & h \end{bmatrix}
+\;\to\; ae + bg
+$$
+
+The full product is
+$$
+\begin{bmatrix} ae + bg & af + bh \\ ce + dg & cf + dh \end{bmatrix}
+$$
+
+- **$ae$ alone**: matrices are not multiplied entry by entry. Every entry of the product is a sum.
+- **$ae + cg$**: that uses column 1 of the left matrix. Always use a **row** of the left matrix.

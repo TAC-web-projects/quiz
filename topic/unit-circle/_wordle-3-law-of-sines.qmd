@@ -1,0 +1,23 @@
+---
+type: wordle
+title: Law of sines
+lhs: "sin A ÷ a ="
+answer: sin B ÷ b
+keys: sin cos A B C a b c ÷ ×
+---
+
+In triangle $ABC$, side $a$ is opposite angle $A$ and side $b$ is opposite angle $B$. Complete the law of sines.
+
+## Hint
+Both sides of the equation have the same shape.
+
+## Hint
+Each fraction pairs an angle with the side **opposite** it.
+
+## Solution
+**Answer:** $\frac{\sin A}{a} = \frac{\sin B}{b}$ $\left(= \frac{\sin C}{c}\right)$
+
+Use it when you know an angle and its opposite side, plus one more side or angle. It works for any triangle, not just right triangles.
+
+- **$\frac{\sin B}{a}$**: angle $B$ is not opposite side $a$. Always keep each angle with its own opposite side.
+- **$\cos B$**: the law of sines uses sine only. Cosine is in the law of cosines.

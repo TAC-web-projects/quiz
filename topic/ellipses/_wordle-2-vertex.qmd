@@ -1,0 +1,23 @@
+---
+type: wordle
+title: 'Top vertex when $b > a$'
+lhs: "top vertex ="
+answer: ( h , k + b )
+keys: ( ) , h k a b + −
+---
+
+For $\frac{(x-h)^2}{a^2} + \frac{(y-k)^2}{b^2} = 1$ with $b > a$, give the coordinates of the **top** vertex.
+
+## Hint
+If $b > a$, the long (major) axis is vertical. The vertices are the ends of the long axis.
+
+## Hint
+Start at the center $(h, k)$. Which coordinate changes when you move straight up?
+
+## Solution
+**Answer:** $(h,\ k + b)$
+
+From the center $(h, k)$, move up by $b$: $x$ stays $h$, and $y$ becomes $k + b$. The bottom vertex is $(h,\ k - b)$.
+
+- **$(h + a,\ k)$**: that is the right end of the horizontal axis. When $b > a$ it is not a vertex.
+- **$(h,\ k + 2b)$**: $2b$ is the length of the whole axis. From the center you only go half of it, $b$.

@@ -1,0 +1,66 @@
+---
+type: memory
+title: Unit Circle Values
+---
+
+Match each trig value to its exact number.
+
+| Trig value | Exact value |
+|:-----------|:------------|
+| $\sin 30^\circ$ | $\frac{1}{2}$ |
+| $\cos 30^\circ$ | $\frac{\sqrt{3}}{2}$ |
+| $\cos 45^\circ$ | $\frac{\sqrt{2}}{2}$ |
+| $\tan 45^\circ$ | $1$ |
+| $\tan 60^\circ$ | $\sqrt{3}$ |
+| $\cos 90^\circ$ | $0$ |
+
+## Hint
+Use the two special right triangles and SOH CAH TOA.
+
+## Hint
+Here are the side lengths of the special right triangles. The hypotenuse is the longest side.
+
+```{.tikz}
+\begin{tikzpicture}[scale=1.5]
+  % ---- (a) 30-60-90 ----
+  \coordinate (A) at (0,0); \coordinate (B) at ({sqrt(3)},0); \coordinate (C) at ({sqrt(3)},1);
+  \draw[seg] (A) -- (B) -- (C) -- cycle;
+  \draw ($(B)+(-0.15,0)$) -- ++(0,0.15) -- ++(0.15,0);
+  \pic[draw, "$30^\circ$", angle eccentricity=1.8, angle radius=0.5cm, font=\footnotesize] {angle = B--A--C};
+  \pic[draw, "$60^\circ$", angle eccentricity=1.6, angle radius=0.3cm, font=\footnotesize] {angle = A--C--B};
+  \node[below] at ($(A)!0.5!(B)$) {$\sqrt{3}$};
+  \node[right] at ($(B)!0.5!(C)$) {$1$};
+  \node[above left] at ($(A)!0.5!(C)$) {$2$};
+  \node at (0.87,-0.6) {\small (a) 30-60-90};
+  % ---- (b) 45-45-90 ----
+  \begin{scope}[shift={(2.8,0)}]
+    \coordinate (D) at (0,0); \coordinate (E) at (1.2,0); \coordinate (F) at (1.2,1.2);
+    \draw[seg] (D) -- (E) -- (F) -- cycle;
+    \draw ($(E)+(-0.15,0)$) -- ++(0,0.15) -- ++(0.15,0);
+    \pic[draw, "$45^\circ$", angle eccentricity=1.8, angle radius=0.45cm, font=\footnotesize] {angle = E--D--F};
+    \node[below] at ($(D)!0.5!(E)$) {$1$};
+    \node[right] at ($(E)!0.5!(F)$) {$1$};
+    \node[above left] at ($(D)!0.5!(F)$) {$\sqrt{2}$};
+    \node at (0.6,-0.6) {\small (b) 45-45-90};
+  \end{scope}
+\end{tikzpicture}
+```
+
+## Hint
+On the unit circle, the point at angle $\theta$ is $(\cos\theta, \sin\theta)$. The point at $90^\circ$ is straight up, at $(0, 1)$.
+
+## Solution
+From the 30-60-90 triangle (sides $1$, $\sqrt{3}$, $2$), looking from the $30^\circ$ angle: opposite $= 1$, adjacent $= \sqrt{3}$, hypotenuse $= 2$.
+
+- $\sin 30^\circ = \frac{\text{opp}}{\text{hyp}} = \frac{1}{2}$
+- $\cos 30^\circ = \frac{\text{adj}}{\text{hyp}} = \frac{\sqrt{3}}{2}$
+- $\tan 60^\circ$: from the $60^\circ$ angle, opposite $= \sqrt{3}$ and adjacent $= 1$, so $\tan 60^\circ = \frac{\sqrt{3}}{1} = \sqrt{3}$.
+
+From the 45-45-90 triangle (sides $1$, $1$, $\sqrt{2}$):
+
+- $\cos 45^\circ = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$
+- $\tan 45^\circ = \frac{1}{1} = 1$
+
+The point at $90^\circ$ on the unit circle is $(0, 1)$, so $\cos 90^\circ = 0$.
+
+- **Mixing up $\frac{1}{2}$ and $\frac{\sqrt{3}}{2}$**: $\frac{1}{2}$ is the smaller number, and the side opposite the smaller angle ($30^\circ$) is the shorter leg. So $\sin 30^\circ = \frac{1}{2}$ and $\cos 30^\circ = \frac{\sqrt{3}}{2}$.

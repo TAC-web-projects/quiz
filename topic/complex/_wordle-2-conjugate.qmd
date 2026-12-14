@@ -1,0 +1,29 @@
+---
+type: wordle
+title: 'Conjugate product $(a + bi)(a - bi)$'
+lhs: "(a + bi)(a − bi) ="
+answer: a² + b²
+keys: a² b² + − i 2ab
+---
+
+## Hint
+FOIL it out. The two middle terms cancel.
+
+## Hint
+The last term is $(bi)(-bi) = -b^2 i^2$. What is $i^2$?
+
+## Solution
+**Answer:** $(a + bi)(a - bi) = a^2 + b^2$
+
+$$
+\begin{aligned}
+    (a + bi)(a - bi) &= a^2 - abi + abi - b^2 i^2 \\
+                     &= a^2 - b^2 i^2 \\
+                     &= a^2 - b^2(-1) \\
+                     &= a^2 + b^2
+\end{aligned}
+$$
+
+This is why you multiply by the conjugate to divide: it turns the denominator (bottom) into a real number.
+
+- **$a^2 - b^2$**: this forgets that $i^2 = -1$.

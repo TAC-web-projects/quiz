@@ -1,0 +1,33 @@
+---
+type: memory
+title: Powers of i
+---
+
+Match each power of $i$ to its value. ($i = \sqrt{-1}$.)
+
+| Power | Value |
+|:------|:------|
+| $i^1$ | $i$ |
+| $i^2$ | $-1$ |
+| $i^3$ | $-i$ |
+| $i^4$ | $1$ |
+
+## Hint
+Start with the definition: $i^2 = -1$.
+
+## Hint
+Each power is the one before it times $i$. For example, $i^3 = i^2 \cdot i$.
+
+## Solution
+$$
+\begin{aligned}
+    i^1 &= i \\
+    i^2 &= -1 \\
+    i^3 &= i^2 \cdot i = -i \\
+    i^4 &= i^2 \cdot i^2 = (-1)(-1) = 1
+\end{aligned}
+$$
+
+After $i^4 = 1$ the pattern repeats every 4 powers: $i^5 = i$, $i^6 = -1$, and so on.
+
+- **$i^3 = -1$**: $-1$ is $i^2$. One more factor of $i$ gives $-i$.

@@ -1,9 +1,15 @@
 # CLAUDE.md
 
 Quarto website (`_quarto.yml`, output in `docs/` for GitHub Pages) with formula
-practice games for ACT-level geometry, used mostly on phones. Everything is on one
-page, `index.qmd`, built from one file per game under `topic/<topic>/_*.qmd` by
-a Lua filter (`_extensions/quiz/`).
+practice games for ACT-level geometry, used mostly on phones. There are two pages,
+`index.qmd` (basics) and `advanced.qmd` (last-15-questions topics), each built
+from one file per game under `topic/<topic>/_*.qmd` by a Lua filter
+(`_extensions/quiz/`). New pages must be added to `project.render` in `_quarto.yml`.
+
+## Private material
+
+- The owner's strategy and formula sheets are for reference only. Never commit
+  them, copy their text into the repo, or upload them anywhere.
 
 ## Git
 

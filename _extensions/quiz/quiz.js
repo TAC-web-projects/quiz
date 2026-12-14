@@ -183,7 +183,10 @@
       resetBtn.onclick = () => { game.save({ found: [], mismatches: 0 }); deal(); };
       deal();
       // Fonts can finish loading after we deal; re-fit the open cards then.
-      document.fonts && document.fonts.ready.then(() => cards.filter(c => c.btn.classList.contains("open")).forEach(fit));
+      const refit = () => cards.filter(c => c.btn.classList.contains("open")).forEach(fit);
+      document.fonts && document.fonts.ready.then(refit);
+      // Saved matches in a closed topic or hidden slide were measured at width 0; re-fit once shown.
+      new ResizeObserver(() => { if (grid.clientWidth > 0) refit(); }).observe(grid);
     },
 
     summary(s) {
@@ -625,7 +628,8 @@
     box.querySelector("[data-quiz-results]").onclick = () => { shown = true; render(); };
     box.querySelector("[data-quiz-reset-all]").onclick = () => {
       if (!confirm("Erase all your progress on this page?")) return;
-      progress = {};
+      // Only this page's games: the other page's progress shares the same store.
+      for (const el of document.querySelectorAll(".quiz-game")) delete progress[el.dataset.game];
       persist();
       location.reload();
     };

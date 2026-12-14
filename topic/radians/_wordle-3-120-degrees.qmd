@@ -1,0 +1,29 @@
+---
+type: wordle
+title: '$120^\circ$ in radians'
+lhs: "120° ="
+answer: 2 π ÷ 3
+keys: 1 2 3 4 6 π ÷
+---
+
+Write $120^\circ$ in radians as a simplified fraction.
+
+## Hint
+Multiply by $\frac{\pi}{180}$.
+
+## Hint
+Simplify $\frac{120}{180}$ first. What do $120$ and $180$ have in common?
+
+## Solution
+**Answer:** $120^\circ = \frac{2\pi}{3}$
+
+$$
+\begin{aligned}
+    120 \times \frac{\pi}{180} &= \frac{120\pi}{180} \\
+                               &= \frac{2\pi}{3}
+\end{aligned}
+$$
+
+Shortcut: $120^\circ = 2 \times 60^\circ$, and $60^\circ = \frac{\pi}{3}$, so $120^\circ = \frac{2\pi}{3}$.
+
+- **$\frac{3\pi}{2}$**: the fraction is upside down. $\frac{3\pi}{2}$ is $270^\circ$.

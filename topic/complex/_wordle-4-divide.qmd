@@ -1,0 +1,30 @@
+---
+type: wordle
+title: 'To divide by $3 + 2i$, multiply the numerator and denominator by'
+lhs: "×"
+answer: 3 − 2 i
+keys: 2 3 + − i
+---
+
+To write $\frac{1}{3 + 2i}$ as $a + bi$, what do you multiply the numerator (top) and denominator (bottom) by?
+
+## Hint
+You want the denominator to become a real number (no $i$).
+
+## Hint
+Use the conjugate: $(a + bi)(a - bi) = a^2 + b^2$ has no $i$.
+
+## Solution
+**Answer:** $3 - 2i$, the conjugate of $3 + 2i$
+
+$$
+\begin{aligned}
+    \frac{1}{3 + 2i} &= \frac{1}{3 + 2i} \cdot \frac{3 - 2i}{3 - 2i} \\
+                     &= \frac{3 - 2i}{3^2 + 2^2} \\
+                     &= \frac{3 - 2i}{13} \\
+                     &= \frac{3}{13} - \frac{2}{13}i
+\end{aligned}
+$$
+
+- **$3 + 2i$**: $(3 + 2i)^2 = 5 + 12i$ still has an $i$.
+- **$-3 + 2i$**: $(3 + 2i)(-3 + 2i) = -13$. That one also works, but the ACT method (and the answer choices) use the conjugate $3 - 2i$.

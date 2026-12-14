@@ -1,0 +1,29 @@
+---
+type: wordle
+title: 'Multiply $(5 + 4i)(2 + 2i)$'
+lhs: "="
+answer: 2 + 1 8 i
+keys: 0 1 2 6 8 + − i
+---
+
+Write the answer as $a + bi$.
+
+## Hint
+FOIL, just like $(5 + 4x)(2 + 2x)$. Then replace $i^2$ with $-1$.
+
+## Hint
+FOIL gives $10 + 10i + 8i + 8i^2$. Now use $i^2 = -1$ and combine like terms.
+
+## Solution
+**Answer:** $2 + 18i$
+
+$$
+\begin{aligned}
+    (5 + 4i)(2 + 2i) &= 10 + 10i + 8i + 8i^2 \\
+                     &= 10 + 18i + 8(-1) \\
+                     &= 2 + 18i
+\end{aligned}
+$$
+
+- **$18 + 18i$**: this treats $i^2$ like $+1$ instead of $-1$.
+- **$10 + 8i$**: multiplying only first times first and last times last skips the O and I of FOIL (and $8i^2$ is not $8i$).
