@@ -367,7 +367,7 @@
       const show = () => {
         const s = game.state, wrong = s.wrong || [];
         btns.forEach((b, i) => {
-          const isWrong = wrong.includes(i), isRight = s.solved && b.dataset.correct === "true";
+          const isWrong = wrong.includes(i), isRight = !!s.solved && b.dataset.correct === "true";  // !!: toggle(x, undefined) would add the class
           b.classList.toggle("choice-wrong", isWrong);
           b.classList.toggle("choice-right", isRight);
           b.disabled = isWrong || !!s.solved;

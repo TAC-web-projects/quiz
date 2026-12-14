@@ -1,8 +1,5 @@
 ---
 title: "Practice Quiz"
-format:
-  html:
-    toc: false
 ---
 
 [Advanced topics (last 15 questions) →](advanced.qmd)

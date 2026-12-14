@@ -1,8 +1,5 @@
 ---
 title: "Advanced Practice"
-format:
-  html:
-    toc: false
 ---
 
 [← Back to the basics](index.qmd)

@@ -32,3 +32,8 @@ from one file per game under `topic/<topic>/_*.qmd` by a Lua filter
   the templates and fails on filter, Quarto or TikZ errors. (Quarto exits 0 even
   when the filter fails, so don't trust the exit code of a bare `quarto render`.)
 - Commit the re-rendered `docs/` together with the source change.
+- Render with **Quarto 1.11.9** (the owner's version). `docs/` built by two
+  Quarto versions references `site_libs/` files that don't exist, which leaves a
+  page unstyled. Re-render both pages whenever the version changes.
+- Files are stored with LF line endings (`.gitattributes`). CRLF breaks
+  `scripts/check.sh` and `.gitignore`.
