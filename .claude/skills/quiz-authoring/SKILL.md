@@ -46,7 +46,7 @@ Follow §4 of `_README/lua_filter.md`. It's a worked "numeric" example that has 
 ## Verify in a browser
 
 For a visible change, serve `docs/`, open it in Playwright on desktop and a phone size, and play the changed game.
-- Set `sessionStorage.authed = "1"` with an init script to skip the login overlay.
+- Set `localStorage.authed = "1"` with an init script to skip the login overlay (`login.html`).
 - If the MathJax CDN is blocked in the sandbox, serve `mathjax@3.2.2` from npm through `page.route` (match `/mathjax@3[^/]*\/es5\/(.*)/`). Count errors with `[data-mml-node="merror"]` (SVG output).
 
 Finally, commit the source and the re-rendered `docs/`, and don't push unless the user says to.
