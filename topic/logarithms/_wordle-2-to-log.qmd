@@ -1,0 +1,20 @@
+---
+type: wordle
+title: 'Write $9^3 = 729$ as a logarithm'
+lhs: "log₉"
+answer: 729 = 3
+keys: 3 9 27 81 729 =
+---
+
+## Hint
+In $b^y = x$ form, $b = 9$, $y = 3$ and $x = 729$.
+
+## Hint
+$\log_b x = y$. The number that goes right after $\log_9$ is the **result** of the power.
+
+## Solution
+**Answer:** $\log_9 729 = 3$
+
+$b^y = x$ becomes $\log_b x = y$. The number on the right side of $9^3 = 729$ goes right after the log, and the exponent goes after the equals sign.
+
+- **$\log_9 3 = 729$**: this says $9^{729} = 3$. The exponent and the result are swapped.

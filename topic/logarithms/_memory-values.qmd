@@ -1,0 +1,36 @@
+---
+type: memory
+title: Logarithm Values
+---
+
+Match each logarithm to its value. $\log_b x$ asks: **$b$ to what power gives $x$?**
+
+| Logarithm | Value |
+|:----------|:------|
+| $\log_2 8$ | $3$ |
+| $\log_3 81$ | $4$ |
+| $\log_{10} 100$ | $2$ |
+| $\log_5 5$ | $1$ |
+| $\log_{10} 1$ | $0$ |
+| $\log_4 2$ | $\frac{1}{2}$ |
+
+## Hint
+Rewrite each one as a power. For example, $\log_2 8 = y$ means $2^y = 8$.
+
+## Hint
+Any base to the power $1$ is itself, and any base to the power $0$ is $1$.
+
+## Hint
+For $\log_4 2$: which power of $4$ is $2$? Think of square roots.
+
+## Solution
+Rewrite $\log_b x = y$ as $b^y = x$:
+
+- $\log_2 8 = 3$, because $2^3 = 8$.
+- $\log_3 81 = 4$, because $3^4 = 81$.
+- $\log_{10} 100 = 2$, because $10^2 = 100$.
+- $\log_5 5 = 1$, because $5^1 = 5$.
+- $\log_{10} 1 = 0$, because $10^0 = 1$.
+- $\log_4 2 = \frac{1}{2}$, because $4^{1/2} = \sqrt{4} = 2$.
+
+**Trap:** $\log_2 8 \neq \frac{8}{2}$. A logarithm is an exponent, not a quotient.

@@ -1,0 +1,21 @@
+---
+type: wordle
+title: 'Period of $y = A\sin(Bx)$, with $B > 0$'
+lhs: "period ="
+answer: 2π ÷ B
+keys: π 2π A B ÷ ×
+---
+
+## Hint
+Plain $y = \sin x$ (with $B = 1$) has period $2\pi$.
+
+## Hint
+$y = \sin(2x)$ goes twice as fast, so it repeats in **half** the distance.
+
+## Solution
+**Answer:** $\text{period} = \frac{2\pi}{B}$
+
+$\sin$ repeats every $2\pi$. In $\sin(Bx)$, the inside $Bx$ reaches $2\pi$ when $x = \frac{2\pi}{B}$.
+
+- **$2\pi \times B$**: a bigger $B$ squeezes the wave, so the period must get smaller, not bigger.
+- **$A$**: $A$ is the amplitude (the height). It does not change the period.

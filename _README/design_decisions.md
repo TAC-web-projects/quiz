@@ -22,6 +22,9 @@ Follow them unless the owner changes them, and update this file when they do.
   law of sines/cosines, matrices (product size, row-times-column, 2×2
   determinant), ellipses (standard form, center, axis lengths, vertices), and
   complex numbers (powers of $i$, multiplying, conjugates and dividing).
+  Added later: trig identities (Pythagorean, $\tan = \frac{\sin}{\cos}$,
+  cofunctions), logarithms (converting $\log_b x = y \leftrightarrow b^y = x$),
+  and amplitude & period. Every advanced topic has sheet-style multiple choice.
 - **Ellipse convention**: follow the owner's strategy sheet. $a$ is under the
   $x$ term and $b$ under the $y$ term, so the horizontal axis is $2a$ and the
   vertical axis is $2b$, and $a$ is *not* always the larger one.

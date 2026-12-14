@@ -1,0 +1,30 @@
+---
+type: wordle
+title: 'Tangent from sine and cosine'
+lhs: "tan θ ="
+answer: sinθ ÷ cosθ
+keys: sinθ cosθ tanθ ÷ × 1
+---
+
+Write $\tan\theta$ using $\sin\theta$ and $\cos\theta$.
+
+## Hint
+SOH CAH TOA: $\tan\theta = \frac{\text{opp}}{\text{adj}}$. Which of $\sin\theta$ and $\cos\theta$ has **opp** in it?
+
+## Hint
+Divide $\frac{\text{opp}}{\text{hyp}}$ by $\frac{\text{adj}}{\text{hyp}}$. The hyp cancels.
+
+## Solution
+**Answer:** $\tan\theta = \frac{\sin\theta}{\cos\theta}$
+
+$$
+\begin{aligned}
+    \frac{\sin\theta}{\cos\theta} &= \frac{\text{opp}}{\text{hyp}} \div \frac{\text{adj}}{\text{hyp}} \\
+                                  &= \frac{\text{opp}}{\text{hyp}} \cdot \frac{\text{hyp}}{\text{adj}} \\
+                                  &= \frac{\text{opp}}{\text{adj}} \\
+                                  &= \tan\theta
+\end{aligned}
+$$
+
+- **$\frac{\cos\theta}{\sin\theta}$**: this is upside down. It equals $\frac{\text{adj}}{\text{opp}}$, which is $\cot\theta$.
+- **$\sin\theta \times \cos\theta$**: check with $45^\circ$: $\frac{\sqrt{2}}{2} \cdot \frac{\sqrt{2}}{2} = \frac{1}{2}$, but $\tan 45^\circ = 1$.

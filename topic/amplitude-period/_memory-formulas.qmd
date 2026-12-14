@@ -1,0 +1,46 @@
+---
+type: memory
+title: Amplitude & Period
+---
+
+Match each description to its formula or value. Assume $B > 0$.
+
+| Description | Formula |
+|:------------|:--------|
+| Amplitude of $y = A\sin(Bx)$ | $\lvert A \rvert$ |
+| Period of $y = A\sin(Bx)$ | $\frac{2\pi}{B}$ |
+| Amplitude from a graph | $\frac{\max - \min}{2}$ |
+| Period of $y = \sin x$ | $2\pi$ |
+| Amplitude of $y = \sin x$ | $1$ |
+
+## Hint
+**Amplitude** is a height: how far the wave goes above its middle line. **Period** is a width: how far along the $x$-axis before the wave repeats.
+
+## Hint
+Here is $y = \sin x$ for one period.
+
+```{.tikz}
+\begin{tikzpicture}[xscale=0.8, yscale=1.1]
+  \draw[-{Stealth[length=2mm]}] (-0.3,0) -- (6.9,0) node[right] {$x$};
+  \draw[-{Stealth[length=2mm]}] (0,-1.4) -- (0,1.5) node[above] {$y$};
+  \draw[seg, blue!65!black, domain=0:6.283, samples=80, smooth] plot (\x, {sin(\x r)});
+  \draw[dashed] (0,1) -- (1.571,1); \draw[dashed] (0,-1) -- (4.712,-1);
+  \node[left, font=\footnotesize] at (0,1) {$1$};
+  \node[left, font=\footnotesize] at (0,-1) {$-1$};
+  \node[below, font=\footnotesize] at (3.1416,0) {$\pi$};
+  \node[below right, font=\footnotesize] at (6.283,0) {$2\pi$};
+\end{tikzpicture}
+```
+
+## Hint
+A bigger $B$ squeezes the wave, so the period gets **smaller**. That means $B$ belongs in the denominator (bottom).
+
+## Solution
+- **Amplitude** of $y = A\sin(Bx)$ is $\lvert A \rvert$, the number in front. It is a distance, so it is never negative.
+- **Period** is $\frac{2\pi}{B}$. With $B = 1$ (plain $\sin x$) it is $2\pi$.
+- **From a graph**: the wave goes from its min up to its max, which is twice the amplitude, so amplitude $= \frac{\max - \min}{2}$.
+- **$y = \sin x$** goes from $-1$ to $1$, so its amplitude is $1$, and it repeats every $2\pi$.
+
+**Trap:** the period is not $2\pi B$. With $y = \sin(2x)$, the wave repeats twice as fast, so the period is $\frac{2\pi}{2} = \pi$, not $4\pi$.
+
+The same rules work for $y = A\cos(Bx)$.
