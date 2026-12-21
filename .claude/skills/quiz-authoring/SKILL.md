@@ -5,7 +5,7 @@ description: How content and code are organized on this Quarto quiz site. It cov
 
 # Quiz authoring
 
-The owner's decisions are in `_README/design_decisions.md`. Treat them as requirements: two scrolling pages (basics and advanced), four game types (Multiple Choice, Memory Match, Wordle, Parentheses Puzzle), no Submit buttons, progress saved in the browser. The mechanics are explained in `_README/lua_filter.md`.
+The owner's decisions are in `_README/design_decisions.md`. Treat them as requirements: two scrolling pages (basics and perfect-score practice), four game types (Multiple Choice, Memory Match, Wordle, Parentheses Puzzle), no Submit buttons, progress saved in the browser. The mechanics are explained in `_README/lua_filter.md`.
 
 ## Add a game (no code)
 
@@ -21,7 +21,7 @@ The owner's decisions are in `_README/design_decisions.md`. Treat them as requir
 
 ## Add a topic
 
-Create `topic/<name>/` with game files, then add one line to the page it belongs on, in the position it should appear (the first topic starts open). Basic topics go in `index.qmd`; topics from the last 15 ACT questions go in `advanced.qmd`:
+Create `topic/<name>/` with game files, then add one line to the page it belongs on, in the position it should appear (the first topic starts open). Basic topics go in `index.qmd`; topics from the last 15 ACT questions go in `perfect-score-math.qmd`:
 
 ```markdown
 ::: {.topic folder="topic/<name>" title="<Title>"}

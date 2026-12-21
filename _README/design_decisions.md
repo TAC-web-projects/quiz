@@ -4,10 +4,14 @@ The site owner made these decisions when the quiz was restructured (Nov 2026).
 Follow them unless the owner changes them, and update this file when they do.
 
 ## Page & audience
-- **Two pages** (Dec 2026): `index.qmd` (the basics) and `advanced.qmd`
+- **Two pages** (Dec 2026): `index.qmd` (the basics) and `perfect-score-math.qmd`
   (topics from the last 15 questions of the ACT math test). Within a page,
   students scroll and never navigate. Each topic is a big collapsible header.
-  The pages link to each other with a plain link at the top (not navbar tabs).
+  The pages link to each other with plain links (not navbar tabs). The basics
+  page links to the perfect-score page only at the **bottom**, under the results,
+  so students sent to the basics aren't unsure which page to do. The
+  perfect-score page links back at the top. Pages call it "practice for a perfect
+  score", never "advanced". The old `advanced.html` URL redirects (`aliases:`).
   Each page has its own **Check your results** box, and **Reset all progress**
   only erases the games on that page (both pages share one localStorage entry,
   keyed by `topic-slug/filename`).
@@ -20,20 +24,20 @@ Follow them unless the owner changes them, and update this file when they do.
   in **short spare moments** on their phones and doing **topics their coach
   assigns as homework**. So the site must open fast and be easy to resume, and
   a coach should be able to point a student to one topic.
-- **Two levels only** (Dec 2026): basics and advanced. No middle page is planned.
+- **Two levels only** (Dec 2026): basics and perfect-score practice. No middle page is planned.
 - **Progress stays on the phone** (Dec 2026): no student accounts, no server, and
   coaches do not see results.
 - **Tricks** (test-taking strategies) are part of the purpose, but their format
   is not decided yet. Ask the owner before building them.
 
-## Advanced page (Dec 2026)
+## Perfect-score page (Dec 2026; was "advanced")
 - First topics, chosen by the owner: radians/degrees, unit circle values plus
   law of sines/cosines, matrices (product size, row-times-column, 2×2
   determinant), ellipses (standard form, center, axis lengths, vertices), and
   complex numbers (powers of $i$, multiplying, conjugates and dividing).
   Added later: trig identities (Pythagorean, $\tan = \frac{\sin}{\cos}$,
   cofunctions), logarithms (converting $\log_b x = y \leftrightarrow b^y = x$),
-  and amplitude & period. Every advanced topic has sheet-style multiple choice.
+  and amplitude & period. Every perfect-score topic has sheet-style multiple choice.
 - **Ellipse convention**: follow the owner's strategy sheet. $a$ is under the
   $x$ term and $b$ under the $y$ term, so the horizontal axis is $2a$ and the
   vertical axis is $2b$, and $a$ is *not* always the larger one.
@@ -46,7 +50,7 @@ Follow them unless the owner changes them, and update this file when they do.
   is easy to find and edit by hand.
 - **Auto-discovery**: every `_*.qmd` in a topic folder is included, **sorted by
   filename**. Adding a game means adding a file, and nothing else changes.
-- **Each page (`index.qmd`, `advanced.qmd`) has one line per topic** (`::: {.topic folder=... title=...}`). Order
+- **Each page (`index.qmd`, `perfect-score-math.qmd`) has one line per topic** (`::: {.topic folder=... title=...}`). Order
   there is the order on the page. Quarto's `{{< include >}}` was not used for
   this because it can't take wildcards.
 - Question files never render as their own pages. This is enforced **twice**: the

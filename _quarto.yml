@@ -1,11 +1,11 @@
 project:
   type: website
   output-dir: docs
-  # Only index.qmd and advanced.qmd are pages. Question files (topic/**/_*.qmd), archive/,
+  # Only index.qmd and perfect-score-math.qmd are pages. Question files (topic/**/_*.qmd), archive/,
   # _README/ and the .md notes are pulled in or ignored, never rendered alone.
   render:
     - index.qmd
-    - advanced.qmd
+    - perfect-score-math.qmd
 
 
 website:

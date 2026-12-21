@@ -1,10 +1,12 @@
 ---
-title: "Advanced Practice"
+title: "Perfect Score Practice"
+aliases:
+  - advanced.html
 ---
 
-[← Back to the basics](index.qmd)
+[← Back to the main practice](index.qmd)
 
-These topics come up in the **last 15 questions** of the ACT math test. Tap a topic to open or close it.
+For students shooting for a **perfect 36**. These topics come up in the **last 15 questions** of the ACT math test, and the questions here are meant to be trickier than the test itself. Tap a topic to open or close it.
 Your progress is saved on this device, and **Check your results** at the bottom shows your score for each topic.
 
 <!--

@@ -8,7 +8,7 @@ Files involved:
 
 | File | What it does |
 |---|---|
-| `index.qmd`, `advanced.qmd` | The two pages (basics, advanced). Each has one `::: {.topic ...}` line per topic and is listed in `project.render`. |
+| `index.qmd`, `perfect-score-math.qmd` | The two pages (basics, perfect-score practice). Each has one `::: {.topic ...}` line per topic and is listed in `project.render`. |
 | `topic/<name>/_*.qmd` | One file per game (or note). Front matter says its `type:`. |
 | `_extensions/quiz/quiz.lua` | **The filter.** Turns topic lines + files into page content. |
 | `_extensions/quiz/quiz.js` | Makes the games interactive, scores them, and saves progress. |
@@ -34,7 +34,7 @@ and so on. A **filter** is a small program that walks over those blocks and
 replaces some of them. A **Lua** filter is one written in Lua, a small
 scripting language that pandoc has built in. You don't need to install anything.
 
-Our filter looks for exactly two kinds of block in a page (`index.qmd` or `advanced.qmd`):
+Our filter looks for exactly two kinds of block in a page (`index.qmd` or `perfect-score-math.qmd`):
 
 ```markdown
 ::: {.topic folder="topic/circles" title="Circles"}
@@ -270,7 +270,7 @@ already available. Check the phone layout (width ≤ 576px) as well.
 | TikZ shows as code | `diagram` must come **after** the quiz filter in `filters:`. |
 | `quarto preview` doesn't update after editing a question file | Preview only watches `index.qmd`; save `index.qmd` again or run `quarto render`. |
 | A game is blank in the browser | Its `quiz-<type>` has no `Quiz.register("<type>", ...)`; check the browser console. |
-| A file isn't showing up | Its name must start with `_` and end in `.qmd`, and its folder must be listed in `index.qmd` or `advanced.qmd`. |
+| A file isn't showing up | Its name must start with `_` and end in `.qmd`, and its folder must be listed in `index.qmd` or `perfect-score-math.qmd`. |
 | Saved progress looks wrong after renaming a file | Progress is keyed by `topic/filename`; renaming starts that game fresh. |
 
 ## Lua in 60 seconds

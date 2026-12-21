@@ -2,8 +2,6 @@
 title: "Practice Quiz"
 ---
 
-[Advanced topics (last 15 questions) →](advanced.qmd)
-
 Practice the formulas one topic at a time. Tap a topic to open or close it.
 Your progress is saved on this device, and **Check your results** at the bottom shows your score for each topic.
 
@@ -48,3 +46,5 @@ Your progress is saved on this device, and **Check your results** at the bottom 
 
 ::: {.quiz-results}
 :::
+
+Finished everything here and shooting for a perfect 36? [Try the perfect score practice →](perfect-score-math.qmd)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Render the site and fail loudly on any quiz-filter, Quarto, pandoc or TikZ problem.
 #
-#   scripts/check.sh              render the real site (index.qmd -> docs/)
+#   scripts/check.sh              render the real site (both pages -> docs/)
 #   scripts/check.sh --templates  also check that topic/_template/ still renders
 #
 # Malformed question files (missing `type:`, an answer symbol that isn't on the

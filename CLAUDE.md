@@ -11,7 +11,7 @@ design **mobile-first**: every change must work at phone width (~360px) with
 no sideways scrolling, big tap targets, and no hover-only behavior. Check a
 desktop layout second.
 
-The site is split by math level, one page per level. The advanced page is for
+The site is split by math level, one page per level. The perfect-score page (`perfect-score-math.qmd`, formerly "advanced") is for
 the hard last questions of the test and will get trickier exercises than plain
 formula recall (the owner will specify these later).
 Settled choices about audience, levels, progress and tricks are in
@@ -21,7 +21,7 @@ Settled choices about audience, levels, progress and tricks are in
 
 Quarto website (`_quarto.yml`, output in `docs/` for GitHub Pages) with formula
 practice games. There are two pages,
-`index.qmd` (basics) and `advanced.qmd` (last-15-questions topics), each built
+`index.qmd` (basics) and `perfect-score-math.qmd` (last-15-questions topics), each built
 from one file per game under `topic/<topic>/_*.qmd` by a Lua filter
 (`_extensions/quiz/`). New pages must be added to `project.render` in `_quarto.yml`.
 
