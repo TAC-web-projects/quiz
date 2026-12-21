@@ -363,6 +363,10 @@
       });
       box.replaceChildren(...(el.dataset.order === "fixed" ? btns : shuffle([...btns])));
       el.append(msg, resetBtn);
+      // Inside a timed set (perfect-score page) setupTimed() runs the reset and
+      // listens for these events; the per-question "Try again" is not used.
+      const timed = !!el.closest(".quiz-timed");
+      const tell = (name) => el.dispatchEvent(new CustomEvent(name, { bubbles: true }));
 
       const show = () => {
         const s = game.state, wrong = s.wrong || [];
@@ -375,21 +379,25 @@
         msg.textContent = s.solved
           ? (wrong.length ? `Correct, after ${wrong.length} wrong ${wrong.length === 1 ? "pick" : "picks"}.` : "Correct on the first try! 🎉")
           : wrong.length ? "Not that one. Try another option." : "";
-        resetBtn.hidden = !s.solved && !wrong.length;
+        resetBtn.hidden = timed || (!s.solved && !wrong.length);
       };
       function pick(i) {
         const s = { wrong: [...(game.state.wrong || [])], solved: !!game.state.solved };
         if (s.solved) return;
-        if (btns[i].dataset.correct === "true") s.solved = true;
-        else if (!s.wrong.includes(i)) s.wrong.push(i);
+        let event = null;
+        if (btns[i].dataset.correct === "true") { s.solved = true; event = "quiz-solved"; }
+        else if (!s.wrong.includes(i)) { s.wrong.push(i); event = "quiz-wrong"; }
         game.save(s);
         show();
+        if (timed && event) tell(event);
       }
-      resetBtn.onclick = () => {
+      const reset = () => {
         game.save({ wrong: [], solved: false });
         if (el.dataset.order !== "fixed") box.replaceChildren(...shuffle([...btns]));
         show();
       };
+      resetBtn.onclick = reset;
+      el.quizReset = reset;   // used by setupTimed()
       show();
     },
 
@@ -586,6 +594,95 @@
     }
   }
 
+  // Timed sets (page front matter `quiz-timed-choice: true`, built by quiz.lua's
+  // timed_set): Start shuffles the questions and their options, then shows them one
+  // at a time. A right answer moves on; each wrong pick adds PENALTY seconds.
+  // The best time is saved as progress["<topic>/timed"] = { best, last } (seconds).
+  // Reloading in the middle of a run drops that run.
+  const PENALTY = 10;
+  const fmtTime = (sec) => {
+    const m = Math.floor(sec / 60), s = (sec - 60 * m).toFixed(1);
+    return `${m}:${s.padStart(4, "0")}`;
+  };
+
+  function setupTimed() {
+    for (const set of document.querySelectorAll(".quiz-timed")) {
+      const inner = set.querySelector(".carousel-inner");
+      const clock = set.querySelector(".timed-clock");
+      const count = set.querySelector(".timed-count");
+      const penaltyEl = set.querySelector(".timed-penalty");
+      const bestEl = set.querySelector(".timed-best");
+      const result = set.querySelector(".timed-result");
+      let items = [], at = 0, wrong = 0, t0 = 0, tick = null;
+
+      const saved = () => progress[set.dataset.set] || {};
+      const elapsed = () => (performance.now() - t0) / 1000 + PENALTY * wrong;
+      const showBest = () => {
+        const b = saved().best;
+        bestEl.textContent = b != null ? `Your best: ${fmtTime(b)}` : "";
+      };
+      const show = (i) => {
+        at = i;
+        items.forEach((item, j) => item.classList.toggle("active", j === i));
+        count.textContent = `${i + 1} / ${items.length}`;
+      };
+
+      function start() {
+        items = shuffle([...inner.children]);
+        items.forEach((item, i) => {
+          inner.append(item);
+          const num = item.querySelector(".slide-num");
+          if (num) num.textContent = i + 1;
+          // back to the Question tab, in case a Hint or Solution was left open
+          const firstTab = item.querySelector(".nav-tabs .nav-link");
+          if (firstTab && window.bootstrap) bootstrap.Tab.getOrCreateInstance(firstTab).show();
+          item.querySelector(".quiz-choice").quizReset();
+        });
+        wrong = 0;
+        penaltyEl.textContent = "";
+        show(0);
+        set.classList.remove("done");
+        set.classList.add("running");
+        t0 = performance.now();
+        clearInterval(tick);
+        tick = setInterval(() => { clock.textContent = fmtTime(elapsed()); }, 100);
+        set.querySelector(".timed-bar").scrollIntoView({ block: "start", behavior: "smooth" });
+      }
+
+      function finish() {
+        clearInterval(tick);
+        const time = elapsed(), prev = saved().best;
+        const best = prev == null ? time : Math.min(prev, time);
+        progress[set.dataset.set] = { best, last: time };
+        persist();
+        listeners.forEach(fn => fn());
+        clock.textContent = fmtTime(time);
+        result.textContent = `Time: ${fmtTime(time)}`
+          + (wrong ? ` (including ${PENALTY * wrong} s for ${wrong} wrong ${wrong === 1 ? "pick" : "picks"})` : ", no wrong picks")
+          + (prev == null || time < prev ? ". New best! 🎉" : `. Your best: ${fmtTime(best)}.`)
+          + " Hints and solutions are open now.";
+        show(0);   // review from the first question
+        set.classList.remove("running");
+        set.classList.add("done");
+        showBest();
+      }
+
+      set.addEventListener("quiz-wrong", () => {
+        if (!set.classList.contains("running")) return;
+        wrong++;
+        penaltyEl.textContent = `+${PENALTY * wrong} s`;
+      });
+      set.addEventListener("quiz-solved", () => {
+        if (!set.classList.contains("running")) return;
+        const next = at + 1;
+        // a short pause so the green answer is seen
+        setTimeout(() => (next < items.length ? show(next) : finish()), 350);
+      });
+      set.querySelectorAll("[data-timed-start]").forEach(b => { b.onclick = start; });
+      showBest();
+    }
+  }
+
   // Topic headers open/close with the keyboard too (Enter or Space).
   function setupTopicKeys() {
     for (const h2 of document.querySelectorAll(".quiz-topic-toggle")) {
@@ -612,11 +709,17 @@
         if (!topics.has(el.dataset.topic)) topics.set(el.dataset.topic, { title: el.dataset.topicTitle, games: [] });
         topics.get(el.dataset.topic).games.push({ title: el.dataset.title, ...r });
       }
+      const bests = new Map();
+      for (const set of document.querySelectorAll(".quiz-timed")) {
+        const b = (progress[set.dataset.set] || {}).best;
+        if (b != null) bests.set(set.dataset.topicTitle, b);
+      }
       out.replaceChildren();
       for (const t of topics.values()) {
         const solved = t.games.filter(g => g.solved).length;
         const section = h(`<div class="quiz-result-topic"><h4></h4><ul></ul></div>`);
-        section.querySelector("h4").textContent = `${t.title}: ${solved} / ${t.games.length} solved`;
+        section.querySelector("h4").textContent = `${t.title}: ${solved} / ${t.games.length} solved`
+          + (bests.has(t.title) ? ` · best time ${fmtTime(bests.get(t.title))}` : "");
         for (const g of t.games) {
           const li = document.createElement("li");
           li.textContent = `${g.solved ? "✅" : "⬜"} ${g.title}: ${g.detail}`;
@@ -633,6 +736,7 @@
       if (!confirm("Erase all your progress on this page?")) return;
       // Only this page's games: the other page's progress shares the same store.
       for (const el of document.querySelectorAll(".quiz-game")) delete progress[el.dataset.game];
+      for (const el of document.querySelectorAll(".quiz-timed")) delete progress[el.dataset.set];
       persist();
       location.reload();
     };
@@ -642,6 +746,7 @@
   function start() {
     document.querySelectorAll(".quiz-game").forEach(startGame);
     setupShuffle();
+    setupTimed();
     setupTopicKeys();
     setupResults();
   }

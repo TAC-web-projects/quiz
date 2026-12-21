@@ -436,6 +436,27 @@ TYPES.notes = {
 
 local topic_count = 0
 
+-- Page front matter `quiz-timed-choice: true` (perfect-score page): each topic's
+-- multiple choice becomes one timed run. quiz.js (setupTimed) hides the questions
+-- until Start, shows them one at a time, and saves the best time.
+local TIMED_CHOICE = false
+
+local function timed_set(topic_id, topic_title, count, blocks)
+  local html = string.format([[
+<div class="timed-start">
+<p class="timed-intro">%d %s against the clock. Each wrong pick adds <strong>10 seconds</strong>.</p>
+<button class="btn btn-primary btn-lg" data-timed-start>Start</button>
+<span class="timed-best"></span>
+</div>
+<div class="timed-bar"><span class="timed-clock">0:00.0</span> <span class="timed-count"></span> <span class="timed-penalty"></span></div>
+<div class="timed-done"><p class="timed-result"></p><button class="btn btn-primary" data-timed-start>Try again</button></div>]],
+    count, count == 1 and "question" or "questions")
+  local content = pandoc.Blocks { pandoc.RawBlock("html", html) }
+  content:extend(blocks)
+  return pandoc.Blocks { pandoc.Div(content, attr("", { "quiz-timed" },
+    { ["data-set"] = topic_id .. "/timed", ["data-topic"] = topic_id, ["data-topic-title"] = topic_title })) }
+end
+
 local function build_topic(div)
   local folder = div.attributes.folder
   if not folder then error("\n[quiz] a .topic block in index.qmd needs folder=\"topic/...\"\n", 0) end
@@ -490,7 +511,9 @@ local function build_topic(div)
         T.build(game, game.meta, game.blocks)
         table.insert(items, carousel_item(game))
       end
-      body:extend(carousel(carousel_id, T.noun, items, T.nav))
+      local blocks = carousel(carousel_id, T.noun, items, T.nav)
+      if TIMED_CHOICE and type_name == "choice" then blocks = timed_set(topic_id, title_text, #games, blocks) end
+      body:extend(blocks)
     else
       for _, game in ipairs(games) do body:extend(T.build(game, game.meta, game.blocks)) end
     end
@@ -523,6 +546,11 @@ local function build_results()
 end
 
 return {
+  {
+    Meta = function(meta)
+      TIMED_CHOICE = meta["quiz-timed-choice"] ~= nil and stringify(meta["quiz-timed-choice"]) == "true"
+    end,
+  },
   {
     Div = function(div)
       if div.classes:includes("topic") then

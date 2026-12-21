@@ -95,6 +95,31 @@
 .choice-btn.choice-right { background-color: #d1e7dd; border: 2px solid #198754; color: #0f5132; }
 .choice-msg { min-height: 1.5em; margin-bottom: 0.5em; }
 
+/* ---------- Timed multiple choice (perfect-score page) ----------
+   Idle: only the Start box. Running: timer bar + one question, no tabs or nav.
+   Done: result, Try again, and the questions with hints/solutions for review. */
+.quiz-timed .carousel, .quiz-timed .quiz-nav, .timed-bar, .timed-done { display: none; }
+.quiz-timed.running .carousel, .quiz-timed.done .carousel { display: block; }
+.quiz-timed.done .quiz-nav { display: flex; }
+.quiz-timed.running .timed-bar, .quiz-timed.done .timed-bar { display: flex; }
+.quiz-timed.done .timed-done { display: block; }
+.quiz-timed.running .timed-start, .quiz-timed.done .timed-start { display: none; }
+.quiz-timed.running .nav-tabs { display: none; }
+.timed-start { margin: 0.75em 0 1.5em; }
+.timed-start .btn { min-width: 8em; }
+.timed-best { margin-left: 0.75em; color: var(--bs-secondary-color, #6c757d); }
+/* The clock stays in view while the student scrolls through a long question */
+.timed-bar {
+  position: sticky; top: 0; z-index: 5;
+  align-items: baseline; gap: 0.75em;
+  padding: 0.4em 0; margin-bottom: 0.5em;
+  background: var(--bs-body-bg, #fff); border-bottom: 1px solid #dee2e6;
+  font-variant-numeric: tabular-nums;
+}
+.timed-clock { font-size: 1.5rem; font-weight: 700; }
+.timed-penalty { color: #dc3545; font-weight: 600; }
+.timed-result { font-weight: 600; }
+
 /* ---------- Parentheses puzzle ---------- */
 .parens-expr {
   display: flex; align-items: stretch; white-space: nowrap;
