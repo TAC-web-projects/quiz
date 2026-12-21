@@ -1,0 +1,31 @@
+---
+type: choice
+title: 'The value of $\cos 240^\circ$'
+---
+
+What is $\cos 240^\circ$?
+
+- [x] $-\frac{1}{2}$
+- [ ] $\frac{1}{2}$
+- [ ] $-\frac{\sqrt{3}}{2}$
+
+## Hint
+Which quadrant is $240^\circ$ in? What is its reference angle?
+
+## Hint
+$240^\circ = 180^\circ + 60^\circ$. On the unit circle, $\cos\theta$ is the $x$-coordinate.
+
+## Solution
+**Answer:** $-\frac{1}{2}$
+
+$240^\circ = 180^\circ + 60^\circ$, so it is in quadrant III with reference angle $60^\circ$. In quadrant III the $x$-coordinate is negative, so cosine is negative:
+
+$$
+\begin{aligned}
+    \cos 240^\circ &= -\cos 60^\circ \\
+                   &= -\frac{1}{2}
+\end{aligned}
+$$
+
+- **$\frac{1}{2}$**: this is $\cos 60^\circ$ with the sign left off. Quadrant III is left of the $y$-axis, so the $x$-coordinate (cosine) is negative.
+- **$-\frac{\sqrt{3}}{2}$**: this is $\sin 240^\circ$, the $y$-coordinate. Cosine is the $x$-coordinate.
