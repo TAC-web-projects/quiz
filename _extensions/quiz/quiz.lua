@@ -193,6 +193,12 @@ end
 
 local TYPES = {}
 
+-- Page front matter `quiz-timed: true` (perfect-score page): each topic's
+-- Multiple Choice becomes one timed run (quiz.js setupTimed: hidden until Start,
+-- one question at a time), every Memory Match board times itself, and the topic
+-- ends with a "Your best times" box. Set by the Meta pass at the bottom.
+local TIMED = false
+
 -- Memory match ------------------------------------------------------------
 
 -- Math on a card: display style (full-size fractions, so subscripts and
@@ -263,6 +269,7 @@ TYPES.memory = {
     end
     question:insert(game_div(game, "memory", {
       ["data-pairs"] = tostring(n),
+      ["data-timed"] = TIMED and "true" or "false",
       -- `face-up: true`: all cards visible from the start, names in table order
       ["data-face-up"] = (meta["face-up"] and stringify(meta["face-up"]) == "true") and "true" or "false",
     },
@@ -436,10 +443,6 @@ TYPES.notes = {
 
 local topic_count = 0
 
--- Page front matter `quiz-timed-choice: true` (perfect-score page): each topic's
--- multiple choice becomes one timed run. quiz.js (setupTimed) hides the questions
--- until Start, shows them one at a time, and saves the best time.
-local TIMED_CHOICE = false
 
 local function timed_set(topic_id, topic_title, count, blocks)
   local html = string.format([[
@@ -512,12 +515,14 @@ local function build_topic(div)
         table.insert(items, carousel_item(game))
       end
       local blocks = carousel(carousel_id, T.noun, items, T.nav)
-      if TIMED_CHOICE and type_name == "choice" then blocks = timed_set(topic_id, title_text, #games, blocks) end
+      if TIMED and type_name == "choice" then blocks = timed_set(topic_id, title_text, #games, blocks) end
       body:extend(blocks)
     else
       for _, game in ipairs(games) do body:extend(T.build(game, game.meta, game.blocks)) end
     end
   end
+
+  if TIMED then body:insert(pandoc.RawBlock("html", '<div class="quiz-topic-bests"></div>')) end
 
   -- Collapsible topic: the first topic on the page starts open.
   -- The header is raw HTML on purpose: a Markdown "##" header would get its
@@ -548,7 +553,7 @@ end
 return {
   {
     Meta = function(meta)
-      TIMED_CHOICE = meta["quiz-timed-choice"] ~= nil and stringify(meta["quiz-timed-choice"]) == "true"
+      TIMED = meta["quiz-timed"] ~= nil and stringify(meta["quiz-timed"]) == "true"
     end,
   },
   {

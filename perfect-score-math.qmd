@@ -1,7 +1,7 @@
 ---
 title: "Perfect Score Practice"
-# Every topic's Multiple Choice is a timed run (see _README/lua_filter.md).
-quiz-timed-choice: true
+# Timed Multiple Choice and Memory Match, best times per topic (see _README/lua_filter.md).
+quiz-timed: true
 aliases:
   - advanced.html
 ---

@@ -60,6 +60,12 @@
     return t.content.firstElementChild;
   };
 
+  // 83.4 seconds -> "1:23.4"
+  const fmtTime = (sec) => {
+    const m = Math.floor(sec / 60), s = (sec - 60 * m).toFixed(1);
+    return `${m}:${s.padStart(4, "0")}`;
+  };
+
   const shuffle = (arr) => {
     for (let i = arr.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -81,7 +87,11 @@
   // the start, the names come first in table order, then the shuffled formulas.
   // A wrong pair flashes red instead of flipping back.
   //
-  // state = { found: [pair numbers], mismatches: n, done: true/false }
+  // data-timed="true" (perfect-score page): a clock starts at the first tap and
+  // stops when the board is done; best/last times (seconds) are kept in the state.
+  // An unfinished timed board starts over on reload.
+  //
+  // state = { found: [pair numbers], mismatches: n, done: true/false, best, last }
   Quiz.register("memory", {
     init(el, game) {
       const faces = [...el.querySelectorAll(".mm-face")];
@@ -92,9 +102,17 @@
       const resetBtn = h(`<button class="btn btn-secondary mb-2">Reset &amp; shuffle</button>`);
       el.querySelector(".mm-faces").remove();
       el.classList.toggle("mm-face-up", faceUp);
-      el.append(resetBtn, status, grid);
+      const timed = el.dataset.timed === "true";
+      const clock = h(`<p class="mm-clock"></p>`);
+      el.append(resetBtn, status, ...(timed ? [clock] : []), grid);
 
       let cards = [], first = null, busy = false, timer;
+      let t0 = null, tick = null;
+      const showClock = (sec) => {
+        const b = game.state.best;
+        clock.textContent = `⏱ ${fmtTime(sec)}` + (b != null ? ` · Your best: ${fmtTime(b)}` : "");
+      };
+      const stopClock = () => { clearInterval(tick); t0 = null; };
 
       const showStatus = () => {
         const s = game.state, found = (s.found || []).length;
@@ -130,6 +148,10 @@
 
       function choose(card) {
         if (busy || card.matched) return;
+        if (timed && t0 === null && !game.state.done) {
+          t0 = performance.now();
+          tick = setInterval(() => showClock((performance.now() - t0) / 1000), 100);
+        }
         if (first === card) {                       // tap the picked card again: put it back
           pick(card, false); lockSide(card.side, false); first = null; return;
         }
@@ -137,7 +159,7 @@
         if (!first) { first = card; lockSide(card.side, true, card); return; }
 
         const a = first, b = card;
-        const s = { found: [...(game.state.found || [])], mismatches: game.state.mismatches || 0 };
+        const s = { found: [...(game.state.found || [])], mismatches: game.state.mismatches || 0, best: game.state.best };
         if (a.pair === b.pair) {                    // match: both turn green and stay
           markMatched(a); markMatched(b);
           s.found.push(Number(a.pair));
@@ -154,12 +176,24 @@
           }, faceUp ? 800 : 1200);
         }
         s.done = s.found.length === pairs;
+        let newBest = false;
+        if (s.done && timed && t0 !== null) {
+          s.last = (performance.now() - t0) / 1000;
+          newBest = s.best == null || s.last < s.best;
+          if (newBest) s.best = s.last;
+          stopClock();
+        }
         game.save(s);
         showStatus();
+        if (s.done && timed && s.last != null) {
+          showClock(s.last);
+          if (newBest) clock.textContent += " · New best! 🎉";
+        }
       }
 
       function deal() {
         clearTimeout(timer);
+        stopClock();
         first = null; busy = false; cards = [];
         grid.replaceChildren();
         const found = game.state.found || [];
@@ -181,9 +215,12 @@
           if (faceUp || card.matched) flip(card, true);
         }
         showStatus();
+        if (timed) showClock(game.state.done && game.state.last != null ? game.state.last : 0);
       }
 
-      resetBtn.onclick = () => { game.save({ found: [], mismatches: 0 }); deal(); };
+      resetBtn.onclick = () => { game.save({ found: [], mismatches: 0, best: game.state.best }); deal(); };
+      if (timed && !game.state.done && (game.state.found || []).length)
+        game.save({ found: [], mismatches: 0, best: game.state.best });   // an unfinished run can't be timed
       deal();
       // Fonts can finish loading after we deal; re-fit the open cards then.
       const refit = () => cards.filter(c => c.btn.classList.contains("open")).forEach(fit);
@@ -196,8 +233,10 @@
       const found = (s.found || []).length;
       if (found === 0 && !s.mismatches) return { solved: false, detail: "not started" };
       const miss = `${s.mismatches || 0} mismatch${s.mismatches === 1 ? "" : "es"}`;
+      const best = s.best != null ? `, best time ${fmtTime(s.best)}` : "";
+      if (found === 0 && best) return { solved: false, detail: `not finished this time${best}` };
       return s.done
-        ? { solved: true, detail: `solved, ${miss}` }
+        ? { solved: true, detail: `solved, ${miss}${best}` }
         : { solved: false, detail: `${found} pair${found === 1 ? "" : "s"} found so far, ${miss}` };
     },
   });
@@ -600,10 +639,6 @@
   // The best time is saved as progress["<topic>/timed"] = { best, last } (seconds).
   // Reloading in the middle of a run drops that run.
   const PENALTY = 10;
-  const fmtTime = (sec) => {
-    const m = Math.floor(sec / 60), s = (sec - 60 * m).toFixed(1);
-    return `${m}:${s.padStart(4, "0")}`;
-  };
 
   function setupTimed() {
     for (const set of document.querySelectorAll(".quiz-timed")) {
@@ -683,6 +718,32 @@
     }
   }
 
+  // "Your best times" at the end of each topic (timed pages): the Multiple Choice
+  // run and every Memory Match board. Kept up to date as games finish.
+  function setupTopicBests() {
+    const boxes = [...document.querySelectorAll(".quiz-topic-bests")];
+    if (!boxes.length) return;
+    const render = () => boxes.forEach(box => {
+      const body = box.closest(".quiz-topic-body");
+      const rows = [];
+      const set = body.querySelector(".quiz-timed");
+      if (set) rows.push(["Multiple Choice", (progress[set.dataset.set] || {}).best]);
+      for (const el of body.querySelectorAll(".quiz-memory")) {
+        rows.push([`Memory Match: ${el.dataset.title}`, (progress[el.dataset.game] || {}).best]);
+      }
+      const ul = h(`<ul></ul>`);
+      for (const [name, best] of rows) {
+        const li = document.createElement("li");
+        li.textContent = `${name}: ${best != null ? fmtTime(best) : "not done yet"}`;
+        ul.append(li);
+      }
+      box.replaceChildren(h(`<h4>Your best times</h4>`), ul);
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);
+    });
+    render();
+    Quiz.onChange(render);
+  }
+
   // Topic headers open/close with the keyboard too (Enter or Space).
   function setupTopicKeys() {
     for (const h2 of document.querySelectorAll(".quiz-topic-toggle")) {
@@ -747,6 +808,7 @@
     document.querySelectorAll(".quiz-game").forEach(startGame);
     setupShuffle();
     setupTimed();
+    setupTopicBests();
     setupTopicKeys();
     setupResults();
   }
