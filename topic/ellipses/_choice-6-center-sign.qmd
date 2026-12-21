@@ -1,0 +1,21 @@
+---
+type: choice
+title: Center from the equation
+---
+
+What is the center of $\frac{(x-2)^2}{9} + \frac{(y+5)^2}{16} = 1$?
+
+- [x] $(2, -5)$
+- [ ] $(-2, 5)$
+- [ ] $(2, 5)$
+
+## Hint
+Standard form uses $(x - h)^2$ and $(y - k)^2$.
+
+## Solution
+**Answer:** $(2, -5)$
+
+$(x - 2)^2$ gives $h = 2$. $(y + 5)^2 = (y - (-5))^2$ gives $k = -5$.
+
+- **$(-2, 5)$**: both signs are flipped. The numbers inside the parentheses have the opposite sign of the center's coordinates.
+- **$(2, 5)$**: the $x$ part is right, but $(y + 5)^2$ means $k = -5$, not $5$.

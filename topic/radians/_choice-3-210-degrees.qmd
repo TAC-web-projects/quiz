@@ -1,0 +1,29 @@
+---
+type: choice
+title: '$210^\circ$ in radians'
+---
+
+What is $210^\circ$ in radians?
+
+- [x] $\frac{7\pi}{6}$
+- [ ] $\frac{7\pi}{12}$
+
+## Hint
+Multiply by $\frac{\pi}{180^\circ}$ and simplify the fraction.
+
+## Hint
+$\frac{210}{180} = \frac{7}{6}$. Check the size: $210^\circ$ is more than $180^\circ = \pi$.
+
+## Solution
+**Answer:** $\frac{7\pi}{6}$
+
+$$
+\begin{aligned}
+    210^\circ \cdot \frac{\pi}{180^\circ} &= \frac{210\pi}{180} \\
+                                          &= \frac{7\pi}{6}
+\end{aligned}
+$$
+
+Check: $210^\circ > 180^\circ$, and $\frac{7\pi}{6} > \pi$.
+
+- **$\frac{7\pi}{12}$**: this divides by $360$ instead of $180$. A full turn of $360^\circ$ is $2\pi$, not $\pi$.

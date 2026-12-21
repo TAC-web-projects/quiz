@@ -1,0 +1,19 @@
+---
+type: choice
+title: 'The value of $\log_4 2$'
+---
+
+What is $\log_4 2$?
+
+- [x] $\frac{1}{2}$
+- [ ] $2$
+
+## Hint
+$4$ to what power gives $2$?
+
+## Solution
+**Answer:** $\frac{1}{2}$
+
+$4^{1/2} = \sqrt{4} = 2$, so $\log_4 2 = \frac{1}{2}$.
+
+- **$2$**: this is $\log_2 4$, since $2^2 = 4$. Here the base is $4$, and $4^2 = 16$, not $2$.

@@ -1,10 +1,43 @@
 # CLAUDE.md
 
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Purpose
+
+Practice site for students of an ACT prep coaching company (TAC). Students drill
+the math that appears on the ACT math test: mainly formulas to memorize, plus
+test-taking tricks. They pull it out on their **phones** for short sessions, so
+design **mobile-first**: every change must work at phone width (~360px) with
+no sideways scrolling, big tap targets, and no hover-only behavior. Check a
+desktop layout second.
+
+The site is split by math level, one page per level. The perfect-score page (`perfect-score-math.qmd`, formerly "advanced") is for
+the hard last questions of the test. Its games are timed and its questions are
+tricky but doable in your head (rules in `_README/design_decisions.md`).
+Settled choices about audience, levels, progress and tricks are in
+`_README/design_decisions.md` ("Page & audience").
+
+## Site
+
 Quarto website (`_quarto.yml`, output in `docs/` for GitHub Pages) with formula
-practice games for ACT-level geometry, used mostly on phones. There are two pages,
-`index.qmd` (basics) and `advanced.qmd` (last-15-questions topics), each built
+practice games. There are two pages,
+`index.qmd` (basics) and `perfect-score-math.qmd` (last-15-questions topics), each built
 from one file per game under `topic/<topic>/_*.qmd` by a Lua filter
 (`_extensions/quiz/`). New pages must be added to `project.render` in `_quarto.yml`.
+
+## How a page is built
+
+- A page lists topics as `::: {.topic folder="topic/<name>" title="..."}` lines
+  (page order = line order, first one starts open) and ends with `::: {.quiz-results}`.
+- `quiz.lua` runs `at: pre-ast` and expands each topic line into callouts/tabsets
+  from every `_*.qmd` in the folder (front matter `type:` picks the game). Bad files
+  stop the render with `[quiz] <file>: <problem>`.
+- `quiz.js` makes the games interactive, scores per topic and saves progress in the
+  browser; `quiz.css` styles them.
+- The `diagram` filter then compiles ```` ```{.tikz} ```` blocks with lualatex
+  (Inkscape for SVG). The TikZ preamble is `diagram.engine.tikz.header-includes`
+  in `_quarto.yml`: one LaTeX command per list item.
+- `login.html` (a client-side login overlay) is included before the body of every page.
 
 ## Private material
 

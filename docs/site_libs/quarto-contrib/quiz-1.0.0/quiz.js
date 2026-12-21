@@ -60,6 +60,12 @@
     return t.content.firstElementChild;
   };
 
+  // 83.4 seconds -> "1:23.4"
+  const fmtTime = (sec) => {
+    const m = Math.floor(sec / 60), s = (sec - 60 * m).toFixed(1);
+    return `${m}:${s.padStart(4, "0")}`;
+  };
+
   const shuffle = (arr) => {
     for (let i = arr.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -81,7 +87,11 @@
   // the start, the names come first in table order, then the shuffled formulas.
   // A wrong pair flashes red instead of flipping back.
   //
-  // state = { found: [pair numbers], mismatches: n, done: true/false }
+  // data-timed="true" (perfect-score page): a clock starts at the first tap and
+  // stops when the board is done; best/last times (seconds) are kept in the state.
+  // An unfinished timed board starts over on reload.
+  //
+  // state = { found: [pair numbers], mismatches: n, done: true/false, best, last }
   Quiz.register("memory", {
     init(el, game) {
       const faces = [...el.querySelectorAll(".mm-face")];
@@ -92,9 +102,17 @@
       const resetBtn = h(`<button class="btn btn-secondary mb-2">Reset &amp; shuffle</button>`);
       el.querySelector(".mm-faces").remove();
       el.classList.toggle("mm-face-up", faceUp);
-      el.append(resetBtn, status, grid);
+      const timed = el.dataset.timed === "true";
+      const clock = h(`<p class="mm-clock"></p>`);
+      el.append(resetBtn, status, ...(timed ? [clock] : []), grid);
 
       let cards = [], first = null, busy = false, timer;
+      let t0 = null, tick = null;
+      const showClock = (sec) => {
+        const b = game.state.best;
+        clock.textContent = `⏱ ${fmtTime(sec)}` + (b != null ? ` · Your best: ${fmtTime(b)}` : "");
+      };
+      const stopClock = () => { clearInterval(tick); t0 = null; };
 
       const showStatus = () => {
         const s = game.state, found = (s.found || []).length;
@@ -130,6 +148,10 @@
 
       function choose(card) {
         if (busy || card.matched) return;
+        if (timed && t0 === null && !game.state.done) {
+          t0 = performance.now();
+          tick = setInterval(() => showClock((performance.now() - t0) / 1000), 100);
+        }
         if (first === card) {                       // tap the picked card again: put it back
           pick(card, false); lockSide(card.side, false); first = null; return;
         }
@@ -137,7 +159,7 @@
         if (!first) { first = card; lockSide(card.side, true, card); return; }
 
         const a = first, b = card;
-        const s = { found: [...(game.state.found || [])], mismatches: game.state.mismatches || 0 };
+        const s = { found: [...(game.state.found || [])], mismatches: game.state.mismatches || 0, best: game.state.best };
         if (a.pair === b.pair) {                    // match: both turn green and stay
           markMatched(a); markMatched(b);
           s.found.push(Number(a.pair));
@@ -154,12 +176,24 @@
           }, faceUp ? 800 : 1200);
         }
         s.done = s.found.length === pairs;
+        let newBest = false;
+        if (s.done && timed && t0 !== null) {
+          s.last = (performance.now() - t0) / 1000;
+          newBest = s.best == null || s.last < s.best;
+          if (newBest) s.best = s.last;
+          stopClock();
+        }
         game.save(s);
         showStatus();
+        if (s.done && timed && s.last != null) {
+          showClock(s.last);
+          if (newBest) clock.textContent += " · New best! 🎉";
+        }
       }
 
       function deal() {
         clearTimeout(timer);
+        stopClock();
         first = null; busy = false; cards = [];
         grid.replaceChildren();
         const found = game.state.found || [];
@@ -181,9 +215,12 @@
           if (faceUp || card.matched) flip(card, true);
         }
         showStatus();
+        if (timed) showClock(game.state.done && game.state.last != null ? game.state.last : 0);
       }
 
-      resetBtn.onclick = () => { game.save({ found: [], mismatches: 0 }); deal(); };
+      resetBtn.onclick = () => { game.save({ found: [], mismatches: 0, best: game.state.best }); deal(); };
+      if (timed && !game.state.done && (game.state.found || []).length)
+        game.save({ found: [], mismatches: 0, best: game.state.best });   // an unfinished run can't be timed
       deal();
       // Fonts can finish loading after we deal; re-fit the open cards then.
       const refit = () => cards.filter(c => c.btn.classList.contains("open")).forEach(fit);
@@ -196,8 +233,10 @@
       const found = (s.found || []).length;
       if (found === 0 && !s.mismatches) return { solved: false, detail: "not started" };
       const miss = `${s.mismatches || 0} mismatch${s.mismatches === 1 ? "" : "es"}`;
+      const best = s.best != null ? `, best time ${fmtTime(s.best)}` : "";
+      if (found === 0 && best) return { solved: false, detail: `not finished this time${best}` };
       return s.done
-        ? { solved: true, detail: `solved, ${miss}` }
+        ? { solved: true, detail: `solved, ${miss}${best}` }
         : { solved: false, detail: `${found} pair${found === 1 ? "" : "s"} found so far, ${miss}` };
     },
   });
@@ -363,6 +402,10 @@
       });
       box.replaceChildren(...(el.dataset.order === "fixed" ? btns : shuffle([...btns])));
       el.append(msg, resetBtn);
+      // Inside a timed set (perfect-score page) setupTimed() runs the reset and
+      // listens for these events; the per-question "Try again" is not used.
+      const timed = !!el.closest(".quiz-timed");
+      const tell = (name) => el.dispatchEvent(new CustomEvent(name, { bubbles: true }));
 
       const show = () => {
         const s = game.state, wrong = s.wrong || [];
@@ -375,21 +418,25 @@
         msg.textContent = s.solved
           ? (wrong.length ? `Correct, after ${wrong.length} wrong ${wrong.length === 1 ? "pick" : "picks"}.` : "Correct on the first try! 🎉")
           : wrong.length ? "Not that one. Try another option." : "";
-        resetBtn.hidden = !s.solved && !wrong.length;
+        resetBtn.hidden = timed || (!s.solved && !wrong.length);
       };
       function pick(i) {
         const s = { wrong: [...(game.state.wrong || [])], solved: !!game.state.solved };
         if (s.solved) return;
-        if (btns[i].dataset.correct === "true") s.solved = true;
-        else if (!s.wrong.includes(i)) s.wrong.push(i);
+        let event = null;
+        if (btns[i].dataset.correct === "true") { s.solved = true; event = "quiz-solved"; }
+        else if (!s.wrong.includes(i)) { s.wrong.push(i); event = "quiz-wrong"; }
         game.save(s);
         show();
+        if (timed && event) tell(event);
       }
-      resetBtn.onclick = () => {
+      const reset = () => {
         game.save({ wrong: [], solved: false });
         if (el.dataset.order !== "fixed") box.replaceChildren(...shuffle([...btns]));
         show();
       };
+      resetBtn.onclick = reset;
+      el.quizReset = reset;   // used by setupTimed()
       show();
     },
 
@@ -586,6 +633,150 @@
     }
   }
 
+  // Timed sets (page front matter `quiz-timed-choice: true`, built by quiz.lua's
+  // timed_set): Start shuffles the questions and their options, then shows them one
+  // at a time. A right answer moves on; each wrong pick adds PENALTY seconds.
+  // The best time is saved as progress["<topic>/timed"] = { best, last } (seconds).
+  // Reloading in the middle of a run drops that run.
+  const PENALTY = 10;
+
+  function setupTimed() {
+    for (const set of document.querySelectorAll(".quiz-timed")) {
+      const inner = set.querySelector(".carousel-inner");
+      const clock = set.querySelector(".timed-clock");
+      const count = set.querySelector(".timed-count");
+      const penaltyEl = set.querySelector(".timed-penalty");
+      const bestEl = set.querySelector(".timed-best");
+      const result = set.querySelector(".timed-result");
+      const pauseBtn = set.querySelector("[data-timed-pause]");
+      let items = [], at = 0, wrong = 0, t0 = 0, tick = null;
+      let pausedAt = null, pausedTotal = 0;   // ms; paused time doesn't count
+
+      const saved = () => progress[set.dataset.set] || {};
+      const elapsed = () => ((pausedAt ?? performance.now()) - t0 - pausedTotal) / 1000 + PENALTY * wrong;
+      const runClock = () => {
+        clearInterval(tick);
+        tick = setInterval(() => { clock.textContent = fmtTime(elapsed()); }, 100);
+      };
+      const showBest = () => {
+        const b = saved().best;
+        bestEl.textContent = b != null ? `Your best: ${fmtTime(b)}` : "";
+      };
+      const show = (i) => {
+        at = i;
+        items.forEach((item, j) => item.classList.toggle("active", j === i));
+        count.textContent = `${i + 1} / ${items.length}`;
+      };
+
+      function start() {
+        items = shuffle([...inner.children]);
+        items.forEach((item, i) => {
+          inner.append(item);
+          const num = item.querySelector(".slide-num");
+          if (num) num.textContent = i + 1;
+          // back to the Question tab, in case a Hint or Solution was left open
+          const firstTab = item.querySelector(".nav-tabs .nav-link");
+          if (firstTab && window.bootstrap) bootstrap.Tab.getOrCreateInstance(firstTab).show();
+          item.querySelector(".quiz-choice").quizReset();
+        });
+        wrong = 0;
+        penaltyEl.textContent = "";
+        show(0);
+        set.classList.remove("done", "paused");
+        set.classList.add("running");
+        pauseBtn.textContent = "Pause";
+        t0 = performance.now();
+        pausedAt = null; pausedTotal = 0;
+        runClock();
+        set.querySelector(".timed-bar").scrollIntoView({ block: "start", behavior: "smooth" });
+      }
+
+      // Pause: the clock stops and the Hint / Solution tabs appear. Picking an
+      // answer (or Resume) starts the clock again.
+      function pause() {
+        if (pausedAt !== null) return resume();
+        pausedAt = performance.now();
+        clearInterval(tick);
+        clock.textContent = fmtTime(elapsed());
+        set.classList.add("paused");
+        pauseBtn.textContent = "Resume";
+      }
+      function resume() {
+        if (pausedAt === null) return;
+        pausedTotal += performance.now() - pausedAt;
+        pausedAt = null;
+        set.classList.remove("paused");
+        pauseBtn.textContent = "Pause";
+        // back to the Question tab of the current question
+        const firstTab = items[at] && items[at].querySelector(".nav-tabs .nav-link");
+        if (firstTab && window.bootstrap) bootstrap.Tab.getOrCreateInstance(firstTab).show();
+        runClock();
+      }
+
+      function finish() {
+        clearInterval(tick);
+        set.classList.remove("paused");
+        const time = elapsed(), prev = saved().best;
+        const best = prev == null ? time : Math.min(prev, time);
+        progress[set.dataset.set] = { best, last: time };
+        persist();
+        listeners.forEach(fn => fn());
+        clock.textContent = fmtTime(time);
+        result.textContent = `Time: ${fmtTime(time)}`
+          + (wrong ? ` (including ${PENALTY * wrong} s for ${wrong} wrong ${wrong === 1 ? "pick" : "picks"})` : ", no wrong picks")
+          + (prev == null || time < prev ? ". New best! 🎉" : `. Your best: ${fmtTime(best)}.`)
+          + " Hints and solutions are open now.";
+        show(0);   // review from the first question
+        set.classList.remove("running");
+        set.classList.add("done");
+        showBest();
+      }
+
+      set.addEventListener("quiz-wrong", () => {
+        if (!set.classList.contains("running")) return;
+        resume();
+        wrong++;
+        penaltyEl.textContent = `+${PENALTY * wrong} s`;
+      });
+      set.addEventListener("quiz-solved", () => {
+        if (!set.classList.contains("running")) return;
+        resume();
+        const next = at + 1;
+        // a short pause so the green answer is seen
+        setTimeout(() => (next < items.length ? show(next) : finish()), 350);
+      });
+      set.querySelectorAll("[data-timed-start]").forEach(b => { b.onclick = start; });
+      pauseBtn.onclick = pause;
+      showBest();
+    }
+  }
+
+  // "Your best times" at the end of each topic (timed pages): the Multiple Choice
+  // run and every Memory Match board. Kept up to date as games finish.
+  function setupTopicBests() {
+    const boxes = [...document.querySelectorAll(".quiz-topic-bests")];
+    if (!boxes.length) return;
+    const render = () => boxes.forEach(box => {
+      const body = box.closest(".quiz-topic-body");
+      const rows = [];
+      const set = body.querySelector(".quiz-timed");
+      if (set) rows.push(["Multiple Choice", (progress[set.dataset.set] || {}).best]);
+      for (const el of body.querySelectorAll(".quiz-memory")) {
+        rows.push([`Memory Match: ${el.dataset.title}`, (progress[el.dataset.game] || {}).best]);
+      }
+      const ul = h(`<ul></ul>`);
+      for (const [name, best] of rows) {
+        const li = document.createElement("li");
+        li.textContent = `${name}: ${best != null ? fmtTime(best) : "not done yet"}`;
+        ul.append(li);
+      }
+      box.replaceChildren(h(`<h4>Your best times</h4>`), ul);
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);
+    });
+    render();
+    Quiz.onChange(render);
+  }
+
   // Topic headers open/close with the keyboard too (Enter or Space).
   function setupTopicKeys() {
     for (const h2 of document.querySelectorAll(".quiz-topic-toggle")) {
@@ -610,17 +801,35 @@
         if (!def || !def.summary) continue;
         const r = def.summary(progress[el.dataset.game] || {});
         if (!topics.has(el.dataset.topic)) topics.set(el.dataset.topic, { title: el.dataset.topicTitle, games: [] });
-        topics.get(el.dataset.topic).games.push({ title: el.dataset.title, ...r });
+        topics.get(el.dataset.topic).games.push({ title: el.dataset.title, section: el.dataset.section || "Other", ...r });
+      }
+      const bests = new Map();
+      for (const set of document.querySelectorAll(".quiz-timed")) {
+        const b = (progress[set.dataset.set] || {}).best;
+        if (b != null) bests.set(set.dataset.topicTitle, b);
       }
       out.replaceChildren();
       for (const t of topics.values()) {
         const solved = t.games.filter(g => g.solved).length;
-        const section = h(`<div class="quiz-result-topic"><h4></h4><ul></ul></div>`);
+        const section = h(`<div class="quiz-result-topic"><h4></h4></div>`);
         section.querySelector("h4").textContent = `${t.title}: ${solved} / ${t.games.length} solved`;
+        // One block per game type (Multiple Choice, Memory Match, ...), in page order.
+        const kinds = new Map();
         for (const g of t.games) {
-          const li = document.createElement("li");
-          li.textContent = `${g.solved ? "✅" : "⬜"} ${g.title}: ${g.detail}`;
-          section.querySelector("ul").append(li);
+          if (!kinds.has(g.section)) kinds.set(g.section, []);
+          kinds.get(g.section).push(g);
+        }
+        for (const [kind, games] of kinds) {
+          const block = h(`<div class="quiz-result-kind"><h5></h5><ul></ul></div>`);
+          const done = games.filter(g => g.solved).length;
+          block.querySelector("h5").textContent = `${kind}: ${done} / ${games.length}`
+            + (kind === "Multiple Choice" && bests.has(t.title) ? ` · best time ${fmtTime(bests.get(t.title))}` : "");
+          for (const g of games) {
+            const li = document.createElement("li");
+            li.textContent = `${g.solved ? "✅" : "⬜"} ${g.title}: ${g.detail}`;
+            block.querySelector("ul").append(li);
+          }
+          section.append(block);
         }
         out.append(section);
       }
@@ -633,6 +842,7 @@
       if (!confirm("Erase all your progress on this page?")) return;
       // Only this page's games: the other page's progress shares the same store.
       for (const el of document.querySelectorAll(".quiz-game")) delete progress[el.dataset.game];
+      for (const el of document.querySelectorAll(".quiz-timed")) delete progress[el.dataset.set];
       persist();
       location.reload();
     };
@@ -642,6 +852,8 @@
   function start() {
     document.querySelectorAll(".quiz-game").forEach(startGame);
     setupShuffle();
+    setupTimed();
+    setupTopicBests();
     setupTopicKeys();
     setupResults();
   }

@@ -1,0 +1,29 @@
+---
+type: choice
+title: 'Period of $y = \sin\left(\frac{x}{3}\right)$'
+---
+
+What is the period of $y = \sin\left(\frac{x}{3}\right)$?
+
+- [x] $6\pi$
+- [ ] $\frac{2\pi}{3}$
+
+## Hint
+Write $\frac{x}{3}$ as $Bx$. What is $B$?
+
+## Solution
+**Answer:** $6\pi$
+
+$\frac{x}{3} = \frac{1}{3}x$, so $B = \frac{1}{3}$.
+
+$$
+\begin{aligned}
+    \text{period} &= \frac{2\pi}{B} \\
+                  &= 2\pi \div \frac{1}{3} \\
+                  &= 6\pi
+\end{aligned}
+$$
+
+A $B$ less than $1$ stretches the wave, so the period is longer than $2\pi$.
+
+- **$\frac{2\pi}{3}$**: this uses $B = 3$. But the $3$ divides $x$, so $B = \frac{1}{3}$.

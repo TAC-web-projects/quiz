@@ -1,0 +1,29 @@
+---
+type: choice
+title: Amplitude from the high and low points
+---
+
+A sine wave has a maximum value of $5$ and a minimum value of $-1$. What is its amplitude?
+
+- [x] $3$
+- [ ] $6$
+- [ ] $5$
+
+## Hint
+Amplitude is measured from the midline, which is halfway between the maximum and the minimum.
+
+## Solution
+**Answer:** $3$
+
+$$
+\begin{aligned}
+    \text{amplitude} &= \frac{\max - \min}{2} \\
+                     &= \frac{5 - (-1)}{2} \\
+                     &= 3
+\end{aligned}
+$$
+
+The midline is $y = 2$, and the wave goes $3$ above and $3$ below it.
+
+- **$6$**: this is the whole distance from the minimum to the maximum. The amplitude is half of that.
+- **$5$**: this is the maximum. It would be the amplitude only if the midline were $y = 0$, but here it is $y = 2$.

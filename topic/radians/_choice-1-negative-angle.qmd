@@ -1,0 +1,30 @@
+---
+type: choice
+title: 'A positive angle for $-\frac{\pi}{3}$'
+---
+
+Which positive angle is coterminal with $-\frac{\pi}{3}$ (ends in the same place)?
+
+- [x] $300^\circ$
+- [ ] $60^\circ$
+- [ ] $240^\circ$
+
+## Hint
+First turn $-\frac{\pi}{3}$ into degrees. Then add one full turn.
+
+## Hint
+$-\frac{\pi}{3} = -60^\circ$. Adding $360^\circ$ doesn't change where an angle ends.
+
+## Solution
+**Answer:** $300^\circ$
+
+$$
+\begin{aligned}
+    -\frac{\pi}{3} &= -\frac{180^\circ}{3} \\
+                   &= -60^\circ \\
+    -60^\circ + 360^\circ &= 300^\circ
+\end{aligned}
+$$
+
+- **$60^\circ$**: this drops the minus sign. $-60^\circ$ turns clockwise into quadrant IV, but $60^\circ$ is in quadrant I.
+- **$240^\circ$**: this is $180^\circ + 60^\circ$, in quadrant III. To undo a clockwise turn of $60^\circ$, subtract $60^\circ$ from a full turn: $360^\circ - 60^\circ$.

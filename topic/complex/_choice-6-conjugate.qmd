@@ -1,0 +1,19 @@
+---
+type: choice
+title: 'Conjugate of $-3 + 4i$'
+---
+
+What is the conjugate of $-3 + 4i$?
+
+- [x] $-3 - 4i$
+- [ ] $3 - 4i$
+
+## Hint
+The conjugate of $a + bi$ is $a - bi$. Which part changes sign?
+
+## Solution
+**Answer:** $-3 - 4i$
+
+Only the sign of the imaginary part changes: $a = -3$ stays, and $4i$ becomes $-4i$.
+
+- **$3 - 4i$**: this changes both signs. That is $-(-3 + 4i)$, the opposite of the number, not its conjugate.

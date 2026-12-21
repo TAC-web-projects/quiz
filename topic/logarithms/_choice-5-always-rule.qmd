@@ -1,0 +1,24 @@
+---
+type: choice
+title: Which log rule always holds?
+---
+
+Which equation is true for **all** positive numbers $x$ and $y$?
+
+- [x] $\log(xy) = \log x + \log y$
+- [ ] $\log(x + y) = \log x + \log y$
+- [ ] $\log\left(\frac{x}{y}\right) = \frac{\log x}{\log y}$
+
+## Hint
+Logs are exponents. What happens to exponents when you multiply powers of the same base?
+
+## Hint
+Test with base-$10$ logs: $x = 10$ and $y = 10$.
+
+## Solution
+**Answer:** $\log(xy) = \log x + \log y$
+
+Logs are exponents, and exponents add when you multiply powers: $10^m \cdot 10^n = 10^{m+n}$. So the log of a product is the sum of the logs.
+
+- **$\log(x + y) = \log x + \log y$**: there is no rule for the log of a sum. With $x = y = 10$: $\log 20 \approx 1.3$, but $\log 10 + \log 10 = 2$.
+- **$\log\left(\frac{x}{y}\right) = \frac{\log x}{\log y}$**: the real rule is $\log\left(\frac{x}{y}\right) = \log x - \log y$. With $x = y = 10$: $\log 1 = 0$, but $\frac{\log 10}{\log 10} = 1$.

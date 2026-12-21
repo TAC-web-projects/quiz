@@ -1,0 +1,19 @@
+---
+type: choice
+title: The period formula
+---
+
+Which formula gives the period of $y = A\sin(Bx)$, with $B > 0$?
+
+- [x] $\frac{2\pi}{B}$
+- [ ] $2\pi B$
+
+## Hint
+Test it with $y = \sin(2x)$, which repeats twice as often as $y = \sin x$.
+
+## Solution
+**Answer:** $\frac{2\pi}{B}$
+
+$y = \sin x$ has period $2\pi$. With $B = 2$, the wave repeats twice as fast, so its period should be $\pi$: $\frac{2\pi}{2} = \pi$.
+
+- **$2\pi B$**: with $B = 2$ this gives $4\pi$, a longer period. But a bigger $B$ squeezes the wave and makes the period shorter.

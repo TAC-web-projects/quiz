@@ -1,0 +1,24 @@
+---
+type: choice
+title: What changes the period?
+---
+
+For $y = A\sin(Bx)$ with $A \neq 0$ and $B > 0$, which statement is **always** true?
+
+- [x] Changing $A$ never changes the period.
+- [ ] Making $B$ bigger makes the period longer.
+- [ ] The amplitude is $A$.
+
+## Hint
+Write down the period formula. Which letters appear in it?
+
+## Hint
+Can an amplitude be negative?
+
+## Solution
+**Answer:** Changing $A$ never changes the period.
+
+The period is $\frac{2\pi}{B}$, which has no $A$ in it. $A$ only stretches the wave up and down.
+
+- **Making $B$ bigger makes the period longer**: it does the opposite. $B$ is in the denominator, so a bigger $B$ gives a shorter period: $B = 1$ gives $2\pi$, $B = 2$ gives $\pi$.
+- **The amplitude is $A$**: the amplitude is $\lvert A \rvert$. When $A$ is negative, such as $A = -2$, the amplitude is $2$, not $-2$.

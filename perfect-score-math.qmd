@@ -1,0 +1,42 @@
+---
+title: "Perfect Score Practice"
+# Timed Multiple Choice and Memory Match, best times per topic (see _README/lua_filter.md).
+quiz-timed: true
+aliases:
+  - advanced.html
+---
+
+[← Back to the main practice](index.qmd)
+
+For students shooting for a **perfect 36**. These topics come up in the **last 15 questions** of the ACT math test, and the questions here are meant to be trickier than the test itself. Tap a topic to open or close it.
+Your progress is saved on this device, and **Check your results** at the bottom shows your score for each topic.
+
+<!--
+  TOPICS: one line per topic, same format as index.qmd. Every _*.qmd file in
+  the folder is added automatically. Order here = order on the page; the first
+  topic starts open.
+-->
+
+::: {.topic folder="topic/radians" title="Radians & Degrees"}
+:::
+
+::: {.topic folder="topic/unit-circle" title="Unit Circle, Identities & Triangle Laws"}
+:::
+
+::: {.topic folder="topic/matrices" title="Matrices"}
+:::
+
+::: {.topic folder="topic/ellipses" title="Ellipses"}
+:::
+
+::: {.topic folder="topic/complex" title="Complex Numbers"}
+:::
+
+::: {.topic folder="topic/logarithms" title="Logarithms"}
+:::
+
+::: {.topic folder="topic/amplitude-period" title="Amplitude & Period"}
+:::
+
+::: {.quiz-results}
+:::

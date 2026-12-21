@@ -1,0 +1,25 @@
+---
+type: choice
+title: Where does 2 radians end?
+---
+
+An angle of $2$ radians (no $\pi$) is drawn in standard position. Which quadrant does it end in?
+
+- [x] Quadrant II
+- [ ] Quadrant I
+
+## Hint
+Compare $2$ with $\frac{\pi}{2}$ and with $\pi$, using $\pi \approx 3.14$.
+
+## Solution
+**Answer:** Quadrant II
+
+Quadrant II runs from $\frac{\pi}{2}$ to $\pi$ radians. With $\pi \approx 3.14$:
+
+$$
+\frac{\pi}{2} \approx 1.57 < 2 < 3.14 \approx \pi
+$$
+
+So $2$ radians is in quadrant II. (In degrees: $2 \cdot \frac{180^\circ}{\pi} \approx 115^\circ$.)
+
+- **Quadrant I**: "$2$" looks small, as if it were $2^\circ$. But $1$ radian is already about $57^\circ$, so $2$ radians is past $90^\circ$.

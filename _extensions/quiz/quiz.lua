@@ -172,6 +172,7 @@ local function game_div(game, type_name, extra_attrs, content)
     ["data-topic"] = game.topic_id,
     ["data-topic-title"] = game.topic_title,
     ["data-title"] = title_text(game.title),
+    ["data-section"] = game.section,   -- groups the results by game type
   }
   for k, v in pairs(extra_attrs or {}) do a[k] = v end
   return pandoc.Div(content or {}, attr("", { "quiz-game", "quiz-" .. type_name }, a))
@@ -192,6 +193,12 @@ end
 ---------------------------------------------------------------------------
 
 local TYPES = {}
+
+-- Page front matter `quiz-timed: true` (perfect-score page): each topic's
+-- Multiple Choice becomes one timed run (quiz.js setupTimed: hidden until Start,
+-- one question at a time), every Memory Match board times itself, and the topic
+-- ends with a "Your best times" box. Set by the Meta pass at the bottom.
+local TIMED = false
 
 -- Memory match ------------------------------------------------------------
 
@@ -263,6 +270,7 @@ TYPES.memory = {
     end
     question:insert(game_div(game, "memory", {
       ["data-pairs"] = tostring(n),
+      ["data-timed"] = TIMED and "true" or "false",
       -- `face-up: true`: all cards visible from the start, names in table order
       ["data-face-up"] = (meta["face-up"] and stringify(meta["face-up"]) == "true") and "true" or "false",
     },
@@ -436,6 +444,23 @@ TYPES.notes = {
 
 local topic_count = 0
 
+
+local function timed_set(topic_id, topic_title, count, blocks)
+  local html = string.format([[
+<div class="timed-start">
+<p class="timed-intro">%d %s against the clock. Each wrong pick adds <strong>10 seconds</strong>.</p>
+<button class="btn btn-primary btn-lg" data-timed-start>Start</button>
+<span class="timed-best"></span>
+</div>
+<div class="timed-bar"><span class="timed-clock">0:00.0</span> <span class="timed-count"></span> <span class="timed-penalty"></span><button class="btn btn-outline-secondary btn-sm timed-pause" data-timed-pause>Pause</button></div>
+<div class="timed-done"><p class="timed-result"></p><button class="btn btn-primary" data-timed-start>Try again</button></div>]],
+    count, count == 1 and "question" or "questions")
+  local content = pandoc.Blocks { pandoc.RawBlock("html", html) }
+  content:extend(blocks)
+  return pandoc.Blocks { pandoc.Div(content, attr("", { "quiz-timed" },
+    { ["data-set"] = topic_id .. "/timed", ["data-topic"] = topic_id, ["data-topic-title"] = topic_title })) }
+end
+
 local function build_topic(div)
   local folder = div.attributes.folder
   if not folder then error("\n[quiz] a .topic block in index.qmd needs folder=\"topic/...\"\n", 0) end
@@ -487,14 +512,19 @@ local function build_topic(div)
       local carousel_id = topic_id .. "-" .. type_name .. "-carousel"
       for i, game in ipairs(games) do
         game.index, game.count, game.label, game.carousel_id = i, #games, T.noun, carousel_id
+        game.section = T.section
         T.build(game, game.meta, game.blocks)
         table.insert(items, carousel_item(game))
       end
-      body:extend(carousel(carousel_id, T.noun, items, T.nav))
+      local blocks = carousel(carousel_id, T.noun, items, T.nav)
+      if TIMED and type_name == "choice" then blocks = timed_set(topic_id, title_text, #games, blocks) end
+      body:extend(blocks)
     else
       for _, game in ipairs(games) do body:extend(T.build(game, game.meta, game.blocks)) end
     end
   end
+
+  if TIMED then body:insert(pandoc.RawBlock("html", '<div class="quiz-topic-bests"></div>')) end
 
   -- Collapsible topic: the first topic on the page starts open.
   -- The header is raw HTML on purpose: a Markdown "##" header would get its
@@ -523,6 +553,11 @@ local function build_results()
 end
 
 return {
+  {
+    Meta = function(meta)
+      TIMED = meta["quiz-timed"] ~= nil and stringify(meta["quiz-timed"]) == "true"
+    end,
+  },
   {
     Div = function(div)
       if div.classes:includes("topic") then

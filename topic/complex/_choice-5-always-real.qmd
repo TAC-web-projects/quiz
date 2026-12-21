@@ -1,0 +1,29 @@
+---
+type: choice
+title: Which is always real?
+---
+
+$z = a + bi$, where $a$ and $b$ are real numbers and $\bar{z} = a - bi$ is its conjugate. Which expression is **always** a real number?
+
+- [x] $z \cdot \bar{z}$
+- [ ] $z^2$
+- [ ] $z - \bar{z}$
+
+## Hint
+Work each one out in terms of $a$ and $b$. Which ones can still have an $i$ left over?
+
+## Solution
+**Answer:** $z \cdot \bar{z}$
+
+$$
+\begin{aligned}
+    z \cdot \bar{z} &= (a + bi)(a - bi) \\
+                    &= a^2 - b^2 i^2 \\
+                    &= a^2 + b^2
+\end{aligned}
+$$
+
+That has no $i$, so it is real for every $a$ and $b$.
+
+- **$z^2$**: $(a + bi)^2 = a^2 - b^2 + 2abi$. It is real only when $ab = 0$. For example, $(1 + i)^2 = 2i$.
+- **$z - \bar{z}$**: $(a + bi) - (a - bi) = 2bi$. That is imaginary whenever $b \neq 0$. (It is $z + \bar{z} = 2a$ that is always real.)

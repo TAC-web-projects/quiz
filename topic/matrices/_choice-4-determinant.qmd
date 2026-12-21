@@ -1,0 +1,27 @@
+---
+type: choice
+title: 'Determinant of a $2 \times 2$ matrix'
+---
+
+What is the determinant of $\begin{pmatrix} 3 & 5 \\ 2 & 4 \end{pmatrix}$?
+
+- [x] $2$
+- [ ] $-2$
+- [ ] $22$
+
+## Hint
+For $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$, the determinant is one diagonal product minus the other. Which one comes first?
+
+## Solution
+**Answer:** $2$
+
+$$
+\begin{aligned}
+    ad - bc &= (3)(4) - (5)(2) \\
+            &= 12 - 10 \\
+            &= 2
+\end{aligned}
+$$
+
+- **$-2$**: this is $bc - ad$, the subtraction in the wrong order. The main diagonal (top left to bottom right) comes first.
+- **$22$**: this adds the products, $12 + 10$. The determinant subtracts them.

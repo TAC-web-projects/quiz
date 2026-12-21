@@ -1,0 +1,21 @@
+---
+type: choice
+title: Length of the vertical axis
+---
+
+What is the length of the vertical axis of $\frac{x^2}{9} + \frac{y^2}{16} = 1$?
+
+- [x] $8$
+- [ ] $16$
+- [ ] $6$
+
+## Hint
+The number under $y^2$ is $b^2$, not $b$.
+
+## Solution
+**Answer:** $8$
+
+$b^2 = 16$ is under the $y$ term, so $b = 4$. The vertical axis goes $b$ up and $b$ down from the center: $2b = 8$.
+
+- **$16$**: this is $b^2$. Take the square root first: $b = 4$, then double it.
+- **$6$**: this is the horizontal axis, $2a = 2 \cdot 3$. The number under $x^2$ goes with the horizontal direction.

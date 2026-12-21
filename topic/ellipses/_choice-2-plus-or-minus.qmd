@@ -1,0 +1,19 @@
+---
+type: choice
+title: Which one is an ellipse?
+---
+
+Which equation is an ellipse?
+
+- [x] $\frac{x^2}{9} + \frac{y^2}{4} = 1$
+- [ ] $\frac{x^2}{9} - \frac{y^2}{4} = 1$
+
+## Hint
+Look at the sign between the two fractions.
+
+## Solution
+**Answer:** $\frac{x^2}{9} + \frac{y^2}{4} = 1$
+
+An ellipse in standard form **adds** the two squared terms and sets them equal to $1$.
+
+- **$\frac{x^2}{9} - \frac{y^2}{4} = 1$**: the minus sign makes this a hyperbola, not an ellipse. Its graph is two separate curves, not one closed oval.

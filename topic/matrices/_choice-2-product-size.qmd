@@ -1,0 +1,21 @@
+---
+type: choice
+title: Size of a product
+---
+
+$A$ is a $3 \times 2$ matrix and $B$ is a $2 \times 4$ matrix. What is the size of $AB$?
+
+- [x] $3 \times 4$
+- [ ] $2 \times 2$
+- [ ] $4 \times 3$
+
+## Hint
+The inside numbers must match. Which numbers are left?
+
+## Solution
+**Answer:** $3 \times 4$
+
+$(\mathbf{3} \times 2) \cdot (2 \times \mathbf{4})$: the inside $2$s match, and the outside numbers give the size: $3 \times 4$ (rows of $A$, columns of $B$).
+
+- **$2 \times 2$**: these are the inside numbers. They only tell you that the product exists.
+- **$4 \times 3$**: this has the order backwards. The rows come from $A$ (the first matrix): $3$ rows, then $4$ columns.

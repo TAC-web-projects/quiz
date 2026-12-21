@@ -1,0 +1,21 @@
+---
+type: choice
+title: 'The long axis of $\frac{x^2}{4} + \frac{y^2}{25} = 1$'
+---
+
+Which statement about $\frac{x^2}{4} + \frac{y^2}{25} = 1$ is true?
+
+- [x] The major (long) axis is vertical, with length $10$.
+- [ ] The major axis is horizontal, with length $4$.
+- [ ] The major axis is vertical, with length $5$.
+
+## Hint
+Which number is bigger, the one under $x^2$ or the one under $y^2$? The bigger one sets the long axis.
+
+## Solution
+**Answer:** The major (long) axis is vertical, with length $10$.
+
+$a^2 = 4$ (under $x$), so $a = 2$ and the horizontal axis is $2a = 4$. $b^2 = 25$ (under $y$), so $b = 5$ and the vertical axis is $2b = 10$. The vertical axis is longer, so it is the major axis.
+
+- **Horizontal, with length $4$**: $a$ comes first, but here it is the smaller number. The horizontal axis is the **short** one.
+- **Vertical, with length $5$**: $5$ is $b$, the distance from the center to a vertex. The whole axis is twice that.

@@ -1,0 +1,24 @@
+---
+type: choice
+title: Which is always true?
+---
+
+$A$ and $B$ are any two $2 \times 2$ matrices. Which statement is **always** true?
+
+- [x] $A + B = B + A$
+- [ ] $AB = BA$
+- [ ] $\det(A + B) = \det A + \det B$
+
+## Hint
+Adding matrices works entry by entry. Multiplying them uses rows times columns.
+
+## Hint
+Try $A = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$.
+
+## Solution
+**Answer:** $A + B = B + A$
+
+Matrices are added entry by entry, and for each entry $a + b = b + a$.
+
+- **$AB = BA$**: this is true for some pairs, but not always. With the matrices from Hint 2, $AB = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ but $BA = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$.
+- **$\det(A + B) = \det A + \det B$**: try $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$. Both determinants are $0$, but $A + B = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ has determinant $1$.
