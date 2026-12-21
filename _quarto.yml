@@ -6,6 +6,9 @@ project:
   render:
     - index.qmd
     - perfect-score-math.qmd
+  # Standalone pages copied into docs/ as-is (not rendered by Quarto).
+  resources:
+    - score_lookup.html
 
 
 website:
@@ -15,6 +18,8 @@ website:
     left:
       - href: https://triangleacademiccoach.com
         text: Home
+      - href: score_lookup.html
+        text: Score Lookup
 
 format:
   html:

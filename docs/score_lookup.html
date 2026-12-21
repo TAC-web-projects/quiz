@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhanced ACT score lookup</title>
+<meta name="claude:search" content="A score lookup tool for adapted practice ACT tests, with a tab for each of eight practice tests and a compare tab with a raw score slider that shows each test's scale score and overlays every test's conversion curve, in the enhanced format. A tutor picks a section, types a raw score and sees the scale score, with harder and easier curve scores beside it. The score is marked on two scatter charts against the old test conversion table and highlighted in a raw-to-scale conversion table, with a final chart overlaying the old test, new test, harder and easier curves, whose cells can be clicked to jump to that score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Matches the TAC Quarto site: Bootstrap Cosmo look, Source Sans, primary blue, light navbar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1e2125);--panel:light-dark(#ffffff,#1e2125);--ink:light-dark(#343a40,#dee2e6);--sub:light-dark(#6c757d,#adb5bd);--line:light-dark(#dee2e6,#3a3f45);--grid:light-dark(#eef0f2,#2a2e33);--pri:light-dark(#2780e3,#5aa0ef);--nav:light-dark(#f8f9fa,#16181b);--navink:light-dark(#545455,#c7cbd0);--red:#e0152e;--orig:light-dark(#2780e3,#5aa0ef);--prop:light-dark(#f47230,#e76624);--hard:light-dark(#6a4ce2,#9887ef);--easy:light-dark(#00a383,#00b894);--hi:light-dark(#fde3e5,#4a1f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3","Source Sans Pro",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+nav.site{background:var(--nav);border-bottom:1px solid var(--line);padding:10px max(4vw,16px);display:flex;gap:20px;align-items:center}
+nav.site b{font-size:20px;color:var(--navink)}
+nav.site a{color:var(--navink);text-decoration:none}nav.site a:hover{color:var(--pri)}
+.band{padding-block:clamp(16px,2.5vw,32px);padding-inline:max(4vw,16px);max-width:1320px;margin:auto}
+h1{font-weight:700;font-size:clamp(30px,4vw,40px);line-height:1.15;margin:0 0 6px}
+h2{font-weight:700;font-size:21px;line-height:1.25;margin:0 0 6px;padding-bottom:4px;border-bottom:3px solid var(--pri)}
+p{margin:0;color:var(--sub);max-width:70ch}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;margin-top:20px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:clamp(16px,2vw,22px)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--pri);background:transparent;color:var(--pri);cursor:pointer}
+.tabs button:hover{background:color-mix(in srgb,var(--pri) 10%,transparent)}
+.tabs button[aria-pressed=true]{background:var(--pri);color:#fff}
+/* test tabs read as Quarto tabset tabs */
+.tests{margin:18px 0 0;gap:2px;border-bottom:1px solid var(--line);margin-bottom:0}
+.tests button{border:1px solid transparent;border-radius:4px 4px 0 0;margin-bottom:-1px;color:var(--pri)}
+.tests button:hover{background:none;border-color:var(--grid) var(--grid) var(--line)}
+.tests button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--line) var(--line) var(--bg)}
+button:focus-visible,input:focus-visible,td[data-k]:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 45%,transparent);outline-offset:2px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.inrow{display:flex;gap:10px;align-items:center}
+#raw,.rawin{font:inherit;font-size:28px;font-weight:700;width:5.2ch;min-height:52px;padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+#max{color:var(--sub);font-size:20px}
+.step{min-width:44px;min-height:44px;font:inherit;font-size:22px;border-radius:4px;border:1px solid var(--pri);background:transparent;color:var(--pri);cursor:pointer}
+.sl{position:relative;margin-top:44px}
+#slide,#cslide{width:100%;margin:0;accent-color:var(--pri);height:32px;display:block}
+/* bubble over the slider thumb; 16px is the browser's thumb width */
+.bub{position:absolute;bottom:100%;left:calc(var(--p,0)*(100% - 16px) + 8px);transform:translateX(calc(var(--p,0)*-100%));background:var(--pri);color:#fff;font-weight:700;font-size:15px;line-height:1;padding:6px 9px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.bub::after{content:"";position:absolute;left:calc(var(--p,0)*(100% - 24px) + 12px);top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--pri)}
+.cres{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 4px;font-size:17px}
+.cres i{display:inline-block;width:18px;height:3px;background:var(--c);vertical-align:5px;margin-right:6px}
+.cres b{font-size:20px}
+.cap{font-weight:700;color:var(--ink);font-size:15px;margin-bottom:6px}
+.out{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+#scale{font-weight:700;font-size:clamp(72px,10vw,108px);line-height:.9;color:var(--pri)}
+#alt{font-size:20px;line-height:1.3;color:var(--ink)}
+#alt span{color:var(--sub);font-size:15px;display:block}
+.eq{margin-top:10px;font-size:15px;color:var(--sub)}
+.charts{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+svg{width:100%;display:block;overflow:visible;font-family:inherit}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--sub);margin:6px 0}
+.key i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.lower{margin-top:24px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 10px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--ink);position:sticky;top:0;background:var(--panel);border-bottom:2px solid var(--ink)}
+tbody tr:nth-child(odd){background:color-mix(in srgb,var(--ink) 4%,transparent)}
+td:first-child,td:last-child{font-weight:700}
+td[data-k]{cursor:pointer}td[data-k]:hover{background:color-mix(in srgb,var(--pri) 12%,transparent)}
+td.on{background:var(--hi);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--red)}
+td.on:first-child{background:none;box-shadow:none;color:var(--red)}
+.tblwrap{max-height:520px;overflow:auto}
+.note{font-size:14px;margin-top:12px}
+</style>
+</head>
+<body>
+<nav class="site"><b>TAC</b><a href="https://triangleacademiccoach.com">Home</a></nav>
+<div class="band">
+<h1>Enhanced ACT score lookup</h1>
+<p>For adapted practice tests cut to the enhanced format, the new test (English 50, Math 45, Reading 36, Science 40 questions). Pick a section, enter the raw score, and read the scale score off the new test table.</p>
+
+<div class="tabs tests" id="tests" role="group" aria-label="Practice test"></div>
+<div id="main">
+<div class="top">
+ <div class="card">
+  <div class="tabs" id="tabs" role="group" aria-label="Section"></div>
+  <label for="raw">Raw score</label>
+  <div class="inrow">
+   <button class="step" id="dec" aria-label="One less">−</button>
+   <input id="raw" type="number" inputmode="numeric" min="0" value="40">
+   <button class="step" id="inc" aria-label="One more">+</button>
+   <span id="max"></span>
+  </div>
+  <div class="sl"><span id="bub" class="bub" aria-hidden="true"></span><input id="slide" type="range" min="0" value="40" aria-label="Raw score slider"></div>
+  <div class="out" aria-live="polite">
+   <div class="cap" id="cap"></div>
+   <div class="big"><div id="scale"></div><div id="alt"></div></div>
+   <div class="eq" id="eq"></div>
+  </div>
+ </div>
+ <div class="card charts">
+  <div>
+   <h2>New test stretched to the old test axis</h2>
+   <div class="key"><span><i style="background:var(--orig);border-radius:50%"></i>Old test</span><span><i style="border:2px solid var(--prop)"></i>New test</span><span><i style="background:var(--red);border-radius:50%"></i>This score</span></div>
+   <svg id="c2" role="img" aria-label="New test raw score stretched onto the old test raw score axis"></svg>
+  </div>
+  <div>
+   <h2>Raw scores as-is</h2>
+   <svg id="c1" role="img" aria-label="Raw score versus scale score, old test and new test"></svg>
+  </div>
+ </div>
+</div>
+
+<div class="card lower">
+ <h2 id="tt"></h2>
+ <p>Raw-score ranges that give each scale score. The highlighted cells hold the raw score you entered, and the scale scores it earns. Click any cell to jump to that score. A dash means no raw score lands on that scale score.</p>
+ <div class="tblwrap scroll" style="margin-top:12px"><table id="tbl"></table></div>
+ <p class="note">How it works: each new raw score is treated as the same percent correct on the old test and read off the old test table. The harder and easier curves match the new test curve below a scale score of 30. From 30 up, misses cost a little more on the harder curve and a little less on the easier one, never moving the score more than 2 points. These are estimates, not official ACT conversions.</p>
+</div>
+
+<div class="card lower">
+ <h2>All four curves, stretched to the old test axis</h2>
+ <p>Harder and easier points appear only where they differ from the new test table; everywhere else the new test point stands for all three.</p>
+ <div class="key"><span><i style="background:var(--orig);border-radius:50%"></i>Old test</span><span><i style="border:2px solid var(--prop)"></i>New test</span><span><i style="background:var(--hard);clip-path:polygon(0 0,100% 0,50% 100%)"></i>Harder</span><span><i style="background:var(--easy);clip-path:polygon(50% 0,100% 100%,0 100%)"></i>Easier</span><span><i style="background:var(--red);border-radius:50%"></i>This score</span></div>
+ <svg id="c3" role="img" aria-label="Old test, new test, harder and easier curves on the old test raw score axis"></svg>
+</div>
+</div>
+<div class="card" id="cmp" hidden style="margin-top:18px">
+ <h2>Compare tests</h2>
+ <p>Each line is one practice test's conversion for the chosen section, smoothed so the tests are easy to tell apart. Where lines sit higher, the same raw score earns a higher scale score on that test.</p>
+ <div class="tabs" id="ctabs" role="group" aria-label="Section" style="margin-top:14px"></div>
+ <label for="craw">New test raw score</label>
+ <div class="inrow"><button class="step" id="cdec" aria-label="One less">−</button><input id="craw" class="rawin" type="number" inputmode="numeric" min="0" value="40"><button class="step" id="cinc" aria-label="One more">+</button><span id="cmax"></span></div>
+ <div class="sl"><span id="cbub" class="bub" aria-hidden="true"></span><input id="cslide" type="range" min="0" value="40" aria-label="New test raw score slider"></div>
+ <p class="cap" id="ccap" style="margin:10px 0 2px"></p>
+ <div class="cres" id="cres" aria-live="polite"></div>
+ <h2 style="margin-top:8px">New test tables, new test raw score</h2>
+ <svg id="k1" role="img" aria-label="New test conversion tables of each practice test, by new test raw score"></svg>
+ <h2 style="margin-top:20px">Old test tables, old test raw score</h2>
+ <svg id="k2" role="img" aria-label="Old test conversion tables of each practice test, by old test raw score"></svg>
+</div>
+<div class="card" id="empty" hidden style="margin-top:18px"><h2 id="et"></h2><p>No conversion chart has been added for this test yet.</p></div>
+</div>
+
+<script>
+{
+const D1={"English":{"no":75,"nn":50,"orig":[1,1,2,3,3,4,5,5,6,6,7,7,8,8,9,9,9,10,10,11,11,11,12,12,13,13,14,14,14,15,15,15,16,16,16,17,17,18,18,19,19,20,20,20,21,21,22,22,22,23,23,23,24,24,24,25,25,25,26,26,27,27,28,28,29,30,31,31,32,33,34,35,35,35,36,36],"prop":[1,2,3,4,5,6,6,7,8,9,9,10,10,11,11,12,13,14,14,15,15,16,16,17,17,18,19,20,20,21,21,22,22,23,23,24,24,25,25,26,27,28,28,30,31,32,33,35,35,36,36],"hard":[1,2,3,4,5,6,6,7,8,9,9,10,10,11,11,12,13,14,14,15,15,16,16,17,17,18,19,20,20,21,21,22,22,23,23,24,24,25,25,26,27,28,28,30,30,31,32,33,35,35,36],"easy":[1,2,3,4,5,6,6,7,8,9,9,10,10,11,11,12,13,14,14,15,15,16,16,17,17,18,19,20,20,21,21,22,22,23,23,24,24,25,25,26,27,28,28,30,31,33,34,35,35,36,36]},"Math":{"no":60,"nn":45,"orig":[1,4,6,7,9,10,11,11,12,13,13,13,14,14,15,15,15,16,16,16,16,17,17,17,18,18,19,19,20,20,21,21,22,23,23,24,24,24,25,25,26,26,26,27,27,28,28,29,29,30,31,32,33,34,35,35,35,36,36,36,36],"prop":[1,5,7,9,10,11,12,13,13,14,14,15,15,16,16,16,17,17,18,18,19,20,20,21,22,23,24,24,24,25,26,26,27,27,28,29,29,30,32,33,34,35,35,36,36,36],"hard":[1,5,7,9,10,11,12,13,13,14,14,15,15,16,16,16,17,17,18,18,19,20,20,21,22,23,24,24,24,25,26,26,27,27,28,29,29,30,31,32,33,34,35,35,36,36],"easy":[1,5,7,9,10,11,12,13,13,14,14,15,15,16,16,16,17,17,18,18,19,20,20,21,22,23,24,24,24,25,26,26,27,27,28,29,29,30,32,34,35,35,36,36,36,36]},"Reading":{"no":40,"nn":36,"orig":[1,3,4,6,7,9,10,11,11,12,13,13,14,15,15,16,17,18,18,19,19,20,21,21,22,23,23,24,25,26,26,27,28,29,30,31,32,33,34,35,36],"prop":[1,3,4,6,8,10,11,11,12,13,13,14,15,15,17,18,18,19,19,20,21,21,22,23,24,25,26,26,27,28,29,30,32,33,34,35,36],"hard":[1,3,4,6,8,10,11,11,12,13,13,14,15,15,17,18,18,19,19,20,21,21,22,23,24,25,26,26,27,28,29,30,31,32,33,34,36],"easy":[1,3,4,6,8,10,11,11,12,13,13,14,15,15,17,18,18,19,19,20,21,21,22,23,24,25,26,26,27,28,29,30,32,33,34,35,36]},"Science":{"no":40,"nn":40,"orig":[1,3,5,7,8,9,10,11,12,13,14,15,16,16,17,18,19,19,20,20,21,22,22,23,23,24,24,25,25,26,26,27,28,29,31,32,33,34,35,36,36],"prop":[1,3,5,7,8,9,10,11,12,13,14,15,16,16,17,18,19,19,20,20,21,22,22,23,23,24,24,25,25,26,26,27,28,29,31,32,33,34,35,36,36],"hard":[1,3,5,7,8,9,10,11,12,13,14,15,16,16,17,18,19,19,20,20,21,22,22,23,23,24,24,25,25,26,26,27,28,29,31,32,32,33,34,36,36],"easy":[1,3,5,7,8,9,10,11,12,13,14,15,16,16,17,18,19,19,20,20,21,22,22,23,23,24,24,25,25,26,26,27,28,29,31,32,34,35,36,36,36]}};
+const $=i=>document.getElementById(i);
+const D2={"English":{"no":75,"nn":50,"orig":[1,1,2,3,3,4,5,5,6,6,7,7,8,8,9,9,10,10,10,10,11,11,11,12,12,13,13,14,14,15,15,15,16,16,16,17,17,18,18,19,19,20,20,20,21,21,21,21,22,22,22,23,23,23,24,24,24,25,25,25,26,27,27,28,29,29,30,31,32,33,34,35,35,35,36,36],"prop":[1,2,3,4,5,6,6,7,8,9,9,10,10,11,11,12,12,13,14,15,15,16,16,17,17,18,19,20,20,21,21,21,22,22,23,23,24,24,25,25,26,27,28,29,30,32,33,35,35,36,36],"hard":[1,2,3,4,5,6,6,7,8,9,9,10,10,11,11,12,12,13,14,15,15,16,16,17,17,18,19,20,20,21,21,21,22,22,23,23,24,24,25,25,26,27,28,29,30,31,32,33,35,35,36],"easy":[1,2,3,4,5,6,6,7,8,9,9,10,10,11,11,12,12,13,14,15,15,16,16,17,17,18,19,20,20,21,21,21,22,22,23,23,24,24,25,25,26,27,28,29,30,32,34,35,35,36,36]},"Math":{"no":60,"nn":45,"orig":[1,4,6,8,9,10,11,12,13,13,14,14,14,15,15,15,16,16,16,17,17,17,18,18,18,19,19,20,21,21,22,23,23,24,24,24,25,25,26,26,26,27,27,27,28,28,28,29,29,30,30,31,32,32,33,34,34,35,35,36,36],"prop":[1,5,7,9,10,12,13,13,14,14,15,15,16,16,17,17,17,18,18,19,20,21,21,23,23,24,24,25,25,26,26,27,27,28,28,29,29,30,31,32,32,34,34,35,36,36],"hard":[1,5,7,9,10,12,13,13,14,14,15,15,16,16,17,17,17,18,18,19,20,21,21,23,23,24,24,25,25,26,26,27,27,28,28,29,29,30,30,31,32,32,34,34,35,36],"easy":[1,5,7,9,10,12,13,13,14,14,15,15,16,16,17,17,17,18,18,19,20,21,21,23,23,24,24,25,25,26,26,27,27,28,28,29,29,30,31,32,34,34,35,35,36,36]},"Reading":{"no":40,"nn":36,"orig":[1,2,4,5,7,8,9,10,11,11,12,13,13,14,15,15,16,17,17,18,19,20,20,21,22,22,23,24,24,25,26,28,29,30,31,32,33,34,35,36,36],"prop":[1,2,4,6,7,9,10,11,11,12,13,13,14,15,16,17,17,18,19,20,20,21,22,23,24,24,25,26,28,29,30,31,33,34,35,36,36],"hard":[1,2,4,6,7,9,10,11,11,12,13,13,14,15,16,17,17,18,19,20,20,21,22,23,24,24,25,26,28,29,30,31,32,33,34,35,36],"easy":[1,2,4,6,7,9,10,11,11,12,13,13,14,15,16,17,17,18,19,20,20,21,22,23,24,24,25,26,28,29,30,32,33,35,36,36,36]},"Science":{"no":40,"nn":40,"orig":[1,3,5,7,8,9,10,11,12,13,14,15,16,16,17,17,18,18,19,20,20,21,21,22,23,23,24,24,25,25,26,26,27,28,29,30,31,33,34,35,36],"prop":[1,3,5,7,8,9,10,11,12,13,14,15,16,16,17,17,18,18,19,20,20,21,21,22,23,23,24,24,25,25,26,26,27,28,29,30,31,33,34,35,36],"hard":[1,3,5,7,8,9,10,11,12,13,14,15,16,16,17,17,18,18,19,20,20,21,21,22,23,23,24,24,25,25,26,26,27,28,29,30,31,32,33,35,36],"easy":[1,3,5,7,8,9,10,11,12,13,14,15,16,16,17,17,18,18,19,20,20,21,21,22,23,23,24,24,25,25,26,26,27,28,29,30,32,34,35,35,36]}};
+const ALL={1:D1,2:D2};
+const S=Object.keys(D1);
+let test="1";try{const t=localStorage.getItem("act-test");if(t==="cmp"||(+t>=1&&+t<=8))test=t}catch(e){}
+let D=ALL[test]||D1;
+$("tests").innerHTML=`<button type="button" data-t="cmp" aria-pressed="${test==="cmp"}">Compare tests</button>`+[1,2,3,4,5,6,7,8].map(n=>`<button type="button" data-t="${n}" aria-pressed="${String(n)===test}">Test ${n}</button>`).join("");
+let sec="English";
+try{const s=localStorage.getItem("act-sec");if(D[s])sec=s}catch(e){}
+
+$("tabs").innerHTML=S.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===sec}">${s}</button>`).join("");
+
+const ranges=a=>{const o={};a.forEach((s,k)=>{(o[s]=o[s]||[]).push(k)});return o};
+const fmt=v=>v?(v[0]===v[v.length-1]?`${v[0]}`:`${v[0]}–${v[v.length-1]}`):"—";
+
+function chart(svg,d,k,stretch,all){
+ const W=svg.clientWidth||600,H=Math.max(200,Math.min(300,W*0.48)),m={l:34,r:12,t:stretch?42:10,b:34};
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+ const no=d.no,nn=d.nn,sx=stretch?no/nn:1;
+ const X=v=>m.l+v/no*(W-m.l-m.r),Y=v=>H-m.b-v/36*(H-m.t-m.b);
+ let g="";
+ for(let y=0;y<=35;y+=5)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${Y(y)+4}" text-anchor="end" font-size="13" fill="var(--sub)">${y}</text>`;
+ const st=no>=60?10:5;
+ for(let x=0;x<=no;x+=st)g+=`<text x="${X(x)}" y="${H-m.b+16}" text-anchor="middle" font-size="13" fill="var(--sub)">${x}</text>`;
+ g+=`<text x="${(m.l+W-m.r)/2}" y="${H-2}" text-anchor="middle" font-size="13" fill="var(--sub)">${stretch?`Old test raw score (0–${no})`:"Raw score"}</text>`;
+ if(stretch){const ts=nn>=40?10:5;for(let x=0;x<=nn;x+=ts)g+=`<text x="${X(x*sx)}" y="${m.t-8}" text-anchor="middle" font-size="13" fill="var(--prop)">${x}</text>`;
+  g+=`<text x="${(m.l+W-m.r)/2}" y="${m.t-28}" text-anchor="middle" font-size="13" fill="var(--prop)">New test raw score (0–${nn})</text>`}
+ d.orig.forEach((s,r)=>g+=`<circle cx="${X(r)}" cy="${Y(s)}" r="3.2" fill="var(--orig)"/>`);
+ d.prop.forEach((s,i)=>g+=`<rect x="${X(i*sx)-3.2}" y="${Y(s)-3.2}" width="6.4" height="6.4" fill="none" stroke="var(--prop)" stroke-width="1.5"/>`);
+ const px=X(k*sx),py=Y(d.prop[k]);
+ g+=`<line x1="${px}" x2="${px}" y1="${py}" y2="${H-m.b}" stroke="var(--red)" stroke-dasharray="4 3"/><line x1="${m.l}" x2="${px}" y1="${py}" y2="${py}" stroke="var(--red)" stroke-dasharray="4 3"/>`;
+ if(all){const t=(x,y,up,c)=>`<path d="M${x-4.5},${up?y+4:y-4}L${x+4.5},${up?y+4:y-4}L${x},${up?y-4.5:y+4.5}Z" fill="${c}"/>`;
+  d.hard.forEach((s,i)=>{if(s!==d.prop[i])g+=t(X(i*sx),Y(s),false,"var(--hard)")});
+  d.easy.forEach((s,i)=>{if(s!==d.prop[i])g+=t(X(i*sx),Y(s),true,"var(--easy)")})}
+ [["hard",d.hard[k]],["easy",d.easy[k]]].forEach(([n,s])=>{if(s!==d.prop[k])g+=`<line x1="${px-7}" x2="${px+7}" y1="${Y(s)}" y2="${Y(s)}" stroke="var(--red)" stroke-width="2"/>`});
+ g+=`<circle cx="${px}" cy="${py}" r="7" fill="var(--red)" stroke="var(--panel)" stroke-width="2"/>`;
+ const lx=px>W*0.7?px-12:px+12;
+ g+=`<text x="${lx}" y="${py-10}" text-anchor="${px>W*0.7?"end":"start"}" font-size="13" font-weight="700" fill="var(--ink)">${k} → ${d.prop[k]}</text>`;
+ svg.innerHTML=g;
+}
+
+const TC=["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#008a17","#6a4ce2","#ec4647"];
+// centred moving average, window shrinks at the ends so 1 and 36 stay put
+const smooth=a=>a.map((_,i)=>{const w=Math.min(2,i,a.length-1-i);let t=0;for(let j=i-w;j<=i+w;j++)t+=a[j];return t/(2*w+1)});
+function lines(svg,key){
+ const T=Object.keys(ALL),W=svg.clientWidth||600,H=Math.max(220,Math.min(340,W*0.45)),m={l:34,r:12,t:10,b:34};
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+ const xm=ALL[T[0]][sec][key==="prop"?"nn":"no"];
+ const X=v=>m.l+v/xm*(W-m.l-m.r),Y=v=>H-m.b-v/36*(H-m.t-m.b);
+ let g="";
+ for(let y=0;y<=35;y+=5)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${Y(y)+4}" text-anchor="end" font-size="13" fill="var(--sub)">${y}</text>`;
+ const st=xm>=60?10:5;
+ for(let x=0;x<=xm;x+=st)g+=`<text x="${X(x)}" y="${H-m.b+16}" text-anchor="middle" font-size="13" fill="var(--sub)">${x}</text>`;
+ {const kx=X(key==="prop"?ck:ck*ALL[T[0]][sec].no/ALL[T[0]][sec].nn);g+=`<line x1="${kx}" x2="${kx}" y1="${m.t}" y2="${H-m.b}" stroke="var(--red)" stroke-dasharray="4 3"/>`}
+ g+=`<text x="${(m.l+W-m.r)/2}" y="${H-2}" text-anchor="middle" font-size="13" fill="var(--sub)">${key==="prop"?`New test raw score (0–${xm})`:`Old test raw score (0–${xm})`}</text>`;
+ T.forEach(t=>{const p=smooth(ALL[t][sec][key]).map((v,i)=>[X(i),Y(v)]);
+  let d=`M${p[0]}`;for(let i=1;i<p.length;i++){const a=p[i-2]||p[i-1],b=p[i-1],c=p[i],e=p[i+1]||c;d+=`C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`}
+  g+=`<path d="${d}" fill="none" stroke="${TC[t-1]}" stroke-width="2"/>`});
+ if(key==="prop")T.forEach(t=>g+=`<circle cx="${X(ck)}" cy="${Y(ALL[t][sec].prop[ck])}" r="5" fill="${TC[t-1]}" stroke="var(--panel)" stroke-width="2"/>`);
+ svg.innerHTML=g;
+}
+let ck=40;
+function compare(){
+ const nn=D1[sec].nn;let k=parseInt($("craw").value,10);if(isNaN(k))k=ck;ck=k=Math.max(0,Math.min(nn,k));
+ $("craw").max=$("cslide").max=nn;if($("craw").value!==""&&+$("craw").value!==k)$("craw").value=k;$("cslide").value=k;$("cmax").textContent=`/ ${nn}`;
+ $("cbub").textContent=`Raw score: ${k}`;$("cbub").parentNode.style.setProperty("--p",k/nn);
+ $("ccap").textContent=`A raw score of ${k}/${nn} on the new ${sec} section gets you:`;
+ $("cres").innerHTML=Object.keys(ALL).map(t=>`<span style="--c:${TC[t-1]}"><i></i>Test ${t}: <b>${ALL[t][sec].prop[k]}</b></span>`).join("");
+ lines($("k1"),"prop");lines($("k2"),"orig");
+}
+function render(){
+ const cmp=test==="cmp";$("cmp").hidden=!cmp;
+ if(cmp){$("main").hidden=$("empty").hidden=true;compare();return}
+ const has=!!ALL[test];$("main").hidden=!has;$("empty").hidden=has;
+ if(!has){$("et").textContent=`Test ${test}`;return}
+ D=ALL[test];const d=D[sec];
+ let k=parseInt($("raw").value,10);if(isNaN(k))k=0;k=Math.max(0,Math.min(d.nn,k));
+ $("raw").max=$("slide").max=d.nn;if(String(k)!==$("raw").value&&$("raw").value!=="")$("raw").value=k;$("slide").value=k;$("bub").textContent=`Raw score: ${k}`;$("bub").parentNode.style.setProperty("--p",k/d.nn);$("cap").textContent=`Corresponding scale score for raw ${k}/${d.nn}`;
+ $("max").textContent=`/ ${d.nn}`;
+ $("scale").textContent=d.prop[k];
+ $("alt").innerHTML=`(${d.hard[k]} harder, ${d.easy[k]} easier)<span>New test score, with harder and easier curves in parentheses</span>`;
+ const pct=Math.round(k/d.nn*100),old=(k*d.no/d.nn);
+ $("eq").textContent=sec==="Science"?`Science has the same 40 questions as before, so this is the old test table's score.`:`${k}/${d.nn} is ${pct}% correct, the same as ${Number.isInteger(old)?old:old.toFixed(1)}/${d.no} on the old ${sec} test.`;
+ chart($("c2"),d,k,true);chart($("c1"),d,k,false);chart($("c3"),d,k,true,true);
+ $("tt").textContent=`${sec} conversion table, new test (${d.nn} questions)`;
+ const R=[ranges(d.hard),ranges(d.prop),ranges(d.easy)],cur=[d.hard[k],d.prop[k],d.easy[k]];
+ let h=`<thead><tr><th>Scale</th><th>Harder</th><th>New test</th><th>Easier</th><th>Old test (${d.no})</th></tr></thead><tbody>`;
+ const RO=ranges(d.orig);
+ const ck=v=>v?` data-k="${v[0]}" tabindex="0" role="button"`:"";
+ for(let s=36;s>=1;s--)h+=`<tr><td class="${cur.includes(s)?"on":""}">${s}</td>${R.map((r,i)=>`<td class="${cur[i]===s?"on":""}"${cur[i]===s&&i===1?' id="hit"':""}${ck(r[s])}>${fmt(r[s])}</td>`).join("")}<td${RO[s]?` data-k="${Math.round(RO[s][0]*d.nn/d.no)}" tabindex="0" role="button"`:""}>${fmt(RO[s])}</td></tr>`;
+ $("tbl").innerHTML=h+"</tbody>";
+ const hit=$("hit"),w=hit&&hit.closest(".tblwrap");
+ if(hit&&w)w.scrollTop=hit.offsetTop-w.clientHeight/2;
+}
+
+$("tests").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;test=b.dataset.t;
+ document.querySelectorAll("#tests button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ try{localStorage.setItem("act-test",test)}catch(e){}render()});
+$("ctabs").innerHTML=$("tabs").innerHTML;
+const pickSec=e=>{const b=e.target.closest("button");if(!b)return;sec=b.dataset.s;
+ document.querySelectorAll("#tabs button,#ctabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===sec));
+ try{localStorage.setItem("act-sec",sec)}catch(e){}render()};
+$("tabs").addEventListener("click",pickSec);$("ctabs").addEventListener("click",pickSec);
+$("raw").addEventListener("input",render);
+$("craw").addEventListener("input",render);
+$("cslide").addEventListener("input",()=>{$("craw").value=$("cslide").value;render()});
+$("cdec").addEventListener("click",()=>{$("craw").value=Math.max(0,(+$("craw").value||0)-1);render()});
+$("cinc").addEventListener("click",()=>{$("craw").value=Math.min(D1[sec].nn,(+$("craw").value||0)+1);render()});
+const pick=e=>{const c=e.target.closest("td[data-k]");if(!c)return;const w=c.closest(".tblwrap"),top=w.scrollTop;$("raw").value=c.dataset.k;render();w.scrollTop=top;$("tbl").querySelector(`tr:nth-child(${c.parentNode.rowIndex}) td:nth-child(${c.cellIndex+1})`)?.focus({preventScroll:true})};
+$("tbl").addEventListener("click",pick);
+$("tbl").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}});
+$("slide").addEventListener("input",()=>{$("raw").value=$("slide").value;render()});
+$("dec").addEventListener("click",()=>{$("raw").value=Math.max(0,(+$("raw").value||0)-1);render()});
+$("inc").addEventListener("click",()=>{$("raw").value=Math.min(D[sec].nn,(+$("raw").value||0)+1);render()});
+const ro=new ResizeObserver(render);ro.observe($("c1"));ro.observe($("k1"));
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
