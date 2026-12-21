@@ -1,0 +1,33 @@
+---
+type: choice
+title: 'Divide $\frac{5}{2 + i}$'
+---
+
+What is $\frac{5}{2 + i}$ in the form $a + bi$?
+
+- [x] $2 - i$
+- [ ] $2 + i$
+- [ ] $\frac{10 - 5i}{3}$
+
+## Hint
+Multiply the numerator (top) and denominator (bottom) by the conjugate of the denominator.
+
+## Hint
+$(2 + i)(2 - i) = 4 - i^2$.
+
+## Solution
+**Answer:** $2 - i$
+
+$$
+\begin{aligned}
+    \frac{5}{2 + i} &= \frac{5(2 - i)}{(2 + i)(2 - i)} \\
+                    &= \frac{10 - 5i}{4 - i^2} \\
+                    &= \frac{10 - 5i}{5} \\
+                    &= 2 - i
+\end{aligned}
+$$
+
+Check: $(2 - i)(2 + i) = 4 + 1 = 5$.
+
+- **$2 + i$**: this has the wrong sign on $i$. Check: $(2 + i)(2 + i) = 4 + 4i - 1 = 3 + 4i$, not $5$.
+- **$\frac{10 - 5i}{3}$**: this uses $4 - 1 = 3$ in the denominator, treating $i^2$ as $+1$. In fact $4 - i^2 = 4 + 1 = 5$.

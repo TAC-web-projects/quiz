@@ -1,0 +1,19 @@
+---
+type: choice
+title: Degrees to radians
+---
+
+Which formula turns an angle in **degrees** into **radians**?
+
+- [x] $\text{radians} = \text{degrees} \cdot \frac{\pi}{180}$
+- [ ] $\text{radians} = \text{degrees} \cdot \frac{180}{\pi}$
+
+## Hint
+Test it with $180^\circ$, which should become $\pi$.
+
+## Solution
+**Answer:** $\text{radians} = \text{degrees} \cdot \frac{\pi}{180}$
+
+Check with $180^\circ$: $180 \cdot \frac{\pi}{180} = \pi$.
+
+- **$\text{degrees} \cdot \frac{180}{\pi}$**: this is upside down. It turns $180^\circ$ into $\frac{180^2}{\pi} \approx 10313$, not $\pi$. Multiply by $\frac{180}{\pi}$ only to go from radians to degrees.

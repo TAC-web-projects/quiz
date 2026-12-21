@@ -7,20 +7,13 @@ What is the amplitude of $y = -4\cos\left(\frac{1}{2}x\right)$?
 
 - [x] $4$
 - [ ] $-4$
-- [ ] $\frac{1}{2}$
-- [ ] $4\pi$
 
 ## Hint
-For $y = A\cos(Bx)$, the amplitude is $\lvert A \rvert$.
-
-## Hint
-Amplitude is a distance (a height), so can it be negative?
+Amplitude is a distance from the midline.
 
 ## Solution
 **Answer:** $4$
 
-$A = -4$, and the amplitude is $\lvert A \rvert = \lvert -4 \rvert = 4$. The minus sign flips the wave upside down, but it still goes $4$ above and $4$ below its middle line.
+The amplitude of $y = A\cos(Bx)$ is $\lvert A \rvert = \lvert -4 \rvert = 4$. It is the distance from the midline to a peak, and a distance is never negative.
 
-- **$-4$**: a height can't be negative. Take the absolute value.
-- **$\frac{1}{2}$**: this is $B$, which changes the period.
-- **$4\pi$**: this is the **period**: $\frac{2\pi}{1/2} = 4\pi$. The question asks for the amplitude.
+- **$-4$**: the minus sign flips the graph upside down (it starts at a low point), but the distance from the midline to a peak is still $4$.

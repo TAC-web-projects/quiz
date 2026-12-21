@@ -1,0 +1,19 @@
+---
+type: choice
+title: The determinant formula
+---
+
+Which is the determinant of $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$?
+
+- [x] $ad - bc$
+- [ ] $bc - ad$
+
+## Hint
+The determinant uses the two diagonals of the matrix.
+
+## Solution
+**Answer:** $ad - bc$
+
+Multiply down the main diagonal ($a$ and $d$), then subtract the product of the other diagonal ($b$ and $c$).
+
+- **$bc - ad$**: this subtracts in the wrong order, so every answer has the wrong sign. Check with $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, whose determinant is $1$: $ad - bc = 1$, but $bc - ad = -1$.

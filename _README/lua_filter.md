@@ -147,6 +147,20 @@ that become buttons).
 
 Each has a copy-me file in `topic/_template/`.
 
+### Timed pages
+
+A page with `quiz-timed: true` in its front matter (the perfect-score page) is
+built a little differently. A `Meta` pass at the bottom of `quiz.lua` reads the
+flag; pandoc runs Div filters before Meta, so it is a separate pass. Then
+`timed_set()` wraps each topic's Multiple Choice carousel in
+`<div class="quiz-timed">` with a Start button and a clock, Memory Match games
+get `data-timed="true"`, and each topic ends with
+`<div class="quiz-topic-bests">`. In `quiz.js`, `setupTimed()` runs the timed
+Multiple Choice, the memory widget runs its own clock, and `setupTopicBests()`
+fills the best-times box. Best times are stored in the same localStorage entry
+(`progress["<topic>/timed"]` for Multiple Choice, `best`/`last` in each
+memory game's state).
+
 ## 4. Adding a new question type
 
 Example: a **"numeric"** type, where the student types a number and the

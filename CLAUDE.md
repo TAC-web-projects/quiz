@@ -12,8 +12,8 @@ no sideways scrolling, big tap targets, and no hover-only behavior. Check a
 desktop layout second.
 
 The site is split by math level, one page per level. The perfect-score page (`perfect-score-math.qmd`, formerly "advanced") is for
-the hard last questions of the test and will get trickier exercises than plain
-formula recall (the owner will specify these later).
+the hard last questions of the test. Its games are timed and its questions are
+tricky but doable in your head (rules in `_README/design_decisions.md`).
 Settled choices about audience, levels, progress and tricks are in
 `_README/design_decisions.md` ("Page & audience").
 

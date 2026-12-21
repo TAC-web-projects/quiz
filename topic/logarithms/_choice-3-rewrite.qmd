@@ -1,0 +1,21 @@
+---
+type: choice
+title: 'Rewrite $\log_5 x = 3$'
+---
+
+Which equation means the same as $\log_5 x = 3$?
+
+- [x] $5^3 = x$
+- [ ] $3^5 = x$
+- [ ] $x^3 = 5$
+
+## Hint
+In $\log_b x = c$, the base $b$ stays the base of the power.
+
+## Solution
+**Answer:** $5^3 = x$
+
+$\log_b x = c$ means $b^c = x$: the base is $5$, the exponent is $3$. So $x = 125$.
+
+- **$3^5 = x$**: base and exponent are swapped. The small number written low ($5$) is the base.
+- **$x^3 = 5$**: this makes $x$ the base. In $\log_5 x$, $x$ is the result of the power, not the base.

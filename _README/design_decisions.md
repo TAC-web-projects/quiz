@@ -38,6 +38,34 @@ Follow them unless the owner changes them, and update this file when they do.
   Added later: trig identities (Pythagorean, $\tan = \frac{\sin}{\cos}$,
   cofunctions), logarithms (converting $\log_b x = y \leftrightarrow b^y = x$),
   and amplitude & period. Every perfect-score topic has sheet-style multiple choice.
+
+## Timed games on the perfect-score page (Dec 2026)
+Turned on by `quiz-timed: true` in the page's front matter; the basics page has
+no timers.
+- **Multiple Choice is one timed run per topic.** The questions stay hidden
+  until **Start**. Then they come one at a time and a right answer moves on.
+  Each wrong pick adds **10 seconds** (with 2–3 options, tapping until right
+  would otherwise be free). Hints and solutions unlock when the run is done.
+  **Try again** reshuffles the question order and the answer positions, so
+  students can't learn where the answers sit. A reload mid-run drops the run.
+- **Each Memory Match board times itself** from the first tap to the last pair.
+  No penalty for mismatches (flipping is how the game works). An unfinished
+  board starts over on reload.
+- **Best times are saved in the browser** and shown in a **"Your best times"**
+  box at the end of each topic (Multiple Choice + every board) and in
+  **Check your results**.
+
+## Perfect-score questions (Dec 2026)
+- Audience: students scoring 32+ aiming for 36. Questions are **tricky, even
+  more than the ACT**, but **solvable in your head** (students may not have
+  scratch paper). No law-of-cosines arithmetic, no ambiguous-case triangles.
+- **6 questions per topic**: about 5 trap questions plus 1 quick check of a
+  sign change or a small error in an equation.
+- **Mostly 2–3 options**, each one a real mistake: a near-miss formula, a
+  flipped sign, swapped pairings, or an over-strong word ("always"). Never an
+  option a strong student would rule out at a glance.
+- Every question is checked twice before it is committed: a blind solve with
+  the answer marks removed, and a full review of the key, hints and solution.
 - **Ellipse convention**: follow the owner's strategy sheet. $a$ is under the
   $x$ term and $b$ under the $y$ term, so the horizontal axis is $2a$ and the
   vertical axis is $2b$, and $a$ is *not* always the larger one.

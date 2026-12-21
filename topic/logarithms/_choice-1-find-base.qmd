@@ -3,32 +3,19 @@ type: choice
 title: 'Find the base: $\log_x 36 = 2$'
 ---
 
-Which value of $x$ satisfies $\log_x 36 = 2$?
+Which value of $x$ makes $\log_x 36 = 2$ true?
 
 - [x] $6$
 - [ ] $18$
-- [ ] $72$
 - [ ] $1296$
 
 ## Hint
-Rewrite the logarithm as a power: $\log_b x = y$ means $b^y = x$. Here the unknown is the base.
-
-## Hint
-You get $x^2 = 36$.
+Rewrite it as a power: $\log_b y = c$ means $b^c = y$.
 
 ## Solution
-**Answer:** $x = 6$
+**Answer:** $6$
 
-$$
-\begin{aligned}
-    \log_x 36 &= 2 \\
-    x^2 &= 36 \\
-    x &= 6
-\end{aligned}
-$$
+$\log_x 36 = 2$ means $x^2 = 36$. A log base must be positive, so $x = 6$.
 
-The base of a logarithm must be positive, so $x = -6$ doesn't count. Check: $6^2 = 36$.
-
-- **$18$**: this is $36 \div 2$. A log is an exponent, so you need a square root, not a division.
-- **$72$**: this is $36 \cdot 2$.
-- **$1296$**: this is $36^2$. That would solve $\log_{36} x = 2$, with the unknown in a different place.
+- **$18$**: this is $36 \div 2$. A log asks for an exponent: $18^2 = 324$, not $36$.
+- **$1296$**: this is $36^2$, which puts the numbers in the wrong places. $\log_{1296} 36 = \frac{1}{2}$, since $1296^{1/2} = 36$.

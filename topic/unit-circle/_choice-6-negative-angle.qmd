@@ -1,0 +1,19 @@
+---
+type: choice
+title: 'Simplify $\cos(-\theta)$'
+---
+
+Which is equal to $\cos(-\theta)$ for every angle $\theta$?
+
+- [x] $\cos\theta$
+- [ ] $-\cos\theta$
+
+## Hint
+Picture $\theta$ and $-\theta$ on the unit circle. One is the mirror image of the other across which axis?
+
+## Solution
+**Answer:** $\cos\theta$
+
+$\theta$ and $-\theta$ are mirror images across the $x$-axis. They have the same $x$-coordinate, and cosine is the $x$-coordinate, so $\cos(-\theta) = \cos\theta$.
+
+- **$-\cos\theta$**: this is the rule for sine, $\sin(-\theta) = -\sin\theta$. The mirror image flips the $y$-coordinate (sine), not the $x$-coordinate (cosine). Check: $\cos(-60^\circ) = \frac{1}{2} = \cos 60^\circ$.

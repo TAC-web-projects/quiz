@@ -3,26 +3,22 @@ type: choice
 title: Which product is undefined?
 ---
 
-Matrix $W$ is $2 \times 3$, $X$ is $2 \times 2$, $Y$ is $3 \times 3$ and $Z$ is $3 \times 2$ (rows $\times$ columns). Which product is **undefined**?
+Matrix $W$ is $2 \times 3$, $X$ is $2 \times 2$ and $Z$ is $3 \times 2$ (rows $\times$ columns). Which product is **undefined**?
 
-- [ ] $WY$
-- [ ] $XW$
-- [ ] $YZ$
-- [ ] $ZX$
 - [x] $XZ$
+- [ ] $ZX$
+- [ ] $WZ$
 
 ## Hint
-For a product to be defined, the columns of the first matrix must equal the rows of the second.
+$AB$ is defined only when the number of columns of $A$ equals the number of rows of $B$.
 
 ## Hint
-Write the sizes side by side and compare the two inside numbers. For $WY$: $(2 \times \textcolor{#A60000}{3})(\textcolor{#A60000}{3} \times 3)$.
+Write the sizes side by side and compare the two inside numbers.
 
 ## Solution
 **Answer:** $XZ$
 
-$X$ is $2 \times \textcolor{#A60000}{2}$ and $Z$ is $\textcolor{#A60000}{3} \times 2$. The inside numbers are $2$ and $3$, which don't match, so $XZ$ is undefined.
+$XZ$ is $(2 \times \mathbf{2}) \cdot (\mathbf{3} \times 2)$. The inside numbers are $2$ and $3$, which don't match, so $XZ$ is undefined.
 
-- **$WY$**: $(2 \times 3)(3 \times 3)$, inside $3 = 3$, so it is a $2 \times 3$ matrix.
-- **$XW$**: $(2 \times 2)(2 \times 3)$, inside $2 = 2$, so it is $2 \times 3$.
-- **$YZ$**: $(3 \times 3)(3 \times 2)$, inside $3 = 3$, so it is $3 \times 2$.
-- **$ZX$**: $(3 \times 2)(2 \times 2)$, inside $2 = 2$, so it is $3 \times 2$. Note that $ZX$ is defined but $XZ$ is not: order matters.
+- **$ZX$**: $(3 \times \mathbf{2}) \cdot (\mathbf{2} \times 2)$. The inside numbers match, so $ZX$ is a $3 \times 2$ matrix. The order matters: $ZX$ can exist while $XZ$ doesn't.
+- **$WZ$**: $(2 \times \mathbf{3}) \cdot (\mathbf{3} \times 2)$. The inside numbers match, so $WZ$ is $2 \times 2$.

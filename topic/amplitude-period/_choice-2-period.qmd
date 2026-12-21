@@ -1,0 +1,24 @@
+---
+type: choice
+title: 'Period of $y = 3\sin(4x)$'
+---
+
+What is the period of $y = 3\sin(4x)$?
+
+- [x] $\frac{\pi}{2}$
+- [ ] $8\pi$
+- [ ] $3$
+
+## Hint
+Which number controls how fast the wave repeats: the $3$ or the $4$?
+
+## Hint
+The period of $y = A\sin(Bx)$ is $\frac{2\pi}{B}$.
+
+## Solution
+**Answer:** $\frac{\pi}{2}$
+
+$B = 4$, so the period is $\frac{2\pi}{4} = \frac{\pi}{2}$. A bigger $B$ squeezes the wave, so the period gets **shorter**.
+
+- **$8\pi$**: this multiplies, $2\pi \cdot 4$. Divide by $B$ instead.
+- **$3$**: this is the amplitude. The $3$ stretches the wave up and down and doesn't change the period.

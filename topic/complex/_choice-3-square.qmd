@@ -1,0 +1,27 @@
+---
+type: choice
+title: 'Square $(1 + i)$'
+---
+
+What is $(1 + i)^2$?
+
+- [x] $2i$
+- [ ] $2 + 2i$
+- [ ] $0$
+
+## Hint
+$(a + b)^2 = a^2 + 2ab + b^2$. Don't skip the middle term.
+
+## Solution
+**Answer:** $2i$
+
+$$
+\begin{aligned}
+    (1 + i)^2 &= 1 + 2i + i^2 \\
+              &= 1 + 2i - 1 \\
+              &= 2i
+\end{aligned}
+$$
+
+- **$2 + 2i$**: this uses $i^2 = +1$. With $i^2 = -1$, the $1$ and the $i^2$ cancel.
+- **$0$**: this is $1^2 + i^2$, which leaves out the middle term $2i$. $(a + b)^2 \neq a^2 + b^2$.

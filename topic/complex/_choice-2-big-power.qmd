@@ -1,0 +1,30 @@
+---
+type: choice
+title: 'The value of $i^{23}$'
+---
+
+What is $i^{23}$?
+
+- [x] $-i$
+- [ ] $i$
+
+## Hint
+The powers of $i$ repeat every $4$: $i, -1, -i, 1$.
+
+## Hint
+Divide $23$ by $4$. What is the remainder?
+
+## Solution
+**Answer:** $-i$
+
+$23 = 4 \cdot 5 + 3$, and $i^4 = 1$, so
+
+$$
+\begin{aligned}
+    i^{23} &= (i^4)^5 \cdot i^3 \\
+           &= 1 \cdot i^3 \\
+           &= -i
+\end{aligned}
+$$
+
+- **$i$**: this treats $i^3$ as $i$. But $i^3 = i^2 \cdot i = -1 \cdot i = -i$.
