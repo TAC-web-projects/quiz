@@ -1,0 +1,31 @@
+---
+type: choice
+title: Which identity always holds
+---
+
+Which equation is true for **every** angle $\theta$ where both sides are defined?
+
+- [x] $\frac{\sin\theta}{\tan\theta} = \cos\theta$
+- [ ] $\sqrt{1 - \sin^2\theta} = \cos\theta$
+- [ ] $1 + \tan^2\theta = \frac{1}{\sin^2\theta}$
+
+## Hint
+Test each one with an angle where cosine is negative, such as $\theta = 120^\circ$, and with $\theta = 30^\circ$.
+
+## Hint
+A square root is never negative: $\sqrt{x^2} = |x|$.
+
+## Solution
+**Answer:** $\frac{\sin\theta}{\tan\theta} = \cos\theta$
+
+Use $\tan\theta = \frac{\sin\theta}{\cos\theta}$. Where the left side is defined, $\tan\theta$ exists and is not $0$. So $\cos\theta \neq 0$ and $\sin\theta \neq 0$:
+
+$$
+\begin{aligned}
+    \frac{\sin\theta}{\tan\theta} &= \sin\theta \cdot \frac{\cos\theta}{\sin\theta} \\
+                                  &= \cos\theta
+\end{aligned}
+$$
+
+- **$\sqrt{1 - \sin^2\theta} = \cos\theta$**: $\sqrt{1 - \sin^2\theta} = \sqrt{\cos^2\theta} = |\cos\theta|$. It fails whenever $\cos\theta < 0$. At $\theta = 120^\circ$ the left side is $\frac{1}{2}$ and the right side is $-\frac{1}{2}$.
+- **$1 + \tan^2\theta = \frac{1}{\sin^2\theta}$**: the identity is $1 + \tan^2\theta = \frac{1}{\cos^2\theta}$. At $\theta = 30^\circ$ the left side is $1 + \frac{1}{3} = \frac{4}{3}$, but $\frac{1}{\sin^2 30^\circ} = 4$.

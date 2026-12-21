@@ -1,0 +1,34 @@
+---
+type: choice
+title: 'Solve $\sin(2x + 10^\circ) = \cos(x + 20^\circ)$'
+---
+
+Both $2x + 10^\circ$ and $x + 20^\circ$ are acute angles, and $\sin(2x + 10^\circ) = \cos(x + 20^\circ)$. What is $x$?
+
+- [x] $20^\circ$
+- [ ] $10^\circ$
+- [ ] $30^\circ$
+
+## Hint
+For acute angles, when does $\sin A = \cos B$? Think of the two acute angles of one right triangle.
+
+## Hint
+$\sin A = \cos(90^\circ - A)$. So for acute angles, $\sin A = \cos B$ means $A + B = 90^\circ$.
+
+## Solution
+**Answer:** $20^\circ$
+
+Acute angles with $\sin A = \cos B$ are complementary: $A + B = 90^\circ$.
+
+$$
+\begin{aligned}
+    (2x + 10^\circ) + (x + 20^\circ) &= 90^\circ \\
+    3x + 30^\circ &= 90^\circ \\
+    x &= 20^\circ
+\end{aligned}
+$$
+
+Check: the angles are $50^\circ$ and $40^\circ$, both acute, and $\sin 50^\circ = \cos 40^\circ$.
+
+- **$10^\circ$**: this sets the angles equal, $2x + 10^\circ = x + 20^\circ$. That works for $\sin A = \sin B$, not for $\sin A = \cos B$. At $x = 10^\circ$ both angles are $30^\circ$, and $\sin 30^\circ = \frac{1}{2} \neq \frac{\sqrt{3}}{2} = \cos 30^\circ$.
+- **$30^\circ$**: this drops the constants and solves $3x = 90^\circ$. Then the angles are $70^\circ$ and $50^\circ$, which add to $120^\circ$, not $90^\circ$. And $\sin 70^\circ \approx 0.94 \neq 0.64 \approx \cos 50^\circ$.

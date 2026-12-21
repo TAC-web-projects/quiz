@@ -1,0 +1,32 @@
+---
+type: choice
+title: 'How many values for angle $B$?'
+---
+
+In triangle $ABC$, $A = 30^\circ$, $a = 6$ and $b = 10$. The law of sines gives $\sin B = \frac{5}{6}$. Which statement is true?
+
+- [x] $B \approx 56.4^\circ$ or $B \approx 123.6^\circ$: two different triangles fit.
+- [ ] $B \approx 56.4^\circ$ is the only possibility.
+- [ ] $B \approx 123.6^\circ$ is the only possibility, because $b > a$ makes $B$ obtuse.
+
+## Hint
+Your calculator's $\sin^{-1}$ gives one angle. Is it the only angle a triangle could have with this sine?
+
+## Hint
+$\sin B = \sin(180^\circ - B)$. For each possible $B$, check that $A + B < 180^\circ$.
+
+## Solution
+**Answer:** $B \approx 56.4^\circ$ or $B \approx 123.6^\circ$: two different triangles fit.
+
+$$
+\begin{aligned}
+    \frac{\sin B}{b} &= \frac{\sin A}{a} \\
+    \sin B &= \frac{10 \cdot \sin 30^\circ}{6} \\
+           &= \frac{5}{6}
+\end{aligned}
+$$
+
+Two angles between $0^\circ$ and $180^\circ$ have $\sin B = \frac{5}{6}$: $B \approx 56.4^\circ$ and $B \approx 180^\circ - 56.4^\circ = 123.6^\circ$. Both leave room for angle $C$: $30^\circ + 56.4^\circ < 180^\circ$ and $30^\circ + 123.6^\circ < 180^\circ$. So both triangles exist.
+
+- **$B \approx 56.4^\circ$ is the only possibility**: the calculator's $\sin^{-1}$ only gives the acute angle. The obtuse angle $180^\circ - 56.4^\circ$ has the same sine and also fits here.
+- **$B \approx 123.6^\circ$ is the only possibility**: $b > a$ only means $B > A = 30^\circ$. Both $56.4^\circ$ and $123.6^\circ$ are bigger than $30^\circ$, so $b > a$ doesn't rule either one out.

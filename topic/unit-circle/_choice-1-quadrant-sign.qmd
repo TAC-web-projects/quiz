@@ -1,0 +1,30 @@
+---
+type: choice
+title: 'Find $\sin\theta$ from $\cos\theta$'
+---
+
+$\cos\theta = -\frac{5}{13}$ and $\tan\theta > 0$. What is $\sin\theta$?
+
+- [x] $-\frac{12}{13}$
+- [ ] $\frac{12}{13}$
+
+## Hint
+The Pythagorean identity gives $\sin\theta$ only up to a sign. Which quadrant is $\theta$ in?
+
+## Hint
+$\tan\theta = \frac{\sin\theta}{\cos\theta}$. If $\cos\theta < 0$ and $\tan\theta > 0$, what sign must $\sin\theta$ have?
+
+## Solution
+**Answer:** $-\frac{12}{13}$
+
+$$
+\begin{aligned}
+    \sin^2\theta &= 1 - \cos^2\theta \\
+                 &= 1 - \frac{25}{169} \\
+                 &= \frac{144}{169}
+\end{aligned}
+$$
+
+So $\sin\theta = \pm\frac{12}{13}$. Now pick the sign: $\tan\theta = \frac{\sin\theta}{\cos\theta} > 0$ and $\cos\theta < 0$, so $\sin\theta < 0$ too. That puts $\theta$ in quadrant III, and $\sin\theta = -\frac{12}{13}$.
+
+- **$\frac{12}{13}$**: this is the positive square root. With $\sin\theta > 0$ and $\cos\theta < 0$, $\tan\theta$ would be negative, which breaks $\tan\theta > 0$.
