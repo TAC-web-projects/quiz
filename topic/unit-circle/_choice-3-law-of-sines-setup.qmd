@@ -5,6 +5,20 @@ title: Setting up the law of sines
 
 A triangle has angles $40^\circ$ and $75^\circ$. The side across from the $40^\circ$ angle is $8$. Which equation gives $x$, the side across from the $75^\circ$ angle?
 
+```{.tikz}
+\begin{tikzpicture}[scale=1.1]
+  % Drawn to scale: angles 40° at A, 75° at B (65° at C), BC = 8, AC = x ≈ 12.0, scaled by 0.3
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.384,0);
+  \coordinate (C) at (40:3.607);
+  \draw[seg] (A) -- (B) -- (C) -- cycle;
+  \pic[draw, "$40^\circ$", angle radius=0.55cm, angle eccentricity=1.75] {angle = B--A--C};
+  \pic[draw, "$75^\circ$", angle radius=0.45cm, angle eccentricity=1.8] {angle = C--B--A};
+  \path (B) -- (C) node[midway, right] {$8$};
+  \path (A) -- (C) node[midway, above left] {$x$};
+\end{tikzpicture}
+```
+
 - [x] $\frac{x}{\sin 75^\circ} = \frac{8}{\sin 40^\circ}$
 - [ ] $\frac{x}{\sin 40^\circ} = \frac{8}{\sin 75^\circ}$
 

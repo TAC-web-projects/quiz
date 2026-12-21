@@ -713,7 +713,15 @@
         // a short pause so the green answer is seen
         setTimeout(() => (next < items.length ? show(next) : finish()), 350);
       });
+      // Stop: end the run without saving a time and go back to the Start box.
+      function stop() {
+        clearInterval(tick);
+        set.classList.remove("running", "done");
+        bestEl.textContent = "Stopped, no time saved." + (saved().best != null ? ` Your best: ${fmtTime(saved().best)}` : "");
+      }
+
       set.querySelectorAll("[data-timed-start]").forEach(b => { b.onclick = start; });
+      set.querySelector("[data-timed-stop]").onclick = stop;
       showBest();
     }
   }
@@ -768,7 +776,7 @@
         if (!def || !def.summary) continue;
         const r = def.summary(progress[el.dataset.game] || {});
         if (!topics.has(el.dataset.topic)) topics.set(el.dataset.topic, { title: el.dataset.topicTitle, games: [] });
-        topics.get(el.dataset.topic).games.push({ title: el.dataset.title, ...r });
+        topics.get(el.dataset.topic).games.push({ title: el.dataset.title, section: el.dataset.section || "Other", ...r });
       }
       const bests = new Map();
       for (const set of document.querySelectorAll(".quiz-timed")) {
@@ -778,13 +786,25 @@
       out.replaceChildren();
       for (const t of topics.values()) {
         const solved = t.games.filter(g => g.solved).length;
-        const section = h(`<div class="quiz-result-topic"><h4></h4><ul></ul></div>`);
-        section.querySelector("h4").textContent = `${t.title}: ${solved} / ${t.games.length} solved`
-          + (bests.has(t.title) ? ` · best time ${fmtTime(bests.get(t.title))}` : "");
+        const section = h(`<div class="quiz-result-topic"><h4></h4></div>`);
+        section.querySelector("h4").textContent = `${t.title}: ${solved} / ${t.games.length} solved`;
+        // One block per game type (Multiple Choice, Memory Match, ...), in page order.
+        const kinds = new Map();
         for (const g of t.games) {
-          const li = document.createElement("li");
-          li.textContent = `${g.solved ? "✅" : "⬜"} ${g.title}: ${g.detail}`;
-          section.querySelector("ul").append(li);
+          if (!kinds.has(g.section)) kinds.set(g.section, []);
+          kinds.get(g.section).push(g);
+        }
+        for (const [kind, games] of kinds) {
+          const block = h(`<div class="quiz-result-kind"><h5></h5><ul></ul></div>`);
+          const done = games.filter(g => g.solved).length;
+          block.querySelector("h5").textContent = `${kind}: ${done} / ${games.length}`
+            + (kind === "Multiple Choice" && bests.has(t.title) ? ` · best time ${fmtTime(bests.get(t.title))}` : "");
+          for (const g of games) {
+            const li = document.createElement("li");
+            li.textContent = `${g.solved ? "✅" : "⬜"} ${g.title}: ${g.detail}`;
+            block.querySelector("ul").append(li);
+          }
+          section.append(block);
         }
         out.append(section);
       }

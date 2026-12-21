@@ -15,6 +15,9 @@ Follow them unless the owner changes them, and update this file when they do.
   Each page has its own **Check your results** box, and **Reset all progress**
   only erases the games on that page (both pages share one localStorage entry,
   keyed by `topic-slug/filename`).
+- **Each topic is a card** (border, rounded corners), and each game section
+  (Multiple Choice, Memory Match, Formula Wordle, ...) starts with a tinted
+  header band, so topics and games are easy to tell apart while scrolling.
 - **First topic starts open**, and the others are collapsed. Topics open and close
   **independently** (not an accordion), so several can be open at once.
 - Students are mostly **on phones**: everything must work at phone width with no
@@ -48,6 +51,7 @@ no timers.
   would otherwise be free). Hints and solutions unlock when the run is done.
   **Try again** reshuffles the question order and the answer positions, so
   students can't learn where the answers sit. A reload mid-run drops the run.
+  A **Stop** button in the clock bar ends a run without saving a time.
 - **Each Memory Match board times itself** from the first tap to the last pair.
   No penalty for mismatches (flipping is how the game works). An unfinished
   board starts over on reload.
@@ -137,7 +141,8 @@ no timers.
 ## Scoring & progress
 - **No Submit buttons.** Games record results automatically as they finish.
 - **"Check your results"** at the bottom shows, per topic, *games solved / total*,
-  plus details: tries used per Wordle and mismatches per Memory Match.
+  then one block per game type (Multiple Choice, Memory Match, ...) with its own
+  count, plus details: tries used per Wordle and mismatches per Memory Match.
 - **Progress is saved in the browser** (localStorage), so it survives a reload. There
   are per-game Reset buttons and a "Reset all progress" button.
 

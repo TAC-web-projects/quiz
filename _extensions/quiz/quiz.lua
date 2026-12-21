@@ -172,6 +172,7 @@ local function game_div(game, type_name, extra_attrs, content)
     ["data-topic"] = game.topic_id,
     ["data-topic-title"] = game.topic_title,
     ["data-title"] = title_text(game.title),
+    ["data-section"] = game.section,   -- groups the results by game type
   }
   for k, v in pairs(extra_attrs or {}) do a[k] = v end
   return pandoc.Div(content or {}, attr("", { "quiz-game", "quiz-" .. type_name }, a))
@@ -451,7 +452,7 @@ local function timed_set(topic_id, topic_title, count, blocks)
 <button class="btn btn-primary btn-lg" data-timed-start>Start</button>
 <span class="timed-best"></span>
 </div>
-<div class="timed-bar"><span class="timed-clock">0:00.0</span> <span class="timed-count"></span> <span class="timed-penalty"></span></div>
+<div class="timed-bar"><span class="timed-clock">0:00.0</span> <span class="timed-count"></span> <span class="timed-penalty"></span><button class="btn btn-outline-danger btn-sm timed-stop" data-timed-stop>Stop</button></div>
 <div class="timed-done"><p class="timed-result"></p><button class="btn btn-primary" data-timed-start>Try again</button></div>]],
     count, count == 1 and "question" or "questions")
   local content = pandoc.Blocks { pandoc.RawBlock("html", html) }
@@ -511,6 +512,7 @@ local function build_topic(div)
       local carousel_id = topic_id .. "-" .. type_name .. "-carousel"
       for i, game in ipairs(games) do
         game.index, game.count, game.label, game.carousel_id = i, #games, T.noun, carousel_id
+        game.section = T.section
         T.build(game, game.meta, game.blocks)
         table.insert(items, carousel_item(game))
       end
