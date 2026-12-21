@@ -648,10 +648,16 @@
       const penaltyEl = set.querySelector(".timed-penalty");
       const bestEl = set.querySelector(".timed-best");
       const result = set.querySelector(".timed-result");
+      const pauseBtn = set.querySelector("[data-timed-pause]");
       let items = [], at = 0, wrong = 0, t0 = 0, tick = null;
+      let pausedAt = null, pausedTotal = 0;   // ms; paused time doesn't count
 
       const saved = () => progress[set.dataset.set] || {};
-      const elapsed = () => (performance.now() - t0) / 1000 + PENALTY * wrong;
+      const elapsed = () => ((pausedAt ?? performance.now()) - t0 - pausedTotal) / 1000 + PENALTY * wrong;
+      const runClock = () => {
+        clearInterval(tick);
+        tick = setInterval(() => { clock.textContent = fmtTime(elapsed()); }, 100);
+      };
       const showBest = () => {
         const b = saved().best;
         bestEl.textContent = b != null ? `Your best: ${fmtTime(b)}` : "";
@@ -676,16 +682,40 @@
         wrong = 0;
         penaltyEl.textContent = "";
         show(0);
-        set.classList.remove("done");
+        set.classList.remove("done", "paused");
         set.classList.add("running");
+        pauseBtn.textContent = "Pause";
         t0 = performance.now();
-        clearInterval(tick);
-        tick = setInterval(() => { clock.textContent = fmtTime(elapsed()); }, 100);
+        pausedAt = null; pausedTotal = 0;
+        runClock();
         set.querySelector(".timed-bar").scrollIntoView({ block: "start", behavior: "smooth" });
+      }
+
+      // Pause: the clock stops and the Hint / Solution tabs appear. Picking an
+      // answer (or Resume) starts the clock again.
+      function pause() {
+        if (pausedAt !== null) return resume();
+        pausedAt = performance.now();
+        clearInterval(tick);
+        clock.textContent = fmtTime(elapsed());
+        set.classList.add("paused");
+        pauseBtn.textContent = "Resume";
+      }
+      function resume() {
+        if (pausedAt === null) return;
+        pausedTotal += performance.now() - pausedAt;
+        pausedAt = null;
+        set.classList.remove("paused");
+        pauseBtn.textContent = "Pause";
+        // back to the Question tab of the current question
+        const firstTab = items[at] && items[at].querySelector(".nav-tabs .nav-link");
+        if (firstTab && window.bootstrap) bootstrap.Tab.getOrCreateInstance(firstTab).show();
+        runClock();
       }
 
       function finish() {
         clearInterval(tick);
+        set.classList.remove("paused");
         const time = elapsed(), prev = saved().best;
         const best = prev == null ? time : Math.min(prev, time);
         progress[set.dataset.set] = { best, last: time };
@@ -704,24 +734,19 @@
 
       set.addEventListener("quiz-wrong", () => {
         if (!set.classList.contains("running")) return;
+        resume();
         wrong++;
         penaltyEl.textContent = `+${PENALTY * wrong} s`;
       });
       set.addEventListener("quiz-solved", () => {
         if (!set.classList.contains("running")) return;
+        resume();
         const next = at + 1;
         // a short pause so the green answer is seen
         setTimeout(() => (next < items.length ? show(next) : finish()), 350);
       });
-      // Stop: end the run without saving a time and go back to the Start box.
-      function stop() {
-        clearInterval(tick);
-        set.classList.remove("running", "done");
-        bestEl.textContent = "Stopped, no time saved." + (saved().best != null ? ` Your best: ${fmtTime(saved().best)}` : "");
-      }
-
       set.querySelectorAll("[data-timed-start]").forEach(b => { b.onclick = start; });
-      set.querySelector("[data-timed-stop]").onclick = stop;
+      pauseBtn.onclick = pause;
       showBest();
     }
   }

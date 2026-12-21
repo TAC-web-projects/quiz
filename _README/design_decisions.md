@@ -51,7 +51,9 @@ no timers.
   would otherwise be free). Hints and solutions unlock when the run is done.
   **Try again** reshuffles the question order and the answer positions, so
   students can't learn where the answers sit. A reload mid-run drops the run.
-  A **Stop** button in the clock bar ends a run without saving a time.
+  A **Pause** button in the clock bar stops the clock and shows the current
+  question's Hint and Solution tabs. Picking an answer (or **Resume**) starts the
+  clock again; a wrong pick still adds 10 s.
 - **Each Memory Match board times itself** from the first tap to the last pair.
   No penalty for mismatches (flipping is how the game works). An unfinished
   board starts over on reload.
