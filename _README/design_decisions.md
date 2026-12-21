@@ -16,6 +16,15 @@ Follow them unless the owner changes them, and update this file when they do.
 - Students are mostly **on phones**: everything must work at phone width with no
   sideways scrolling. Memory cards are 2 columns, and formulas never wrap.
 - Short student intro at the top. (The old note to David was removed.)
+- **Audience & use** (Dec 2026): students of the coaching company, practicing
+  in **short spare moments** on their phones and doing **topics their coach
+  assigns as homework**. So the site must open fast and be easy to resume, and
+  a coach should be able to point a student to one topic.
+- **Two levels only** (Dec 2026): basics and advanced. No middle page is planned.
+- **Progress stays on the phone** (Dec 2026): no student accounts, no server, and
+  coaches do not see results.
+- **Tricks** (test-taking strategies) are part of the purpose, but their format
+  is not decided yet. Ask the owner before building them.
 
 ## Advanced page (Dec 2026)
 - First topics, chosen by the owner: radians/degrees, unit circle values plus
@@ -33,7 +42,7 @@ Follow them unless the owner changes them, and update this file when they do.
 
 ## Content organization
 - **One file per game**: `topic/<topic>/_<name>.qmd`. Front matter `type:` says
-  what it is (`memory`, `wordle`, `notes`). The point is that a single question
+  what it is (`choice`, `memory`, `wordle`, `parens`, `notes`). The point is that a single question
   is easy to find and edit by hand.
 - **Auto-discovery**: every `_*.qmd` in a topic folder is included, **sorted by
   filename**. Adding a game means adding a file, and nothing else changes.
@@ -41,7 +50,7 @@ Follow them unless the owner changes them, and update this file when they do.
   there is the order on the page. Quarto's `{{< include >}}` was not used for
   this because it can't take wildcards.
 - Question files never render as their own pages. This is enforced **twice**: the
-  `_` filename prefix, and `project.render: [index.qmd]` in `_quarto.yml`.
+  `_` filename prefix, and the explicit page list in `project.render` in `_quarto.yml`.
 - Hints and solutions are written as `## Hint` / `## Solution` headings (not divs).
 
 ## Activity types
